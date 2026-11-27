@@ -16,3 +16,11 @@ kaggle/dataset/dataset-metadata.json
 kaggle/kernel/run.py
 kaggle/kernel/kernel-metadata.json
 results/cypherbench/rq1_kaggle/_download/
+
+# Tài liệu tham khảo có bản quyền riêng (bài báo PDF, slide khóa học openHPI): chỉ để đọc, không đưa lên git
+references/papers/
+references/kg_course_openhpi2023/
+
+# Teacher trên GPU thuê: prompt dựng lại được (src/teacher_build_prompts.py), kết quả tải về để trong results/
+runpod/teacher_prompts.jsonl
+runpod/out*/

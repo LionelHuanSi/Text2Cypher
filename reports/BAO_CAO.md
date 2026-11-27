@@ -674,75 +674,261 @@ Chạy một lần trên 2.348 câu, 7 đồ thị, MLX bf16, cùng dự đoán 
 - Luật chưa đủ điều kiện vẫn được báo trong vết chạy (trace), nhưng không được gửi cho Teacher.
 - Phiên bản tiếp theo (`repair-v2`) cần một tập dev có quan hệ cùng kiểu đầu và cuối, lấy từ đồ thị train, rồi mới chạy test lại một lần.
 
-## 3. Chưng cất có ràng buộc ontology xuống Student 1,5B (RQ4; chưa thực hiện)
+## 3. Giai đoạn 2: chưng cất có ràng buộc ontology (phương án chốt, 27/11/2026)
 
-### 3.1 Phân biệt: sửa đầu ra và chưng cất có ràng buộc
+Theo góp ý của thầy: **không cải thiện Teacher**. Teacher là một mô hình có sẵn, đạt khoảng 70% trở lên. Đóng góp của đề tài nằm ở **cách đưa ràng buộc ontology vào quá trình chưng cất** xuống mô hình nhỏ.
 
-Giai đoạn 1 (mục 2), nếu đứng riêng, chỉ là **dùng ontology để cải thiện đầu ra của Teacher**. Nó chưa phải "ontology-constrained distillation". Vai trò của giai đoạn 1 đối với đề tài là **xây và kiểm chứng một tập ràng buộc** kiểm tra được bằng máy. Giai đoạn 2 mới dùng tập ràng buộc đó để quyết định Student **được học gì** và **bị đẩy xa khỏi cái gì**.
-
-**Hàm vi phạm.** Ontology tự xây O cho tập ràng buộc C_O và hàm vi phạm V_O(q): số ràng buộc mà câu Cypher q phạm, kèm loại vi phạm.
-
-| Loại ràng buộc | Nguồn trong ontology | Ví dụ vi phạm |
+| Hạng mục | Chốt | Lý do chính |
 |---|---|---|
-| Domain/range, hướng | nhãn đầu cạnh, thống kê Neo4j | `(Person)-[:hasCEO]->(Company)` sai chiều |
-| Ngữ nghĩa khoảng thời gian | `interval_properties`, "end rỗng = còn hiệu lực" | so bằng `{start_year: Y, end_year: Y}` thay vì lọc theo khoảng |
-| Bắt buộc / tùy chọn | `mandatory_subj/obj`, tỷ lệ tham gia | gom nhóm qua quan hệ không bắt buộc trong MATCH bắt buộc (cần OPTIONAL MATCH) |
-| Nghĩa của hướng | `reading` từ Wikidata | hai quan hệ cùng kiểu nhưng hiểu ngược vai |
+| Dữ liệu | CypherBench (HF `megagonlabs/cypherbench`, rev `fd80c26`): train 8.534 câu / 4 đồ thị, test 2.348 câu / 7 đồ thị chưa thấy | Gold đã được kiểm bằng thực thi; train và test tách theo đồ thị; mọi bài SOTA báo trên đúng 2.348 câu này |
+| Teacher | **Gemma 4 31B-it**, zero-shot, prompt và code chấm gốc của CypherBench | Bài CYGNET (2026) đo được 77,6% EX theo đúng giao thức này; mô hình mở, giấy phép Apache 2.0 |
+| Student | **Qwen3-4B-Instruct-2507** | Nhỏ hơn Teacher khoảng 7,7 lần; kiến trúc Transformer chuẩn nên train được trên mọi công cụ; Struct-SQL đã dùng làm Student khi chưng cất cho text-to-SQL |
+| Chưng cất | Chưng cất mức câu: **SFT** trên đầu ra Teacher, sau đó **DPO** | Teacher và Student khác bộ tách từ nên không chưng cất theo logit được; kế hoạch GR2 ghi "hàm Loss hoặc DPO" |
+| Ontology | **4 ràng buộc** kiểm được bằng máy: chiều/kiểu quan hệ, phần tử tồn tại, khoảng thời gian, quan hệ không bắt buộc | Không báo nhầm câu gold nào trên 8.590 câu; đã chứng minh có tác dụng ở mục 2.9 và 2.11 |
+| Thước đo | EX (chính), PSJS, Exec, tỷ lệ vi phạm ontology, tỷ lệ giữ lại so với Teacher, độ trễ; so ghép cặp | Giống các bài SOTA để so được; thêm thước đo cho đúng mục tiêu đề tài |
 
-Giai đoạn 1 đã cho hai bằng chứng cần thiết cho giai đoạn 2:
-1. **V_O đúng.** Sửa theo V_O cho 90 câu thắng / 0 câu thua trên test (mục 2.9).
-2. **V_O mang tri thức thật.** Placebo (giữ luật, xáo dữ kiện) và schema không đạt được mức này.
+### 3.1 Dữ liệu
 
-**Luật và dữ kiện.** Luật là khuôn chung, không phụ thuộc KG (ví dụ "quan hệ có khoảng thời gian thì lọc theo khoảng"). Dữ kiện điền vào khuôn (quan hệ nào có khoảng, quan hệ nào bắt buộc) do Builder tự xây. Placebo giữ nguyên luật, chỉ xáo dữ kiện, và mất gần hết lợi ích, nên lợi ích đến từ ontology chứ không từ luật viết tay. Bài báo phải trình bày rõ điểm này.
+**Đã kiểm (27/11/2026):**
+- Train 8.534 câu: art 2.972, biology 2.292, soccer 1.828, terrorist_attack 1.442.
+- 5 câu hỏi trùng nhau trong cùng đồ thị; 0 câu Cypher gold trùng; 0 đáp án rỗng.
+- Test: 2.348/2.348 Cypher gold chạy ra đúng đáp án (mục 1.2).
+- Câu hỏi thời gian trong train **chỉ có ở soccer** (80 câu). OPTIONAL MATCH có ở cả 4 đồ thị (60–117 câu mỗi đồ thị).
 
-### 3.2 Ràng buộc đi vào chưng cất ở đâu
+**Không cần làm sạch nặng như DistilCypherGPT.** Bài đó tự cào dữ liệu từ trang web của trường nên phải chuẩn hóa và kiểm tay. Sau đó họ tăng cường dữ liệu 5 lần rồi chia ngẫu nhiên 80/20, nên câu test thường chỉ là cách diễn đạt khác của câu train; con số 99,5% vì vậy bị thổi phồng. CypherBench đã được tác giả kiểm sẵn: gold chạy được, câu hỏi được kiểm 3 vòng bằng LLM, tập test được đọc lại toàn bộ, truy vấn quá dài hoặc quá chậm đã bị loại, và train/test tách theo đồ thị.
 
-Mục tiêu: tối thiểu hóa loss chưng cất **với điều kiện** đầu ra của Student thỏa C_O. Điều kiện này được nới thành hai cách thực thi, cả hai **chỉ dùng chuỗi Cypher** (không truyền token hay logit, nên đổi Teacher nào cũng được):
+**Các bước chuẩn bị (nhẹ, có lý do):**
+1. Nạp đồ thị biology vào Neo4j. Chạy lại toàn bộ 8.534 Cypher gold của train, so với đáp án có sẵn; bỏ câu lệch hoặc quá thời gian (dự kiến gần 0).
+2. Bỏ 5 câu hỏi trùng.
+3. Chia theo đồ thị: **train chưng cất = art + biology + soccer** (khoảng 7.090 câu); **dev = terrorist_attack** (1.442 câu, đồ thị Student không thấy khi train, giống điều kiện test); test = 7 đồ thị, chỉ chạy một lần. Giữ soccer trong train vì đây là nguồn duy nhất của câu hỏi thời gian.
+4. Kiểm bộ kiểm ontology trên Cypher gold: gold đúng thì không được bị báo vi phạm (mục 3.4).
+5. Không tăng cường dữ liệu bằng diễn đạt lại, để tránh lỗi rò rỉ như DistilCypherGPT.
 
-| Chỗ | Cách ràng buộc | Tính là chưng cất có ràng buộc? |
+**Lưu ý:** CypherBench công khai từ 12/2024, nên Gemma 4 có thể đã thấy tập test khi huấn luyện. Điểm của Teacher trên test chỉ dùng làm mốc tham chiếu. Dữ liệu chưng cất chỉ sinh trên câu hỏi train.
+
+### 3.2 Teacher
+
+**Vì sao không SFT một Teacher riêng.** Không có pipeline nào vừa đạt từ 70% trở lên trên đồ thị chưa thấy, vừa có code, vừa chạy được với tài nguyên của đề tài:
+
+| Ứng viên | EX trên test CypherBench | Lý do không chọn |
+|---|---:|---|
+| Cypher-RI | 69,59 | Không có code và mô hình; cần 4×A800 |
+| CypherSmith | 74,8 | 518 nghìn mẫu, 8×H100; không công bố |
+| CYQUARK (4B / 0,8B) | 85,4 / 84,1 | Không có mô hình; nhiều khả năng sinh dữ liệu trên chính đồ thị test |
+| SFT Qwen 7B trên train | 44,34 | Dưới 60% (bảng ablation của Cypher-RI) |
+| **Gemma 4 31B zero-shot** | **77,6** | **Chọn**: mở, Apache 2.0, tái lập được |
+| Gemma 4 26B-A4B (MoE, 3,8B hoạt động) | 64,3 | Dự phòng nếu thiếu tài nguyên |
+| Qwen3.6-27B zero-shot | 64,5 (trung bình theo đồ thị) | Dưới 70% |
+
+**Cách chạy (theo bài CYGNET):** CYGNET cho mỗi mô hình sinh Cypher bằng **chính prompt zero-shot của CypherBench** và chấm bằng **code chấm của CypherBench**. Hạ tầng hiện có dùng đúng prompt này (`src/cb_common.py`) và đúng code chấm. Teacher được chạy giải mã greedy trên 2.348 câu test.
+- **Tiêu chí chấp nhận:** EX nằm trong khoảng 77,6 ± 3. Nếu thấp hơn 70 thì kiểm tra template chat và độ chính xác số (bf16).
+- Chạy thêm trên dev (terrorist_attack) và trên câu train để biết **tỷ lệ Teacher sai trên chính dữ liệu dùng để chưng cất** (so với gold, chỉ để phân tích).
+
+**Cách host:**
+- Thuê 1 GPU 80 GB (H100 hoặc A100), chạy **vLLM** ở chế độ bf16 (trọng số khoảng 62 GB), `--max-model-len 4096` (prompt chỉ khoảng 600–1.100 token).
+- Bước sinh **không cần Neo4j**: prompt chỉ gồm schema và câu hỏi. Kết quả tải về máy, chạy và chấm trên Neo4j cục bộ.
+- Ước tính thô: sinh toàn bộ (test greedy + train 1 greedy và 4 mẫu) mất khoảng 1–2 giờ GPU.
+
+### 3.3 Student
+
+**Qwen3-4B-Instruct-2507**, không dùng chế độ suy nghĩ.
+- 4B, nhỏ hơn Teacher (30,7B) khoảng 7,7 lần. Không chọn dưới 3B vì bài *Small Models Struggle to Learn from Strong Reasoners* (ACL Findings 2025) cho thấy Student từ 3B trở xuống không ổn định khi học từ Teacher lớn.
+- Kiến trúc Transformer chuẩn: train được bằng TRL/PEFT trên GPU thuê hoặc Kaggle T4, chạy được bằng vLLM và MLX.
+- Struct-SQL (2025) đã chưng cất GPT-4o xuống đúng mô hình này cho text-to-SQL (BIRD mini-dev từ 17,0 lên 45,0), nên có tiền lệ.
+- **Không chọn Qwen3.5-4B** (dù có sẵn điểm zero-shot 30,39 trên CypherBench): mô hình dùng kiến trúc lai Gated DeltaNet, cần transformers ≥ 5.2 và kernel riêng, rủi ro không chạy được trên T4 và MLX.
+
+### 3.4 Ontology: 4 ràng buộc kiểm được bằng máy
+
+Ontology của mỗi đồ thị gồm schema cộng hai loại dữ kiện lấy từ dữ liệu: quan hệ nào có **khoảng hiệu lực** (start/end), và quan hệ nào **không bắt buộc** (tỷ lệ tham gia dưới 95%). Từ đó sinh 4 ràng buộc và hàm vi phạm V_O(q) = số ràng buộc câu Cypher q phạm.
+
+| Ràng buộc | Mã luật | Lấy từ | Khái niệm chuẩn tương ứng | Ví dụ vi phạm |
+|---|---|---|---|---|
+| C1. Chiều và kiểu quan hệ | S_DIRECTION, S_ENDPOINT | Schema | `rdfs:domain` / `rdfs:range` | `(Person)-[:hasCEO]->(Company)` |
+| C2. Phần tử tồn tại | S_UNKNOWN, S_REL_TYPE | Schema | Shape đóng của SHACL (`sh:closed`) | `[:place_of_birth]` không có trong schema |
+| C3. Khoảng thời gian | O_TIME_EQ, O_TIME_OPEN, O_TIME_CURRENT | Thuộc tính start/end trên cạnh | Quan hệ có thời gian hiệu lực (qualifier P580/P582 của Wikidata) | `{start_year: 2010}` thay vì lọc theo khoảng |
+| C4. Quan hệ không bắt buộc | O_OPTIONAL | 1 câu đếm trên Neo4j cho mỗi quan hệ | Ràng buộc tham gia (`sh:minCount`, ER participation) | Đếm giải thưởng của mỗi phim bằng MATCH thường |
+
+C1 và C2 là mức schema. C3 và C4 là tri thức ngoài schema: đây là phần riêng của ontology, và placebo xáo chính phần này.
+
+**Cách xây:** tự động, vài giây mỗi đồ thị, **không cần Wikidata**: đọc schema (C1, C2), tìm thuộc tính start/end trên cạnh (C3), đếm tỷ lệ tham gia (C4). Wikidata chỉ dùng cho luật chiều đọc theo nghĩa, mà luật này đã bị bỏ.
+
+**Bằng chứng chọn đúng 4 ràng buộc này:**
+1. **Lỗi thật của mô hình:** đảo chiều 19,1%, sai kiểu hai đầu 7,3%, phần tử không tồn tại 2,1% (C1, C2); câu thời gian chỉ đạt 1,7%, OPTIONAL 4,5% (C3, C4) (mục 1.6). Bài CypherBench cũng ghi nhận đảo chiều là lỗi hay gặp, và mô hình nhỏ vi phạm schema nhiều hơn.
+2. **Tác dụng đã kiểm chứng (mục 2.9, 2.11):** sửa theo ontology hơn schema +3,83 điểm và hơn placebo +3,28 điểm (90 câu thắng / 0 câu thua); câu thời gian từ 1,7% lên 85,0%; OPTIONAL từ 5,6% lên 13,1%.
+3. **Không báo nhầm câu đúng (kiểm ngày 27/11/2026):** 6 luật thuộc C1–C4 báo nhầm **0/8.590 câu gold** (6.242 câu train của art, soccer, terrorist_attack và 2.348 câu test). Biology sẽ kiểm sau khi nạp.
+4. **Hai luật bị bỏ vì báo nhầm:**
+   - O_SEMANTIC_DIR báo nhầm trên **519/2.348 câu gold test (22%)** và đã làm hỏng 42 câu ở mục 2.11.
+   - O_TIME_MISSING báo nhầm **29 câu gold** (24 câu train ở soccer, 5 câu test).
+   Điều này khớp với bài *What Does an Ontology Catch?* (2026): bộ kiểm ontology hay báo nhầm và có thể đẩy mô hình "sửa" câu vốn đúng; ontology lấy từ dữ liệu báo nhầm ít hơn ontology viết tay.
+5. **Ràng buộc đã có tác dụng khi train:** Yang và cộng sự (IPM 2026) dùng DPO với câu xấu là câu sai chiều quan hệ (tương ứng C1), tăng khoảng 6 điểm EX. C3 và C4 chưa ai dùng trong train.
+
+**Xây ontology theo khóa học thầy giao: "Knowledge Graphs – Foundations and Applications" (openHPI 2023, Harald Sack, FIZ Karlsruhe và KIT; 67 video; slide CC trên Zenodo, đã tải về `references/kg_course_openhpi2023/`).** Quy trình theo bài 5.2, đánh giá theo bài 5.3, căn chỉnh và học ontology theo bài 5.4:
+
+| Bước (bài 5.2: Ontology Development 101, Noy & McGuinness 2001) | Làm cho CypherBench | Bài giảng liên quan | Đầu ra |
+|---|---|---|---|
+| 1. Miền, mục đích, câu hỏi năng lực | Ontology ứng dụng (application ontology, bài 5.4) cho việc kiểm câu Cypher. Câu hỏi năng lực: R nối loại nào, chiều nào? R có thời hạn hiệu lực không? Thực thể loại A có thể thiếu R không? Lấy theo 12 mẫu MATCH của CypherBench | 5.2, 5.4 | Danh sách câu hỏi năng lực |
+| 2. Xem xét tái sử dụng | Schema CypherBench; `graph_info.json`; ràng buộc thuộc tính Wikidata. Nối quan hệ CypherBench với thuộc tính Wikidata là **căn chỉnh ontology** (correspondence 〈e1, e2, r, n〉, n = tỷ lệ cạnh mẫu khớp) | 5.2; 5.4 (alignment); Excursion 4 (Wikidata) | Ontology nền + bảng căn chỉnh |
+| 3. Thuật ngữ | Nhãn nút, loại quan hệ, thuộc tính, kèm mô tả Wikidata | 5.2 | Bảng thuật ngữ |
+| 4. Lớp và phân cấp | Lớp = nhãn nút; gắn lớp Wikidata qua P31 | 5.2; 4.3 | OWL TBox (Turtle, mở bằng Protégé: Hands-On 4.1) |
+| 5. Thuộc tính | Object property = loại quan hệ, có domain/range (C1); datatype property = thuộc tính | 4.3–4.4 | OWL TBox |
+| 6. Ràng buộc thuộc tính | C2: shape đóng `sh:closed`. C4: `sh:minCount 1` cho quan hệ bắt buộc. Bản số (`sh:maxCount`, owl:FunctionalProperty), đối xứng, nghịch đảo (bài 4.5). C3: thời gian hiệu lực đặt trên cạnh (reification/RDF*, Excursion 1; qualifier P580/P582 của Wikidata, Excursion 4); luật "đúng tại năm Y" cần luật ngoài OWL (bài 5.1, SWRL/Datalog) | 3.6; 4.4–4.5; 5.1; Excursion 1, 4 | SHACL shapes + luật thời gian |
+| 7. Thể hiện | ABox chính là đồ thị Neo4j. Sửa và bổ sung các ràng buộc bằng thống kê trên dữ liệu: **học ontology bằng khai phá dữ liệu liên kết** (statistical schema induction, bài 5.4) | 5.4 | Ràng buộc đã sửa theo dữ liệu |
+| Đánh giá (bài 5.3, tiêu chí của Vrandečić 2009) | **Độ chính xác (accuracy):** precision và recall trên gold và trên lỗi thật của mô hình. **Độ đầy đủ (completeness):** trả lời được các câu hỏi năng lực. **Tính nhất quán (consistency):** không mâu thuẫn với dữ liệu thật. **Kiểm chứng và thẩm định** (verification, validation) | 5.3 | Bảng đánh giá |
+| Biên dịch (đóng góp của đề tài) | Khóa học dùng SHACL để kiểm **dữ liệu**. Đề tài biên dịch ontology thành 4 ràng buộc để kiểm **câu truy vấn**, và dùng chúng khi train | | Bộ kiểm V_O |
+
+**Vì sao dùng cả OWL và SHACL (bài 3.6, slide "Shapes vs. OWL"):** OWL theo giả định thế giới mở và không có giả định tên duy nhất, nên khó kiểm tra tính đầy đủ và trùng lặp. SHACL kiểm tra theo thế giới đóng. OWL mô tả từ vựng và ngữ nghĩa; SHACL mô tả ràng buộc kiểm tra; luật thời gian nằm ngoài khả năng của OWL (bài 5.1).
+
+**Ontology người khác đã xây (đo ngày 27/11/2026):**
+
+| Nguồn có sẵn | C1, C2 | C3 (thời gian) | C4 (bắt buộc) | Ghi chú |
+|---|---|---|---|---|
+| Schema CypherBench | Có, chính xác cho đồ thị thuộc tính | Có (thuộc tính start/end) | Không | Là TBox nền |
+| `graph_info.json` (tác giả CypherBench chú thích tay, 11 đồ thị) | Không | Có, khớp 100% với dữ liệu | Có, nhưng **lệch dữ liệu ở 65/156 chiều quan hệ (42%)** | Có thêm bản số, đối xứng, quan hệ kéo theo |
+| Ràng buộc thuộc tính Wikidata (76 quan hệ đã nối được PID) | domain 74%, range 93% (theo lớp Wikidata) | Gián tiếp (allowed qualifiers 53%) | **Không có loại ràng buộc này** | single-value 14%, nghịch đảo 9%, đối xứng 3% |
+
+**So sánh nguồn cho C4** trên 2.348 câu Qwen 7B đã sinh ở Giai đoạn 1 (đối chiếu với gold):
+
+| Nguồn sự kiện "bắt buộc" | Số câu bị báo | Trong đó sai thật | Độ chính xác | Bắt được câu sai nhóm OPTIONAL |
+|---|---:|---:|---:|---:|
+| Chú thích tay (`graph_info`) | 34 | 33 | 97,1% | 27/256 |
+| Lấy từ dữ liệu | 61 | 57 | 93,4% | 48/256 |
+
+Mọi câu nguồn chú thích tay báo, nguồn dữ liệu cũng báo; nguồn dữ liệu báo thêm 27 câu, 24 câu sai thật. Trên gold, cả hai nguồn đều 0 báo nhầm. **Kết luận:** không xây ontology từ đầu. Lấy schema và `graph_info` làm nền, rồi sửa và bổ sung bằng dữ liệu thật ở chỗ hai bên lệch (chủ yếu là C4). Khớp với bài *What Does an Ontology Catch?* (2026): mỗi nguồn đánh đổi giữa số lỗi bắt được và số báo nhầm, và ontology viết tay có thể mâu thuẫn với chính dữ liệu của nó.
+
+### 3.5 Pipeline chưng cất và các nhánh so sánh
+
+**Khung lấy từ text-to-SQL:**
+- **Chưng cất mức câu** (Kim & Rush 2016): Student học câu Cypher do Teacher sinh ra. Đây là cách duy nhất dùng được khi Teacher và Student khác bộ tách từ (Gemma khác Qwen). DistilCypherGPT và KID chưng cất theo logit, đòi hỏi Teacher và Student cùng họ.
+- Sinh nhiều ứng viên, lọc, rồi SFT: OmniSQL, Distill-C, ExeSQL.
+- **DPO** với cặp tốt/xấu: SENSE (ACL 2024: bỏ DPO giảm 1,9–2,6 điểm trên BIRD), ExeSQL, Yang và cộng sự 2026 (câu xấu sai chiều).
+
+**Các bước:**
+1. **Teacher sinh ứng viên** cho mỗi câu train: 1 lần greedy + 4 lần lấy mẫu (nhiệt độ 0,7).
+2. **Xử lý trên máy, không dùng gold:** chuẩn hóa chuỗi; chạy trên Neo4j; tính V_O; tự sửa các lỗi sửa được (lật chiều, lọc khoảng thời gian), rồi kiểm lại.
+3. **Dữ liệu SFT:** mỗi câu hỏi giữ 1 ứng viên chạy được, kết quả khác rỗng, V_O = 0, và có kết quả trùng với đa số các ứng viên hợp lệ. Câu hỏi không có ứng viên đạt thì bỏ.
+4. **Cặp DPO:** câu tốt là câu ở bước 3. Câu xấu gồm:
+   - ứng viên tự nhiên (của Teacher và của Student sau SFT) có V_O > 0;
+   - bản sửa tối thiểu của câu tốt, vi phạm **đúng một** ràng buộc: đảo chiều (C1), đổi sang phần tử không tồn tại (C2), so bằng hoặc bỏ lọc khoảng thời gian (C3), đổi OPTIONAL MATCH thành MATCH (C4).
+5. **Train Student:** SFT bằng LoRA (cấu hình khởi điểm theo Struct-SQL: rank 64, alpha 128, lr 1e-4; 2–3 epoch, dừng sớm theo EX trên dev). Sau đó DPO từ checkpoint SFT (beta khoảng 0,1, thêm NLL trên câu tốt để không quên cú pháp, giống tinh thần DPOP của Yang và cộng sự).
+6. **Đánh giá:** chọn cấu hình trên dev, chạy test **một lần**.
+7. **Mở rộng nếu còn thời gian:** GRPO với reward = kết quả trùng với đa số của Teacher, trừ λ × V_O. Chưa có bài nào dùng vi phạm ontology làm reward.
+
+**Các nhánh** (cùng Student, cùng câu hỏi; hai yếu tố tách riêng):
+
+| Nhánh | Dữ liệu SFT | Câu xấu cho DPO | Dựa trên |
+|---|---|---|---|
+| B0 | Không train (zero-shot) | – | Mốc dưới |
+| S-gold | Cypher gold | – | SFT thông thường (Cypher-RI, Struct-SQL) |
+| S-exec | Teacher, lọc "chạy được + đa số" | – | Distill-C, ExeSQL |
+| **S-onto** | S-exec + lọc V_O = 0 | – | **Đề tài** |
+| S-placebo | S-exec + lọc theo ontology bị xáo | – | Đối chứng |
+| D-exec | Checkpoint S-onto | Ứng viên có kết quả khác đa số | SENSE, ExeSQL |
+| D-dir | Checkpoint S-onto | Chỉ câu đảo chiều | Yang và cộng sự 2026 |
+| D-small | Checkpoint S-onto | Câu sai do mô hình nhỏ hơn sinh (ví dụ Qwen3-0.6B), đã kiểm là sai | *Smaller Models, Better Rejects* (2026) |
+| **D-onto** | Checkpoint S-onto | Vi phạm C1–C4 | **Đề tài** |
+| D-placebo | Checkpoint S-onto | Vi phạm theo ontology bị xáo | Đối chứng |
+
+Tham chiếu: Teacher (Gemma 4 31B) và các số công bố (Cypher-RI 69,59; SFT 7B 44,34).
+
+**Giả thuyết (ghi trước khi chạy):**
+- H1: S-onto > S-exec và S-onto > S-placebo (EX, ghép cặp, p < 0,05).
+- H2: D-onto > D-dir, D-onto > D-exec, D-onto > D-placebo; tỷ lệ vi phạm của D-onto thấp nhất.
+- H3: Student tốt nhất đạt hoặc vượt S-gold mà không dùng gold khi tạo dữ liệu.
+
+### 3.6 Thước đo
+
+| Thước đo | Vì sao |
+|---|---|
+| **EX** (chính) | Thước đo chính thức của CypherBench; Cypher-RI, CYQUARK, CypherSmith, CYGNET đều dùng, nên so được |
+| PSJS | Cho điểm từng phần theo đồ thị con MATCH tìm ra; tách lỗi tìm sai chỗ với lỗi trả sai định dạng |
+| Exec | Tỷ lệ chạy được; phản ánh lỗi cú pháp và lỗi chạy |
+| **Tỷ lệ vi phạm ontology** (chung và theo C1–C4) | Đúng mục tiêu GR2: Student có "thấm" ràng buộc không. Bộ kiểm không báo nhầm trên gold nên số đo đáng tin |
+| EX theo loại câu hỏi và theo đồ thị | Ràng buộc nhắm vào từng loại (thời gian, OPTIONAL); test chỉ có 60 câu thời gian nên phải xem riêng |
+| Tỷ lệ giữ lại = EX Student / EX Teacher; số tham số; độ trễ và bộ nhớ khi chạy | Mục đích của chưng cất là nhỏ và nhanh mà vẫn giữ được chất lượng |
+| Bootstrap ghép cặp 95%, McNemar, số câu thắng/thua | Các nhánh chạy trên cùng câu hỏi; chênh lệch dự kiến chỉ vài điểm |
+
+**Không dùng BLEU hay exact match:** hai truy vấn viết khác nhau vẫn có thể cùng đúng. Neo4j ghi nhận exact match rất nhạy với khác biệt nhỏ; CypherSmith cho thấy cách so chuỗi kết quả quá chặt (EX-A 29,3) cho điểm thấp hơn nhiều so với EX (51,4) trên cùng mô hình.
+
+### 3.7 Chạy ở đâu
+
+| Việc | Ở đâu |
+|---|---|
+| Teacher sinh dữ liệu | 1 GPU 80 GB thuê theo giờ, vLLM bf16 |
+| Chạy Cypher, tính V_O, chấm điểm | Máy cá nhân (Neo4j đã có 7 đồ thị test và 3 đồ thị train; cần nạp thêm biology) |
+| SFT và DPO cho Student | Cùng GPU thuê (nhanh), hoặc Kaggle 2×T4 (miễn phí, chậm hơn) |
+| Student sinh trên dev và test | vLLM trên GPU thuê, hoặc MLX trên máy |
+
+Ước tính thô: khoảng 10–15 giờ GPU cho toàn bộ (Teacher 1–2 giờ, 8 lần train LoRA, các lần đánh giá). Chi phí phụ thuộc giá thuê tại thời điểm chạy.
+
+**Đã chuẩn bị (27/11/2026):** `src/teacher_build_prompts.py` dựng 10.877 prompt (A 2.348, B 7.087 sau khi bỏ 5 câu trùng, C 1.442; sha256 ea012bb7c1f0dca3; 2.348 prompt test giống hệt Giai đoạn 1); `runpod/gen_teacher.py` (vLLM, ghi theo lô, chạy lại tự bỏ câu đã xong, tự dừng nếu prompt có hơn 1 token `<bos>`, dừng ở 3 token kết thúc của Gemma 4); `src/teacher_collect.py` (gom và kiểm định dạng); hướng dẫn `runpod/README.md`. Kiểm bằng bộ tách từ thật của Gemma 4: 1 token `<bos>`, prompt trung bình 758 token, dài nhất 1.089.
+
+### 3.8 Rủi ro và cách xử lý
+
+| Rủi ro | Cách xử lý |
+|---|---|
+| Teacher tái lập dưới 70% | Kiểm template chat, chạy bf16; nếu vẫn thấp thì báo thầy, dự phòng Gemma 4 26B-A4B |
+| Teacher ít vi phạm nên bộ lọc ontology loại được ít câu | Báo tỷ lệ giữ lại; khi đó tác dụng chính nằm ở DPO với câu xấu nhắm theo ràng buộc |
+| Chênh lệch tổng nhỏ vì test có ít câu thời gian | Báo EX theo loại câu hỏi và tỷ lệ vi phạm; dùng kiểm định ghép cặp |
+| Teacher có thể đã thấy test CypherBench | Dữ liệu chưng cất chỉ từ câu train; điểm Teacher trên test chỉ để tham chiếu |
+| Nạp biology (2,4 GB) thiếu bộ nhớ | Nạp từ host như đã làm với politics và movie |
+
+### 3.9 Lịch 4 tuần
+
+| Tuần | Việc | Đầu ra |
 |---|---|---|
-| Dữ liệu SFT | Chỉ chưng cất đầu ra của Teacher có V_O(q) = 0 | Có: ràng buộc cứng trên tín hiệu chưng cất |
-| DPO | Cặp (q thỏa C_O, q vi phạm C_O): đẩy Student xa đúng loại vi phạm | Có: ràng buộc mềm qua mục tiêu ưu tiên |
-| Đánh giá | Tỷ lệ vi phạm V_O của Student so với Teacher | Đo xem ràng buộc có được học vào model không |
-| Chạy verifier sau Student | Sửa đầu ra lúc dùng | **Không**: đó là sửa đầu ra; chỉ báo riêng, không tính là đóng góp chưng cất |
+| 1 | Nạp biology; kiểm gold train; kiểm bộ kiểm trên gold biology; Teacher chạy test (tái lập 77,6) và sinh ứng viên cho train và dev | Điểm Teacher; bộ ứng viên |
+| 2 | Tạo 4 bộ dữ liệu SFT; train 4 nhánh S-*; đánh giá trên dev | Checkpoint SFT tốt nhất |
+| 3 | Tạo 4 bộ cặp DPO; train 4 nhánh D-*; đánh giá trên dev | Cấu hình cuối |
+| 4 | Chạy test một lần; phân tích; viết báo cáo | Bảng kết quả, kiểm định |
 
-```
-Câu hỏi (không dùng Cypher gold)
- → Pipeline giai đoạn 1 (Teacher + ontology) sinh K ứng viên/câu
- → tính V_O cho từng ứng viên (+ chạy được trên Neo4j)
- → SFT: ứng viên có V_O = 0
- → DPO: (V_O = 0) tốt hơn (V_O > 0)
- → Student Qwen2.5-Coder-1,5B, đánh giá trên 7 đồ thị test
-```
+### 3.10 Căn cứ từng bước, điểm mới, và mức sẵn sàng để viết bài báo
 
-### 3.3 Rủi ro: tập train có gold
+**Mỗi bước dựa trên bài nào, vì sao, và đề tài thay đổi gì:**
 
-Trên train, CypherBench có Cypher gold. Nếu lọc dữ liệu chưng cất bằng cách so kết quả với gold, gold là bộ lọc mạnh nhất. Phản biện sẽ hỏi "ontology lọc thêm được gì?", và đóng góp dễ bị xem là rejection sampling thông thường.
+| Bước | Dựa trên | Vì sao chọn | Đề tài thay đổi gì |
+|---|---|---|---|
+| Benchmark, EX/PSJS/Exec | CypherBench (Feng và cộng sự, ACL 2025) | Test trên đồ thị chưa thấy; chấm bằng thực thi; mọi bài SOTA dùng | Thêm tỷ lệ vi phạm ontology theo từng ràng buộc; kiểm định ghép cặp |
+| Teacher | CYGNET (arXiv 2606.04645), bảng 10 | Cùng prompt, cùng code chấm, 77,6% | Không đổi (theo yêu cầu của thầy) |
+| Student | Struct-SQL (arXiv 2512.17053); *Small Models Struggle...* (ACL Findings 2025) | Có tiền lệ chưng cất; tránh Student quá nhỏ | Không đổi |
+| Chưng cất mức câu | Kim & Rush (EMNLP 2016) | Teacher và Student khác bộ tách từ | Không đổi |
+| Sinh nhiều ứng viên, chọn theo đa số | Self-consistency (Wang và cộng sự, ICLR 2023); OmniSQL (2025) | Chọn câu đáng tin mà không cần nhãn | Thêm điều kiện V_O = 0 |
+| Lọc dữ liệu rồi SFT | Distill-C (2025); ExeSQL (EMNLP Findings 2025) | Baseline chuẩn: chỉ lọc "chạy được" | **Lọc bằng ontology thay cho gold** |
+| DPO | DPO (Rafailov và cộng sự, NeurIPS 2023); SENSE (ACL 2024); ExeSQL | Đã chứng minh có ích cho sinh truy vấn | Câu xấu theo ontology, không cần gold |
+| Câu xấu sai chiều | Yang và cộng sự (IPM 2026) | Bài Text-to-Cypher gần nhất dùng câu xấu theo ràng buộc | **Mở rộng từ 1 ràng buộc schema lên 4 ràng buộc, trong đó 2 ràng buộc ngoài schema** |
+| Chọn câu xấu | *Smaller Models, Better Rejects* (arXiv 2609.38987) | Cách chọn câu xấu ảnh hưởng mạnh | **Câu xấu sửa tối thiểu, vi phạm đúng 1 ràng buộc** |
+| Thêm NLL vào DPO | Iterative RPO (Pang và cộng sự, NeurIPS 2024); DPOP (Pal và cộng sự 2024), Yang và cộng sự dùng | Tránh quên cú pháp | Không đổi |
+| Xây ontology | Ontology Development 101 (Noy & McGuinness 2001); câu hỏi năng lực (Grüninger & Fox 1995); OWL 2; SHACL (W3C 2017) | Phương pháp chuẩn của môn KG | **Biên dịch ontology thành ràng buộc trên câu truy vấn, dùng khi train** |
+| Chọn nguồn ontology | *What Does an Ontology Catch?* (arXiv 2610.37809) | So nguồn ontology cho bộ kiểm lúc chạy | **Đưa so sánh nguồn sang lúc train** |
+| Đối chứng placebo | Min và cộng sự (EMNLP 2022) dùng nhãn ngẫu nhiên làm đối chứng | Tách tác dụng của nội dung khỏi hình thức | Xáo sự kiện ontology, giữ luật |
+| Kiểm định | Bootstrap ghép cặp (Koehn, EMNLP 2004); McNemar (Dietterich 1998) | So trên cùng câu hỏi | Không đổi |
 
-**Cách đặt bài toán để ontology có vai trò không thay thế được: chưng cất không cần nhãn.** Giả định như khi triển khai trên một KG mới: có câu hỏi, không có Cypher đúng. Khi đó ontology là thứ duy nhất kiểm được Teacher. Gold chỉ dùng làm cận trên để đo khoảng cách.
+**Điểm mới so với các bài gần nhất:**
 
-| Nhánh (cùng Student, cùng câu hỏi, cùng ngân sách) | Bộ lọc dữ liệu | Mục đích |
-|---|---|---|
-| G0 | Không chưng cất (Student zero-shot) | Mốc dưới |
-| G1 | Teacher không lọc | Chưng cất thường |
-| G2 | Chỉ lọc "chạy được trên Neo4j" | Bộ lọc không cần tri thức |
-| G3 | Lọc theo schema | Tách phần lợi của schema |
-| **G4** | **Lọc + DPO theo ontology tự xây** | **Đóng góp chính** |
-| G5 | Lọc + DPO theo ontology placebo | Loại trừ hiệu ứng "lọc bớt dữ liệu" |
-| G6 | Lọc theo gold | Cận trên (cần nhãn) |
+| Bài | Ràng buộc gì | Dùng ở đâu | Cần gold | Đồ thị chưa thấy |
+|---|---|---|---|---|
+| DistilCypherGPT (DMKD 2025) | Không | Chưng cất theo logit | Có | Không |
+| Yang và cộng sự (IPM 2026) | Chiều quan hệ (schema) | DPO | Có (template) | Không |
+| SENSE (ACL 2024) | Không (đúng/sai theo gold) | DPO | Có | Có (Spider/BIRD) |
+| Reasoning-SQL (COLM 2025) | Schema linking | Reward GRPO | Có | Có |
+| STRuCT-LLM (ICLR 2026) | Khoảng cách sửa đồ thị | Reward GRPO | Có | Có |
+| *What Does an Ontology Catch?* (2026) | Ontology (3 nguồn) | Kiểm lúc chạy | Không | Không áp dụng |
+| **Đề tài** | **Ontology: chiều/kiểu, tồn tại, thời gian, bắt buộc** | **Lọc dữ liệu + câu xấu cho DPO** | **Không** | **Có** |
 
-Luận điểm cần chứng minh: **G4 tiến gần G6 và vượt G2, G3, G5**. Tức là ontology tự xây thay được nhãn gold khi chưng cất. Điều này cũng nối với RQ3 (KG bất kỳ).
+Khung SFT + DPO tự nó **không mới**. Điểm mới nằm ở:
+1. Ràng buộc mức ontology (ngoài schema) được dùng khi train.
+2. Không cần gold khi tạo dữ liệu.
+3. Câu xấu sửa tối thiểu, mỗi câu vi phạm đúng một ràng buộc.
+4. So sánh nguồn ontology lúc train.
 
-Thí nghiệm phụ cho DPO: phản ví dụ **vi phạm ontology** so với phản ví dụ **sai bất kỳ** (cùng số cặp). Câu hỏi: Student học được "vì sao sai" hay chỉ học "cái này sai"? Đo bằng tỷ lệ vi phạm V_O và EX trên các nhóm time-sensitive và optional-match.
+**Đủ để viết bài báo chưa:**
 
-### 3.4 Thước đo
-
-- EX, PSJS, Exec.
-- **Tỷ lệ vi phạm ontology** V_O, theo từng loại ràng buộc, so giữa Student và Teacher.
-- Tỷ lệ giữ lại dữ liệu sau lọc, và độ chính xác của bộ lọc (so với gold, chỉ để phân tích).
-- Kích thước model, độ trễ trên máy biên (Apple M5).
-
-**So với Cypher-RI:** theo cách ở mục 1.7, tức điểm neo SFT 44,34 cộng với lập luận hiệu quả.
+| Đã có | Cần thêm cho bài báo |
+|---|---|
+| Hạ tầng CypherBench, code chấm chính thức | Kết quả các nhánh S-* và D-* có ý nghĩa thống kê |
+| Bộ kiểm 0 báo nhầm trên 8.590 câu gold | Ablation bỏ từng ràng buộc C1–C4 |
+| Bằng chứng nhân quả ở Giai đoạn 1 (+3,83, 90/0) | So sánh nguồn ontology khi train (chú thích tay, từ dữ liệu, LLM sinh) |
+| Kế hoạch Teacher, Student, chưng cất | Thêm 1 Student khác họ để chứng minh không phụ thuộc mô hình |
+| | Nếu có thời gian: benchmark thứ hai có ontology chuyên ngành, ví dụ bio2C (đồ thị RNA-KG xây trên ontology) |
 
 ---
 
@@ -765,6 +951,10 @@ Thí nghiệm phụ cho DPO: phản ví dụ **vi phạm ontology** so với ph�
 | 20/11/2026 | **Thẻ ontology trong prompt không phải đóng góp chính**; chuyển sang dùng ontology chủ động (kiểm/sửa, chọn ứng viên, huấn luyện) | C = placebo trên cả hai backend |
 | 20/11/2026 | Tinh chỉnh chỉ trên **dev (đồ thị train)**, chốt verifier v1 rồi chạy test **một lần** | Tránh rò rỉ từ test; kết quả test (+3,83) khớp dev1 ngẫu nhiên (+4,0) |
 | 21/11/2026 | Luật chỉ được gửi cho Teacher sửa khi **đã kích hoạt trên dev ≥ 20 câu và 0 câu thua**; kết quả test `repair-v1` giữ nguyên 34,03 | O_SEMANTIC_DIR chưa từng kích hoạt trên dev, đến test làm hỏng 42 câu |
+| 24/11/2026 | Theo góp ý của thầy: **không cải thiện Teacher**, chọn Teacher có sẵn ≥ 60%: **Gemma 4 31B zero-shot (77,6% EX trên test CypherBench, theo CYGNET)**. Student: **Qwen3.5-4B** (zero-shot 30,39%) thay cho 1,5B | Thầy yêu cầu Teacher sẵn có, mạnh; khoảng cách 31B xuống 1,5B quá xa (Small Models Struggle to Learn from Strong Reasoners, ACL Findings 2025) |
+| 25/11/2026 | Pipeline chưng cất theo **Arctic-Text2SQL-R1** (SFT rồi GRPO). Baseline: reward thực thi + cú pháp (Arctic) và thêm reward schema linking (Reasoning-SQL). Phương pháp: thêm **reward vi phạm ontology** (4 luật: chiều/kiểu, tồn tại, khoảng thời gian, quan hệ không bắt buộc) và làm sạch dữ liệu SFT bằng ontology. Bỏ luật chiều đọc theo nghĩa | Công thức SFT + GRPO đang dẫn đầu cho mô hình nhỏ text-to-SQL; chưa có bài dùng vi phạm ontology làm reward; bộ kiểm ontology hay báo nhầm (What Does an Ontology Catch?, 2026) nên chỉ giữ luật không làm hỏng câu đúng |
+| 27/11/2026 | Chốt Giai đoạn 2 (mục 3), thay một phần quyết định ngày 24–25/11: Student đổi sang **Qwen3-4B-Instruct-2507**; pipeline chính là **SFT + DPO**, GRPO chuyển thành phần mở rộng; ontology gồm **4 ràng buộc** (C1 chiều/kiểu, C2 tồn tại, C3 khoảng thời gian, C4 quan hệ không bắt buộc), bỏ O_SEMANTIC_DIR và O_TIME_MISSING; dev là đồ thị terrorist_attack | Qwen3.5 dùng kiến trúc lai Gated DeltaNet, cần transformers ≥ 5.2 và kernel riêng, rủi ro trên T4/MLX. Kế hoạch GR2 ghi "hàm Loss hoặc DPO"; DPO chạy offline, việc chạy Cypher làm trên máy, không cần Neo4j trên GPU thuê. Kiểm trên gold: O_SEMANTIC_DIR báo nhầm 519/2.348 câu gold test, O_TIME_MISSING 29 câu; 6 luật còn lại báo nhầm 0/8.590 câu gold |
+| 27/11/2026 | Ontology **không xây từ đầu**: tái sử dụng schema CypherBench và `graph_info.json`, sửa và bổ sung bằng dữ liệu thật; biểu diễn bằng OWL 2 (từ vựng) + SHACL (ràng buộc); xây theo Ontology Development 101. Thêm yếu tố **nguồn ontology** vào thí nghiệm | Ràng buộc C4 từ dữ liệu bắt 48 lỗi (chính xác 93,4%), từ chú thích tay bắt 27 lỗi (97,1%) và là tập con; hai nguồn lệch nhau ở 42% chiều quan hệ; Wikidata không có ràng buộc "bắt buộc" |
 | 21/11/2026 | Giai đoạn 2 đặt là **chưng cất không cần nhãn**: ontology thay gold làm bộ lọc, gold chỉ là cận trên | Train có gold nên lọc bằng gold mạnh nhất; nếu không đặt bài toán như vậy, ontology không có vai trò riêng trong chưng cất |
 
 ## 5. Tái lập kết quả

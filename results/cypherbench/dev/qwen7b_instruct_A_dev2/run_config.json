@@ -1,0 +1,18 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "protocol": "cb_chat",
+ "per_graph": 0,
+ "card": null,
+ "out": "results/cypherbench/dev/qwen7b_instruct_A_dev2",
+ "split": "train",
+ "graphs": [
+  "art",
+  "soccer",
+  "terrorist_attack"
+ ],
+ "qids": "results/cypherbench/dev/dev2_qids.txt",
+ "n": 154,
+ "decoding": "greedy",
+ "backend": "mlx_lm bf16",
+ "machine": "macOS-26.4.1-arm64-arm-64bit"
+}

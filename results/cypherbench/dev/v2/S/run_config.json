@@ -1,0 +1,14 @@
+{
+ "pred_dir": "results/cypherbench/dev/teacher_all",
+ "split": "train",
+ "graphs": [
+  "art",
+  "soccer",
+  "terrorist_attack"
+ ],
+ "level": "schema",
+ "placebo": false,
+ "repair": "none",
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "out": "results/cypherbench/dev/v2/S"
+}

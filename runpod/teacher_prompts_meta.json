@@ -1,0 +1,26 @@
+{
+ "n": 10877,
+ "per_task": {
+  "A": 2348,
+  "B": 7087,
+  "C": 1442
+ },
+ "per_task_graph": {
+  "A/company": 347,
+  "A/fictional_character": 385,
+  "A/flight_accident": 189,
+  "A/geography": 366,
+  "A/movie": 401,
+  "A/nba": 270,
+  "A/politics": 390,
+  "B/art": 2971,
+  "B/biology": 2288,
+  "B/soccer": 1828,
+  "C/terrorist_attack": 1442
+ },
+ "dropped_duplicates": {
+  "B": 5
+ },
+ "sha256_16": "ea012bb7c1f0dca3",
+ "prompt_template": "NL2CYPHER_PROMPT_DEFAULT (cypherbench/baseline/zero_shot_nl2cypher.py)"
+}

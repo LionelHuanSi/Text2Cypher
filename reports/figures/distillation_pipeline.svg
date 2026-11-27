@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1350" viewBox="0 0 1800 1350" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1350" fill="#ffffff"/>
+  <text x="900" y="44" text-anchor="middle" font-size="30" font-weight="bold" fill="#222">Pipeline chưng cất có ràng buộc ontology: Teacher Gemma 4 31B → Student 1,5B</text>
+
+  <!-- Đầu vào -->
+  <rect x="60" y="80" width="360" height="120" rx="12" fill="#f4f4f4" stroke="#666" stroke-width="2.5"/>
+  <text x="240" y="114" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Câu hỏi train CypherBench</text>
+  <text x="240" y="146" text-anchor="middle" font-size="17" fill="#222">8.534 câu, 4 đồ thị train</text>
+  <text x="240" y="174" text-anchor="middle" font-size="17" fill="#555">không dùng Cypher gold</text>
+
+  <rect x="450" y="80" width="360" height="120" rx="12" fill="#dbe7f7" stroke="#1f4e8c" stroke-width="2.5"/>
+  <text x="630" y="114" text-anchor="middle" font-size="20" font-weight="bold" fill="#163a69">Ontology Builder</text>
+  <text x="630" y="146" text-anchor="middle" font-size="17" fill="#222">Neo4j + Wikidata, tự động</text>
+  <text x="630" y="174" text-anchor="middle" font-size="17" fill="#222">thời gian, bắt buộc, chiều, nghĩa</text>
+
+  <rect x="840" y="80" width="360" height="120" rx="12" fill="#fdf1e3" stroke="#b5651d" stroke-width="2.5"/>
+  <text x="1020" y="114" text-anchor="middle" font-size="20" font-weight="bold" fill="#7a4210">Teacher: Gemma 4 31B</text>
+  <text x="1020" y="146" text-anchor="middle" font-size="17" fill="#222">zero-shot, 77,6% EX (CYGNET)</text>
+  <text x="1020" y="174" text-anchor="middle" font-size="17" fill="#555">chỉ dùng câu Cypher sinh ra</text>
+
+  <g stroke="#444" stroke-width="2.5" marker-end="url(#ar)" fill="none">
+    <path d="M240,200 L240,222 L630,222 L630,240"/>
+    <path d="M1020,200 L1020,222 L630,222"/>
+  </g>
+  <path d="M630,200 L630,222" stroke="#444" stroke-width="2.5"/>
+
+  <!-- Bước 1 -->
+  <rect x="60" y="244" width="1140" height="100" rx="12" fill="#fdf1e3" stroke="#b5651d" stroke-width="2.5"/>
+  <text x="80" y="280" font-size="22" font-weight="bold" fill="#7a4210">1. Teacher sinh ứng viên</text>
+  <text x="80" y="316" font-size="18" fill="#222">Mỗi câu hỏi: 1 lần greedy + 4 lần lấy mẫu (nhiệt độ 0,7) → khoảng 43 nghìn câu Cypher ứng viên</text>
+
+  <line x1="630" y1="344" x2="630" y2="380" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Bước 2 -->
+  <rect x="60" y="384" width="1140" height="190" rx="12" fill="#edf3fb" stroke="#1f4e8c" stroke-width="2.5"/>
+  <text x="80" y="420" font-size="22" font-weight="bold" fill="#163a69">2. Kiểm tra từng ứng viên (không cần gold)</text>
+  <rect x="90" y="440" width="340" height="114" rx="8" fill="#fff" stroke="#1f4e8c"/>
+  <text x="260" y="472" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Chạy trên Neo4j</text>
+  <text x="260" y="502" text-anchor="middle" font-size="16" fill="#222">lỗi cú pháp, lỗi chạy,</text>
+  <text x="260" y="526" text-anchor="middle" font-size="16" fill="#222">kết quả rỗng</text>
+  <rect x="460" y="440" width="340" height="114" rx="8" fill="#dbe7f7" stroke="#1f4e8c" stroke-width="2"/>
+  <text x="630" y="472" text-anchor="middle" font-size="18" font-weight="bold" fill="#163a69">Bộ kiểm ontology</text>
+  <text x="630" y="502" text-anchor="middle" font-size="16" fill="#222">đếm số vi phạm V_O(y):</text>
+  <text x="630" y="526" text-anchor="middle" font-size="16" fill="#222">thời gian, OPTIONAL, chiều, kiểu</text>
+  <rect x="830" y="440" width="340" height="114" rx="8" fill="#fff" stroke="#b5651d"/>
+  <text x="1000" y="472" text-anchor="middle" font-size="18" font-weight="bold" fill="#7a4210">Teacher sửa lại 1 lần</text>
+  <text x="1000" y="502" text-anchor="middle" font-size="16" fill="#222">với câu vi phạm, kèm thông báo</text>
+  <text x="1000" y="526" text-anchor="middle" font-size="16" fill="#222">cụ thể từ ontology</text>
+  <g stroke="#444" stroke-width="2" marker-end="url(#ar)">
+    <line x1="430" y1="497" x2="456" y2="497"/>
+    <line x1="800" y1="497" x2="826" y2="497"/>
+  </g>
+
+  <g stroke="#444" stroke-width="2.5" marker-end="url(#ar)" fill="none">
+    <path d="M340,574 L340,610"/>
+    <path d="M920,574 L920,610"/>
+  </g>
+
+  <!-- Bước 3 -->
+  <rect x="60" y="614" width="555" height="230" rx="12" fill="#eef7ef" stroke="#2e6b3a" stroke-width="2.5"/>
+  <text x="80" y="650" font-size="22" font-weight="bold" fill="#1d4a27">3a. Dữ liệu SFT</text>
+  <text font-size="17" fill="#222">
+    <tspan x="80" y="686">Giữ ứng viên chạy được và V_O = 0</tspan>
+    <tspan x="80" y="716">Mỗi câu hỏi chọn 1 câu: bỏ phiếu theo</tspan>
+    <tspan x="80" y="744">kết quả chạy giữa các ứng viên hợp lệ</tspan>
+    <tspan x="80" y="782">Câu hỏi không còn ứng viên hợp lệ: bỏ</tspan>
+    <tspan x="80" y="812" fill="#555">(baseline: lọc bằng gold làm cận trên)</tspan>
+  </text>
+
+  <rect x="645" y="614" width="555" height="230" rx="12" fill="#eef7ef" stroke="#2e6b3a" stroke-width="2.5"/>
+  <text x="665" y="650" font-size="22" font-weight="bold" fill="#1d4a27">3b. Cặp DPO (tốt, xấu)</text>
+  <text font-size="17" fill="#222">
+    <tspan x="665" y="686">Tốt: câu đã chọn ở 3a</tspan>
+    <tspan x="665" y="716">Xấu (i): ứng viên của Teacher có V_O &gt; 0</tspan>
+    <tspan x="665" y="746" font-weight="bold" fill="#163a69">Xấu (ii): sửa tối thiểu câu tốt, vi phạm</tspan>
+    <tspan x="665" y="772" font-weight="bold" fill="#163a69">đúng 1 ràng buộc: đảo chiều, bỏ lọc năm,</tspan>
+    <tspan x="665" y="798" font-weight="bold" fill="#163a69">MATCH thay OPTIONAL, so bằng trên khoảng</tspan>
+    <tspan x="665" y="828" fill="#555">(điểm mới chính của đề tài)</tspan>
+  </text>
+
+  <g stroke="#444" stroke-width="2.5" marker-end="url(#ar)" fill="none">
+    <path d="M340,844 L340,866 L630,866 L630,886"/>
+    <path d="M920,844 L920,866 L630,866"/>
+  </g>
+
+  <!-- Bước 4 -->
+  <rect x="60" y="890" width="1140" height="150" rx="12" fill="#fdf1e3" stroke="#b5651d" stroke-width="2.5"/>
+  <text x="80" y="926" font-size="22" font-weight="bold" fill="#7a4210">4. Huấn luyện Student: Qwen2.5-Coder-1.5B-Instruct (LoRA, máy cá nhân / Kaggle)</text>
+  <g font-size="18" text-anchor="middle">
+    <rect x="90" y="946" width="300" height="70" rx="8" fill="#fff" stroke="#b5651d"/>
+    <text x="240" y="976" font-weight="bold" fill="#222">SFT</text>
+    <text x="240" y="1002" font-size="16" fill="#222">trên dữ liệu 3a</text>
+    <rect x="480" y="946" width="300" height="70" rx="8" fill="#dbe7f7" stroke="#1f4e8c" stroke-width="2"/>
+    <text x="630" y="976" font-weight="bold" fill="#163a69">DPO</text>
+    <text x="630" y="1002" font-size="16" fill="#222">trên cặp 3b</text>
+    <rect x="870" y="946" width="300" height="70" rx="8" fill="#fff" stroke="#999" stroke-dasharray="8 5"/>
+    <text x="1020" y="976" font-weight="bold" fill="#555">GRPO (tùy chọn)</text>
+    <text x="1020" y="1002" font-size="16" fill="#555">reward: chạy được − V_O</text>
+  </g>
+  <g stroke="#444" stroke-width="2" marker-end="url(#ar)">
+    <line x1="390" y1="981" x2="476" y2="981"/>
+    <line x1="780" y1="981" x2="866" y2="981"/>
+  </g>
+
+  <line x1="630" y1="1040" x2="630" y2="1076" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Bước 5 -->
+  <rect x="60" y="1080" width="1140" height="120" rx="12" fill="#2e6b3a" stroke="#1d4a27" stroke-width="2.5"/>
+  <text x="80" y="1116" font-size="22" font-weight="bold" fill="#ffffff">5. Đánh giá trên test CypherBench: 2.348 câu, 7 đồ thị chưa thấy, chạy một lần</text>
+  <text x="80" y="1150" font-size="18" fill="#ffffff">EX, PSJS, Exec, tỷ lệ vi phạm ontology, độ trễ trên máy cá nhân</text>
+  <text x="80" y="1180" font-size="18" fill="#ffffff">So ghép cặp: bootstrap khoảng tin cậy 95%, McNemar, số câu thắng / thua</text>
+
+  <!-- Cột so sánh -->
+  <rect x="1240" y="80" width="510" height="1120" rx="12" fill="#fafafa" stroke="#999" stroke-width="2"/>
+  <text x="1495" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Các nhánh so sánh (cùng Student)</text>
+  <g font-size="17" fill="#222">
+    <text x="1262" y="164" font-weight="bold">Mốc</text>
+    <text x="1262" y="194">S0  Student zero-shot</text>
+    <text x="1262" y="222">S1  SFT trên gold (cách thông thường)</text>
+
+    <text x="1262" y="270" font-weight="bold">Chưng cất, đổi cách lọc dữ liệu</text>
+    <text x="1262" y="300">S2  Không lọc (câu greedy của Teacher)</text>
+    <text x="1262" y="328">S3  Chỉ lọc "chạy được"</text>
+    <text x="1290" y="352" font-size="15" fill="#555">(kiểu Distill-C, ExeSQL)</text>
+    <text x="1262" y="380">S4  Lọc theo schema</text>
+    <text x="1262" y="408" font-weight="bold" fill="#163a69">S5  Lọc theo ontology</text>
+    <text x="1262" y="436">S6  Lọc theo placebo</text>
+    <text x="1262" y="464">S7  Lọc bằng gold (cận trên)</text>
+    <text x="1290" y="488" font-size="15" fill="#555">(kiểu Schema Selection SFT)</text>
+
+    <text x="1262" y="536" font-weight="bold">Thêm DPO, đổi cách chọn câu xấu</text>
+    <text x="1262" y="566">S8  Câu xấu chỉ đảo chiều</text>
+    <text x="1290" y="590" font-size="15" fill="#555">(chạy lại ý của Yang và cộng sự 2026)</text>
+    <text x="1262" y="618">S9  Câu xấu do mô hình nhỏ sinh</text>
+    <text x="1290" y="642" font-size="15" fill="#555">(Smaller Models, Better Rejects)</text>
+    <text x="1262" y="670" font-weight="bold" fill="#163a69">S10 Câu xấu nhắm theo ontology</text>
+    <text x="1290" y="694" font-size="15" fill="#163a69">(nhánh chính)</text>
+    <text x="1262" y="722">S11 Câu xấu nhắm theo placebo</text>
+
+    <text x="1262" y="770" font-weight="bold">Ngoài (nếu kịp)</text>
+    <text x="1262" y="800">S12 Dữ liệu CYQUARK sinh trên</text>
+    <text x="1290" y="824">đồ thị train (có code)</text>
+
+    <text x="1262" y="872" font-weight="bold">Mốc tham chiếu (số công bố)</text>
+    <text x="1262" y="902">Teacher Gemma 4 31B: 77,6</text>
+    <text x="1262" y="930">Cypher-RI 7B: 69,59</text>
+    <text x="1262" y="958">SFT 7B (Cypher-RI): 44,34</text>
+
+    <text x="1262" y="1006" font-weight="bold">Dữ liệu</text>
+    <text x="1262" y="1036">Dev: 1 đồ thị train giữ lại</text>
+    <text x="1262" y="1064">Test: 7 đồ thị, chạy một lần</text>
+    <text x="1262" y="1092">Biology cần nạp Neo4j</text>
+    <text x="1262" y="1120">(để chạy kiểm tra)</text>
+  </g>
+
+  <text x="60" y="1250" font-size="18" fill="#444">Câu hỏi chính: (1) ontology thay gold làm bộ lọc đạt gần mức gold không (S5 so với S7, S3, S4, S6);</text>
+  <text x="60" y="1280" font-size="18" fill="#444">(2) câu xấu nhắm theo ontology có tốt hơn câu xấu đảo chiều và câu xấu do mô hình nhỏ sinh không (S10 so với S8, S9, S11).</text>
+  <text x="60" y="1316" font-size="16" fill="#777">Chưng cất ở mức câu: Student chỉ học câu Cypher Teacher sinh ra, không dùng xác suất từng token, nên đổi được Teacher bất kỳ.</text>
+</svg>

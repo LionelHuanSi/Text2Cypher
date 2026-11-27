@@ -1,0 +1,104 @@
+{
+ "n": 454,
+ "overall": {
+  "execution_accuracy": 0.2269,
+  "psjs": 0.3207,
+  "executable": 0.8502
+ },
+ "EX_ci95": [
+  0.1872,
+  0.2687
+ ],
+ "by_graph": {
+  "art": {
+   "n": 138,
+   "execution_accuracy": 0.1522,
+   "psjs": 0.2403,
+   "executable": 0.7826
+  },
+  "soccer": {
+   "n": 178,
+   "execution_accuracy": 0.236,
+   "psjs": 0.3137,
+   "executable": 0.9045
+  },
+  "terrorist_attack": {
+   "n": 138,
+   "execution_accuracy": 0.2899,
+   "psjs": 0.4101,
+   "executable": 0.8478
+  }
+ },
+ "by_match": {
+  "basic_(n)": {
+   "n": 4,
+   "EX": 0.75
+  },
+  "basic_(n)-(m0)": {
+   "n": 2,
+   "EX": 0.5
+  },
+  "basic_(n)-(m0)-(m1*)": {
+   "n": 46,
+   "EX": 0.087
+  },
+  "basic_(n)-(m0*)": {
+   "n": 82,
+   "EX": 0.439
+  },
+  "basic_(n)-(m0*),(n)-(m1*)": {
+   "n": 62,
+   "EX": 0.2742
+  },
+  "basic_(n*)": {
+   "n": 33,
+   "EX": 0.8182
+  },
+  "special_comparison": {
+   "n": 21,
+   "EX": 0.3333
+  },
+  "special_optional-match": {
+   "n": 76,
+   "EX": 0.0
+  },
+  "special_three-node-groupby": {
+   "n": 46,
+   "EX": 0.1087
+  },
+  "special_time-sensitive": {
+   "n": 45,
+   "EX": 0.0
+  },
+  "special_union": {
+   "n": 37,
+   "EX": 0.0811
+  }
+ },
+ "by_return": {
+  "n_agg": {
+   "n": 28,
+   "EX": 0.3214
+  },
+  "n_argmax": {
+   "n": 10,
+   "EX": 0.3
+  },
+  "n_name": {
+   "n": 30,
+   "EX": 0.2667
+  },
+  "n_order_by": {
+   "n": 15,
+   "EX": 0.2667
+  },
+  "n_prop_combined": {
+   "n": 137,
+   "EX": 0.4599
+  },
+  "n_where": {
+   "n": 9,
+   "EX": 0.1111
+  }
+ }
+}

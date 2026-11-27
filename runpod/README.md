@@ -1,0 +1,97 @@
+# Chạy Teacher (Gemma 4 31B) trên GPU thuê RunPod
+
+Mục tiêu: sinh Cypher cho 3 nhiệm vụ (A test 2.348 câu, C dev 1.442 câu, B train 7.087 câu × 5 lần) trong một lần thuê,
+**khoảng 2–3 giờ, khoảng 5–10 USD**. Phần chạy Cypher và chấm điểm làm trên máy cá nhân (Neo4j ở máy).
+
+Thông số đã kiểm trước trên máy cá nhân (27/11/2026) với bộ tách từ thật của Gemma 4:
+- mô hình `google/gemma-4-31B-it`: không khóa, giấy phép Apache 2.0, không bắt buộc token HuggingFace;
+- prompt sau chat template có đúng 1 token `<bos>`; tắt chế độ suy nghĩ thì template tự chèn kênh suy nghĩ rỗng;
+- prompt trung bình 758 token, dài nhất 1.089 token (giới hạn 4.096 là đủ); tổng 8,25 triệu token đầu vào;
+- 2.348 prompt test giống hệt từng ký tự với prompt đã dùng cho Qwen 7B ở Giai đoạn 1.
+
+## Chuẩn bị trên máy cá nhân (đã làm)
+
+```bash
+cd src && ../.venv-cb/bin/python teacher_build_prompts.py      # tạo runpod/teacher_prompts.jsonl (10.877 dòng, sha256 ea012bb7c1f0dca3)
+```
+Hai file cần tải lên máy thuê: `runpod/gen_teacher.py` và `runpod/teacher_prompts.jsonl` (khoảng 31 MB).
+
+## Bước 1. Tạo máy (pod) trên RunPod
+
+- GPU: **1 × H100 80GB** (hoặc **A100 80GB**, rẻ hơn, chậm hơn một chút).
+- Template: **RunPod PyTorch** (có JupyterLab để tải file lên và tải về).
+- Container disk: 50 GB. **Volume disk: 150 GB**, gắn vào `/workspace` (trọng số mô hình khoảng 62 GB).
+- Bấm Deploy, đợi máy chạy, mở **JupyterLab**.
+
+## Bước 2. Cài đặt và tải mô hình (khoảng 10–20 phút)
+
+Trong JupyterLab: tải `gen_teacher.py` và `teacher_prompts.jsonl` vào `/workspace`, rồi mở Terminal:
+
+```bash
+cd /workspace
+mkdir -p /workspace/tmp && export TMPDIR=/workspace/tmp
+pip install --no-cache-dir --ignore-installed PyJWT     # PyJWT do Ubuntu cài, pip không gỡ được (lỗi 27/11/2026)
+pip install --no-cache-dir -U vllm
+python -c "import vllm, torch; print('vllm', vllm.__version__, 'torch', torch.__version__, torch.cuda.get_device_name(0))"
+export HF_HOME=/workspace/hf
+python -c "from huggingface_hub import snapshot_download as s; print(s('google/gemma-4-31B-it'))"
+```
+(Bản huggingface_hub mới đã bỏ lệnh `huggingface-cli`; dùng hàm Python ở trên hoặc lệnh `hf download`.)
+Nếu vLLM báo không hỗ trợ `gemma4`, cài bản mới theo hướng dẫn chính thức của vLLM cho Gemma 4:
+```bash
+pip install -U vllm --pre --extra-index-url https://wheels.vllm.ai/nightly/cu129 --extra-index-url https://download.pytorch.org/whl/cu129
+```
+
+## Bước 3. Chạy thử 49 câu test (bắt buộc, vài phút)
+
+```bash
+export HF_HOME=/workspace/hf
+python gen_teacher.py --prompts teacher_prompts.jsonl --out out_smoke --tasks A --smoke 7 2>&1 | tee smoke.log
+```
+Kiểm ngay trong log:
+- dòng `số <bos>: 1` (nếu lớn hơn 1, script tự dừng);
+- dòng `stop_token_ids: [1, 106, 50]`;
+- tốc độ `câu/s`.
+
+Nén và tải `out_smoke/` về máy (JupyterLab: chuột phải, Download). Trên máy cá nhân:
+```bash
+.venv-cb/bin/python src/teacher_collect.py --src <thư mục out_smoke đã tải> --slug gemma-4-31b-it-smoke
+.venv-cb/bin/python src/cb_evaluate.py --pred_dir results/cypherbench/teacher/gemma-4-31b-it-smoke/test --split test
+```
+**Chỉ chạy tiếp khi cả ba điều đúng:**
+1. định dạng: `empty`, `multi_line`, `truncated`, `thinking_or_template_leak` gần 0%; `not_cypher_start` dưới 2%;
+2. EX trên 49 câu khoảng 65–90% (49 câu nên dao động lớn; mốc công bố là 77,6%);
+3. tốc độ đủ để chạy hết trong khoảng 2 giờ.
+
+Nếu một điều sai: dừng, sửa, chạy thử lại. Máy vẫn chạy nên chỉ mất vài phút tiền thuê.
+
+## Bước 4. Chạy đủ (khoảng 1–2 giờ)
+
+```bash
+export HF_HOME=/workspace/hf
+nohup python gen_teacher.py --prompts teacher_prompts.jsonl --out out --tasks A C B > full.log 2>&1 &
+tail -f full.log            # Ctrl+C chỉ thoát xem log, không dừng chương trình
+```
+- Chạy theo thứ tự A (test), C (dev), rồi B (train). Mỗi lô 512 câu được ghi ngay ra file.
+- Nếu bị ngắt: chạy lại đúng lệnh trên, script tự bỏ qua câu đã xong.
+
+## Bước 5. Kiểm tra và tải kết quả về
+
+```bash
+wc -l out/*.jsonl           # mong đợi: A_greedy 2348, C_greedy 1442, B_greedy 7087, B_sample 7087
+tar czf teacher_out.tgz out full.log smoke.log
+```
+Tải `teacher_out.tgz` về máy cá nhân, giải nén vào `runpod/out/`, rồi chạy `src/teacher_collect.py` để kiểm tra.
+
+## Bước 6. Xóa máy thuê
+
+Trong trang RunPod: **Terminate** pod và **xóa volume**. Chỉ "Stop" thì volume 150 GB vẫn bị tính tiền.
+
+## Sau khi có kết quả (trên máy cá nhân)
+
+```bash
+.venv-cb/bin/python src/teacher_collect.py
+.venv-cb/bin/python src/cb_evaluate.py --pred_dir results/cypherbench/teacher/gemma-4-31b-it/test --split test
+.venv-cb/bin/python src/cb_evaluate.py --pred_dir results/cypherbench/teacher/gemma-4-31b-it/dev --split train --graphs terrorist_attack
+```
+Điền kết quả vào tài liệu "Phương án Giai đoạn 2" (mục Kết quả Teacher) và `reports/BAO_CAO.md`.
