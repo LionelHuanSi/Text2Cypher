@@ -1,0 +1,213 @@
+@prefix : <http://text2cypher.local/onto/fictional_character#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/fictional_character> a owl:Ontology ;
+    rdfs:label "CypherBench fictional_character application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:basedIn a owl:ObjectProperty ;
+    rdfs:label "basedIn" ;
+    t2c:factSource [ rdfs:label "Organization-basedIn->Location" ;
+            t2c:objParticipation 7.91e-02 ;
+            t2c:objsPerSubjFracOne 9.697e-01 ;
+            t2c:subjParticipation 3.78e-02 ;
+            t2c:subjsPerObjFracOne 7.447e-01 ] ;
+    rdfs:comment "city or town where an organization's headquarters is or has been situated. Use P276 qualifier for specific building"@en ;
+    rdfs:domain :Organization ;
+    rdfs:range :Location ;
+    skos:closeMatch wd:P159 .
+
+:birth_name a owl:DatatypeProperty ;
+    rdfs:label "birth_name" ;
+    rdfs:domain :Character ;
+    rdfs:range xsd:string .
+
+:bornIn a owl:ObjectProperty ;
+    rdfs:label "bornIn" ;
+    t2c:factSource [ rdfs:label "Character-bornIn->Location" ;
+            t2c:objParticipation 3.771e-01 ;
+            t2c:objsPerSubjFracOne 9.981e-01 ;
+            t2c:subjParticipation 2.04e-02 ;
+            t2c:subjsPerObjFracOne 6.295e-01 ] ;
+    rdfs:comment "most specific known birth location of a person, animal or fictional character"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Location ;
+    skos:closeMatch wd:P19 .
+
+:copyright_holder a owl:DatatypeProperty ;
+    rdfs:label "copyright_holder" ;
+    rdfs:domain :FictionalUniverse ;
+    rdfs:range xsd:string .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Character ;
+    rdfs:range xsd:string .
+
+:creator a owl:DatatypeProperty ;
+    rdfs:label "creator" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Character :FictionalUniverse ) ] ;
+    rdfs:range xsd:string .
+
+:diedIn a owl:ObjectProperty ;
+    rdfs:label "diedIn" ;
+    t2c:factSource [ rdfs:label "Character-diedIn->Location" ;
+            t2c:objParticipation 6.599e-01 ;
+            t2c:objsPerSubjFracOne 9.969e-01 ;
+            t2c:subjParticipation 3.77e-02 ;
+            t2c:subjsPerObjFracOne 5.612e-01 ] ;
+    rdfs:comment "most specific known (e.g. city instead of country, or hospital instead of city) death location of a person, animal or fictional character"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Location ;
+    skos:closeMatch wd:P20 .
+
+:fromUniverse a owl:ObjectProperty ;
+    rdfs:label "fromUniverse" ;
+    t2c:factSource [ rdfs:label "Organization-fromUniverse->FictionalUniverse" ;
+            t2c:objParticipation 1.784e-01 ;
+            t2c:objsPerSubjFracOne 9.632e-01 ;
+            t2c:subjParticipation 9.983e-01 ;
+            t2c:subjsPerObjFracOne 4.737e-01 ],
+        [ rdfs:label "Character-fromUniverse->FictionalUniverse" ;
+            t2c:objParticipation 5.446e-01 ;
+            t2c:objsPerSubjFracOne 9.505e-01 ;
+            t2c:subjParticipation 9.981e-01 ;
+            t2c:subjsPerObjFracOne 1.609e-01 ] ;
+    rdfs:comment "subject's fictional entity is in the object narrative. See also P1441 (present in work) and P1445 (fictional universe described in)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Character :Organization ) ] ;
+    rdfs:range :FictionalUniverse ;
+    skos:closeMatch wd:P1080 .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Character ;
+    rdfs:range xsd:string .
+
+:hasFather a owl:ObjectProperty ;
+    rdfs:label "hasFather" ;
+    t2c:factSource [ rdfs:label "Character-hasFather->Character" ;
+            t2c:objParticipation 6.13e-02 ;
+            t2c:objsPerSubjFracOne 9.858e-01 ;
+            t2c:subjParticipation 9.22e-02 ;
+            t2c:subjsPerObjFracOne 6.955e-01 ] ;
+    rdfs:comment "male parent of the subject. For stepfather, use \"stepparent\" (P3448)"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Character ;
+    skos:closeMatch wd:P22 .
+
+:hasMother a owl:ObjectProperty ;
+    rdfs:label "hasMother" ;
+    t2c:factSource [ rdfs:label "Character-hasMother->Character" ;
+            t2c:objParticipation 3.4e-02 ;
+            t2c:objsPerSubjFracOne 9.887e-01 ;
+            t2c:subjParticipation 5.59e-02 ;
+            t2c:subjsPerObjFracOne 6.57e-01 ] ;
+    rdfs:comment "female parent of the subject. For stepmother, use \"stepparent\" (P3448)"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Character ;
+    skos:closeMatch wd:P25 .
+
+:hasSpouse a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "hasSpouse" ;
+    t2c:factSource [ rdfs:label "Character-hasSpouse->Character" ;
+            t2c:objParticipation 8.34e-02 ;
+            t2c:objsPerSubjFracOne 9.531e-01 ;
+            t2c:subjParticipation 8.35e-02 ;
+            t2c:subjsPerObjFracOne 9.522e-01 ] ;
+    rdfs:comment "the subject has the object as their spouse (husband, wife, partner, etc.). Use \"unmarried partner\" (P451) for non-married companions"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Character ;
+    skos:closeMatch wd:P26 .
+
+:hasStudent a owl:ObjectProperty ;
+    rdfs:label "hasStudent" ;
+    t2c:factSource [ rdfs:label "Character-hasStudent->Character" ;
+            t2c:objParticipation 1.4e-02 ;
+            t2c:objsPerSubjFracOne 6.332e-01 ;
+            t2c:subjParticipation 1.02e-02 ;
+            t2c:subjsPerObjFracOne 7.887e-01 ] ;
+    rdfs:comment "notable student(s) of the subject individual"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Character ;
+    skos:closeMatch wd:P802 .
+
+:inception_year a owl:DatatypeProperty ;
+    rdfs:label "inception_year" ;
+    rdfs:domain :FictionalUniverse ;
+    rdfs:range xsd:integer .
+
+:killedBy a owl:ObjectProperty ;
+    rdfs:label "killedBy" ;
+    t2c:factSource [ rdfs:label "Character-killedBy->Character" ;
+            t2c:objParticipation 1.67e-02 ;
+            t2c:objsPerSubjFracOne 9.652e-01 ;
+            t2c:subjParticipation 2.95e-02 ;
+            t2c:subjsPerObjFracOne 6.919e-01 ] ;
+    rdfs:comment "person or organization who killed the subject"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Character ;
+    skos:closeMatch wd:P157 .
+
+:memberOf a owl:ObjectProperty ;
+    rdfs:label "memberOf" ;
+    t2c:factSource [ rdfs:label "Character-memberOf->Organization" ;
+            t2c:objParticipation 2.603e-01 ;
+            t2c:objsPerSubjFracOne 7.546e-01 ;
+            t2c:subjParticipation 9.26e-02 ;
+            t2c:subjsPerObjFracOne 2.555e-01 ] ;
+    rdfs:comment "organization, club or musical group to which the subject belongs. Do not use for membership in ethnic or social groups, nor for holding a political position, such as a member of parliament (use P39 for that)"@en ;
+    rdfs:domain :Character ;
+    rdfs:range :Organization ;
+    skos:closeMatch wd:P463 .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Character :FictionalUniverse :Location :Organization ) ] ;
+    rdfs:range xsd:string .
+
+:occupation a owl:DatatypeProperty ;
+    rdfs:label "occupation" ;
+    rdfs:domain :Character ;
+    rdfs:range xsd:string .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Location a owl:Class ;
+    rdfs:label "Location" .
+
+:Organization a owl:Class ;
+    rdfs:label "Organization" .
+
+:FictionalUniverse a owl:Class ;
+    rdfs:label "FictionalUniverse" ;
+    skos:closeMatch wd:Q559618 .
+
+:Character a owl:Class ;
+    rdfs:label "Character" ;
+    skos:closeMatch wd:Q15632617 .
+

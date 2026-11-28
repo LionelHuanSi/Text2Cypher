@@ -1,0 +1,158 @@
+@prefix : <http://text2cypher.local/onto/company#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/company> a owl:Ontology ;
+    rdfs:label "CypherBench company application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:basedIn a owl:ObjectProperty ;
+    rdfs:label "basedIn" ;
+    t2c:factSource [ rdfs:label "Company-basedIn->Country" ;
+            t2c:objParticipation 8.618e-01 ;
+            t2c:objsPerSubjFracOne 9.955e-01 ;
+            t2c:subjParticipation 3.538e-01 ;
+            t2c:subjsPerObjFracOne 1.6e-02 ] ;
+    rdfs:comment "sovereign state that this subject item is in (not to be used for human beings)"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P17 .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:foundedBy a owl:ObjectProperty ;
+    rdfs:label "foundedBy" ;
+    t2c:factSource [ rdfs:label "Company-foundedBy->Person" ;
+            t2c:objParticipation 7.493e-01 ;
+            t2c:objsPerSubjFracOne 8.364e-01 ;
+            t2c:subjParticipation 4.16e-02 ;
+            t2c:subjsPerObjFracOne 9.059e-01 ] ;
+    rdfs:comment "founder or co-founder of this organization, religion, place or entity"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P112 .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasBoardMember a owl:ObjectProperty ;
+    rdfs:label "hasBoardMember" ;
+    t2c:factSource [ rdfs:label "Company-hasBoardMember->Person" ;
+            t2c:objParticipation 9.67e-02 ;
+            t2c:objsPerSubjFracOne 5.378e-01 ;
+            t2c:subjParticipation 2e-03 ;
+            t2c:subjsPerObjFracOne 8.69e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "member(s) of the board for an organization"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P3320 .
+
+:hasCEO a owl:ObjectProperty ;
+    rdfs:label "hasCEO" ;
+    t2c:factSource [ rdfs:label "Company-hasCEO->Person" ;
+            t2c:objParticipation 1.325e-01 ;
+            t2c:objsPerSubjFracOne 8.317e-01 ;
+            t2c:subjParticipation 6.2e-03 ;
+            t2c:subjsPerObjFracOne 9.412e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "highest-ranking corporate officer appointed as the CEO within an organization"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P169 .
+
+:launch_year a owl:DatatypeProperty ;
+    rdfs:label "launch_year" ;
+    rdfs:domain :Company ;
+    rdfs:range xsd:integer .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Company :Country :Industry :Person ) ] ;
+    rdfs:range xsd:string .
+
+:operatesIn a owl:ObjectProperty ;
+    rdfs:label "operatesIn" ;
+    t2c:factSource [ rdfs:label "Company-operatesIn->Industry" ;
+            t2c:objParticipation 9.696e-01 ;
+            t2c:objsPerSubjFracOne 9.417e-01 ;
+            t2c:subjParticipation 7.41e-02 ;
+            t2c:subjsPerObjFracOne 1.51e-01 ] ;
+    rdfs:comment "specific industry of company or organization"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Industry ;
+    skos:closeMatch wd:P452 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:subsidiaryOf a owl:ObjectProperty ;
+    rdfs:label "subsidiaryOf" ;
+    t2c:factSource [ rdfs:label "Company-subsidiaryOf->Company" ;
+            t2c:objParticipation 1.82e-02 ;
+            t2c:objsPerSubjFracOne 9.557e-01 ;
+            t2c:subjParticipation 4.38e-02 ;
+            t2c:subjsPerObjFracOne 5.968e-01 ] ;
+    rdfs:comment "child organization/unit of an org./unit; usually a fully owned separate org.; for non-independent sub-units, see org. division (P199); opposite of parent org./unit (P749); use instance of (P31) to distinguish org. (Q43229) and org. unit (Q10387680)"@en ;
+    rdfs:domain :Company ;
+    rdfs:range :Company ;
+    skos:closeMatch wd:P355 .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Country a owl:Class ;
+    rdfs:label "Country" ;
+    skos:closeMatch wd:Q3624078,
+        wd:Q6256 .
+
+:Industry a owl:Class ;
+    rdfs:label "Industry" ;
+    skos:closeMatch wd:Q268592 .
+
+:Company a owl:Class ;
+    rdfs:label "Company" .
+
+:Person a owl:Class ;
+    rdfs:label "Person" ;
+    skos:closeMatch wd:Q5 .
+

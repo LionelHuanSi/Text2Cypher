@@ -7,7 +7,6 @@
   "license": "apache-2.0"
  },
  "downloaded": "2026-11-18",
- "not_downloaded": "graphs/simplekg/biology_simplekg.json (2,4 GB)",
  "files": [
   {
    "path": "README.md",
@@ -193,6 +192,12 @@
    "path": "graphs/simplekg/art_simplekg.json",
    "bytes": 570911494,
    "sha256": "385c7444501581570e3b9057fee48efdc574c21cd64788816c0eef4a830f5021"
+  },
+  {
+   "path": "graphs/simplekg/biology_simplekg.json",
+   "bytes": 2406006457,
+   "sha256": "e089419d18288abe1c0aa808d1c9e3bead84b94140fe1ef8abea717a5e547046",
+   "downloaded": "2026-11-27"
   }
  ]
 }

@@ -1,0 +1,135 @@
+@prefix : <http://text2cypher.local/shapes/movie#> .
+@prefix o: <http://text2cypher.local/onto/movie#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AwardShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path [ sh:inversePath o:receivesAward ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Movie ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Award .
+
+:CountryShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:originatesFrom ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Movie ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Country .
+
+:FilmSeriesShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:partOfSeries ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Movie ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:FilmSeries .
+
+:GenreShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:hasGenre ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Movie ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Genre .
+
+:MovieShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:ProductionCompany ;
+            sh:path o:producedBy ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:global_box_office_usd ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:runtime_minute ],
+        [ sh:class o:Award ;
+            sh:path o:receivesAward ],
+        [ sh:class o:FilmSeries ;
+            sh:path o:partOfSeries ],
+        [ sh:datatype xsd:string ;
+            sh:path o:filming_location ],
+        [ sh:class o:Person ;
+            sh:path o:writtenBy ],
+        [ sh:datatype xsd:string ;
+            sh:path o:original_language ],
+        [ sh:class o:Person ;
+            sh:path o:hasCastMember ],
+        [ sh:class o:Person ;
+            sh:path o:directedBy ],
+        [ sh:class o:Country ;
+            sh:path o:releasedIn ],
+        [ sh:path o:directedBy ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Person ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Genre ;
+            sh:path o:hasGenre ],
+        [ sh:path o:originatesFrom ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Country ;
+            sh:path o:originatesFrom ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Movie .
+
+:PersonShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_birth ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_birth ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:path o:country_of_citizenship ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_death ] ;
+    sh:targetClass o:Person .
+
+:ProductionCompanyShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country ],
+        [ sh:path [ sh:inversePath o:producedBy ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Movie ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:ProductionCompany .
+

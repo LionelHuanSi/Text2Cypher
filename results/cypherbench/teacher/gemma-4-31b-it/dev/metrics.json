@@ -1,0 +1,84 @@
+{
+ "n": 1442,
+ "overall": {
+  "execution_accuracy": 0.8745,
+  "psjs": 0.9033,
+  "executable": 1.0
+ },
+ "EX_ci95": [
+  0.8571,
+  0.8911
+ ],
+ "by_graph": {
+  "terrorist_attack": {
+   "n": 1442,
+   "execution_accuracy": 0.8745,
+   "psjs": 0.9033,
+   "executable": 1.0
+  }
+ },
+ "by_match": {
+  "basic_(n)": {
+   "n": 23,
+   "EX": 0.913
+  },
+  "basic_(n)-(m0)-(m1*)": {
+   "n": 229,
+   "EX": 0.8777
+  },
+  "basic_(n)-(m0*)": {
+   "n": 360,
+   "EX": 0.9444
+  },
+  "basic_(n)-(m0*),(n)-(m1*)": {
+   "n": 391,
+   "EX": 0.9258
+  },
+  "basic_(n*)": {
+   "n": 69,
+   "EX": 0.8261
+  },
+  "special_comparison": {
+   "n": 82,
+   "EX": 0.8415
+  },
+  "special_optional-match": {
+   "n": 60,
+   "EX": 0.35
+  },
+  "special_three-node-groupby": {
+   "n": 49,
+   "EX": 0.8367
+  },
+  "special_union": {
+   "n": 179,
+   "EX": 0.8324
+  }
+ },
+ "by_return": {
+  "n_agg": {
+   "n": 72,
+   "EX": 0.9028
+  },
+  "n_argmax": {
+   "n": 47,
+   "EX": 0.9787
+  },
+  "n_name": {
+   "n": 246,
+   "EX": 0.9228
+  },
+  "n_order_by": {
+   "n": 49,
+   "EX": 0.8776
+  },
+  "n_prop_combined": {
+   "n": 607,
+   "EX": 0.916
+  },
+  "n_where": {
+   "n": 51,
+   "EX": 0.8627
+  }
+ }
+}

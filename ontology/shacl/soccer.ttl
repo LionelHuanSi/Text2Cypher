@@ -1,0 +1,134 @@
+@prefix : <http://text2cypher.local/shapes/soccer#> .
+@prefix o: <http://text2cypher.local/onto/soccer#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AwardShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:receivesAward ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Player ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Award .
+
+:ClubShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:Venue ;
+            sh:path o:hasHomeVenue ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:head_coach ],
+        [ sh:class o:League ;
+            sh:path o:partOfLeague ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:hasHomeVenue ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Venue ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:partOfLeague ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:League ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country ],
+        [ sh:datatype xsd:string ;
+            sh:path o:owners ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:inception_year ] ;
+    sh:targetClass o:Club .
+
+:LeagueShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:partOfLeague ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Club ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:League .
+
+:PlayerShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:footedness ],
+        [ sh:class o:Position ;
+            sh:path o:playsPosition ],
+        [ sh:datatype xsd:string ;
+            sh:path o:country_of_citizenship ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:class o:Club ;
+            sh:path o:playsFor ],
+        [ sh:path o:playsPosition ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Position ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Award ;
+            sh:path o:receivesAward ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_death ],
+        [ sh:datatype xsd:string ;
+            sh:path o:schools_attended ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_birth ],
+        [ sh:path o:playsFor ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Club ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_birth ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:height_cm ],
+        [ sh:datatype xsd:string ;
+            sh:path o:nicknames ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:mass_kg ] ;
+    sh:targetClass o:Player .
+
+:PositionShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path [ sh:inversePath o:playsPosition ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Player ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Position .
+
+:VenueShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path [ sh:inversePath o:hasHomeVenue ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Club ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Venue .
+

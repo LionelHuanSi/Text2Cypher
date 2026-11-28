@@ -1,0 +1,66 @@
+== company
+== fictional_character
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownRelationshipTypeWarning} {category: UNRECOGNIZED} {title: The provided relationship type is not in the database.} {description: One of the relationship types in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing relationship type is: killed)} {position: line: 1, column: 60, offset: 59} for query: "MATCH (father:Character)<-[:hasFather]-(child:Character)-[:killed]->(victim:Character {name: 'Euron Greyjoy'}) RETURN father.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownRelationshipTypeWarning} {category: UNRECOGNIZED} {title: The provided relationship type is not in the database.} {description: One of the relationship types in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing relationship type is: killed)} {position: line: 1, column: 70, offset: 69} for query: "MATCH (father:Character)<-[rtmp0:hasFather]-(child:Character)-[rtmp1:killed]->(victim:Character {name: 'Euron Greyjoy'}) WITH collect(distinct elementId(child)) + collect(distinct elementId(father)) + collect(distinct elementId(victim)) AS elemIds UNWIND elemIds AS elemId RETURN elemId AS elemId2"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownRelationshipTypeWarning} {category: UNRECOGNIZED} {title: The provided relationship type is not in the database.} {description: One of the relationship types in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing relationship type is: killed)} {position: line: 1, column: 60, offset: 59} for query: "MATCH (father:Character)<-[:hasFather]-(child:Character)-[:killed]->(victim:Character {name: 'Euron Greyjoy'}) RETURN father.name"
+== flight_accident
+== geography
+== movie
+== nba
+== politics
+{
+ "n": 2348,
+ "overall": {
+  "execution_accuracy": 0.6921,
+  "psjs": 0.8644,
+  "executable": 0.983
+ },
+ "EX_ci95": [
+  0.6746,
+  0.7108
+ ],
+ "by_graph": {
+  "company": {
+   "n": 347,
+   "execution_accuracy": 0.7262,
+   "psjs": 0.8603,
+   "executable": 0.9856
+  },
+  "fictional_character": {
+   "n": 385,
+   "execution_accuracy": 0.6701,
+   "psjs": 0.8667,
+   "executable": 0.9792
+  },
+  "flight_accident": {
+   "n": 189,
+   "execution_accuracy": 0.9471,
+   "psjs": 0.9698,
+   "executable": 0.9947
+  },
+  "geography": {
+   "n": 366,
+   "execution_accuracy": 0.6803,
+   "psjs": 0.8297,
+   "executable": 0.9645
+  },
+  "movie": {
+   "n": 401,
+   "execution_accuracy": 0.7007,
+   "psjs": 0.8375,
+   "executable": 0.9875
+  },
+  "nba": {
+   "n": 270,
+   "execution_accuracy": 0.6963,
+   "psjs": 0.8489,
+   "executable": 0.9963
+  },
+  "politics": {
+   "n": 390,
+   "execution_accuracy": 0.559,
+   "psjs": 0.8856,
+   "executable": 0.9821
+  }
+ }
+}

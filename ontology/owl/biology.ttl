@@ -1,0 +1,129 @@
+@prefix : <http://text2cypher.local/onto/biology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/biology> a owl:Ontology ;
+    rdfs:label "CypherBench biology application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:avg_gestation_period_days a owl:DatatypeProperty ;
+    rdfs:label "avg_gestation_period_days" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:double .
+
+:diel_cycle a owl:DatatypeProperty ;
+    rdfs:label "diel_cycle" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:string .
+
+:feedsOn a owl:ObjectProperty ;
+    rdfs:label "feedsOn" ;
+    t2c:factSource [ rdfs:label "Taxon-feedsOn->Taxon" ;
+            t2c:objParticipation 0e+00 ;
+            t2c:objsPerSubjFracOne 7.727e-01 ;
+            t2c:subjParticipation 1e-04 ;
+            t2c:subjsPerObjFracOne 7.607e-01 ] ;
+    rdfs:comment "species, genus or family that an organism depends on for nutrition"@en ;
+    rdfs:domain :Taxon ;
+    rdfs:range :Taxon ;
+    skos:closeMatch wd:P1034 .
+
+:hasConservationStatus a owl:ObjectProperty ;
+    rdfs:label "hasConservationStatus" ;
+    t2c:factSource [ rdfs:label "Taxon-hasConservationStatus->ConservationStatus" ;
+            t2c:objParticipation 1.059e-01 ;
+            t2c:objsPerSubjFracOne 1e+00 ;
+            t2c:subjParticipation 4.07e-02 ;
+            t2c:subjsPerObjFracOne 1.111e-01 ] ;
+    rdfs:domain :Taxon ;
+    rdfs:range :ConservationStatus .
+
+:hasParent a owl:ObjectProperty ;
+    rdfs:label "hasParent" ;
+    t2c:factSource [ rdfs:label "Taxon-hasParent->Taxon" ;
+            t2c:objParticipation 9.29e-02 ;
+            t2c:objsPerSubjFracOne 9.976e-01 ;
+            t2c:subjParticipation 9.796e-01 ;
+            t2c:subjsPerObjFracOne 3.29e-01 ] ;
+    rdfs:comment "closest parent taxon of the taxon in question"@en ;
+    rdfs:domain :Taxon ;
+    rdfs:range :Taxon ;
+    skos:closeMatch wd:P171 .
+
+:hasRank a owl:ObjectProperty ;
+    rdfs:label "hasRank" ;
+    t2c:factSource [ rdfs:label "Taxon-hasRank->TaxonRank" ;
+            t2c:objParticipation 7.333e-01 ;
+            t2c:objsPerSubjFracOne 1e+00 ;
+            t2c:subjParticipation 9.969e-01 ;
+            t2c:subjsPerObjFracOne 6.49e-02 ] ;
+    rdfs:comment "level in a taxonomic hierarchy"@en ;
+    rdfs:domain :Taxon ;
+    rdfs:range :TaxonRank ;
+    skos:closeMatch wd:P105 .
+
+:inhabits a owl:ObjectProperty ;
+    rdfs:label "inhabits" ;
+    t2c:factSource [ rdfs:label "Taxon-inhabits->Habitat" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 8.316e-01 ;
+            t2c:subjParticipation 5e-04 ;
+            t2c:subjsPerObjFracOne 5.234e-01 ] ;
+    rdfs:comment "the natural environment in which an organism lives, or the physical environment that surrounds a species population"@en ;
+    rdfs:domain :Taxon ;
+    rdfs:range :Habitat ;
+    skos:closeMatch wd:P2974 .
+
+:longest_lifespan_years a owl:DatatypeProperty ;
+    rdfs:label "longest_lifespan_years" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:double .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :ConservationStatus :Habitat :Taxon :TaxonRank ) ] ;
+    rdfs:range xsd:string .
+
+:taxon_name a owl:DatatypeProperty ;
+    rdfs:label "taxon_name" ;
+    rdfs:domain :Taxon ;
+    rdfs:range xsd:string .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:ConservationStatus a owl:Class ;
+    rdfs:label "ConservationStatus" ;
+    skos:closeMatch wd:Q108448274 .
+
+:Habitat a owl:Class ;
+    rdfs:label "Habitat" .
+
+:TaxonRank a owl:Class ;
+    rdfs:label "TaxonRank" ;
+    skos:closeMatch wd:Q427626 .
+
+:Taxon a owl:Class ;
+    rdfs:label "Taxon" ;
+    skos:closeMatch wd:Q16521 .
+

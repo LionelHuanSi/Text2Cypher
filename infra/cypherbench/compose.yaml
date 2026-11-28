@@ -82,3 +82,10 @@ services:
       - ../../data/cypherbench/raw/graphs/simplekg/terrorist_attack_simplekg.json:/init/graph.json:ro
     ports:
       - "127.0.0.1:15070:7687"
+  biology:
+    <<: *neo4j
+    container_name: cypherbench-biology
+    volumes:
+      - ../../data/cypherbench/raw/graphs/simplekg/biology_simplekg.json:/init/graph.json:ro
+    ports:
+      - "127.0.0.1:15061:7687"

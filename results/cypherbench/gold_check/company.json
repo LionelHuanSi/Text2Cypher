@@ -1,0 +1,8 @@
+{
+ "graph": "company",
+ "split": "test",
+ "n": 347,
+ "match": 347,
+ "seconds": 31,
+ "problems": []
+}

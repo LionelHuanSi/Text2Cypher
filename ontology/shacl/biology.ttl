@@ -1,0 +1,78 @@
+@prefix : <http://text2cypher.local/shapes/biology#> .
+@prefix o: <http://text2cypher.local/onto/biology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ConservationStatusShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:ConservationStatus .
+
+:HabitatShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:inhabits ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Taxon ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Habitat .
+
+:TaxonRankShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:TaxonRank .
+
+:TaxonShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:ConservationStatus ;
+            sh:path o:hasConservationStatus ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:longest_lifespan_years ],
+        [ sh:path o:hasConservationStatus ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:ConservationStatus ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:TaxonRank ;
+            sh:path o:hasRank ],
+        [ sh:path o:hasParent ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Taxon ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Habitat ;
+            sh:path o:inhabits ],
+        [ sh:class o:Taxon ;
+            sh:path o:hasParent ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:diel_cycle ],
+        [ sh:class o:Taxon ;
+            sh:path o:feedsOn ],
+        [ sh:path o:hasRank ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:TaxonRank ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:avg_gestation_period_days ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:taxon_name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Taxon .
+

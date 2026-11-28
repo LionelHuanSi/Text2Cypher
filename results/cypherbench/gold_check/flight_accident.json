@@ -1,0 +1,8 @@
+{
+ "graph": "flight_accident",
+ "split": "test",
+ "n": 189,
+ "match": 189,
+ "seconds": 3,
+ "problems": []
+}

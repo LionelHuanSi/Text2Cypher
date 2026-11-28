@@ -1,0 +1,26 @@
+{
+ "graph": "fictional_character",
+ "sampled_per_class": {
+  "FictionalUniverse": 200,
+  "Character": 200,
+  "Organization": 200,
+  "Location": 200
+ },
+ "sampled_nodes": 800,
+ "triples": 5956,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMaxCountConstraintComponent|fromUniverse": 27,
+  "Warning|QualifiedMinCountConstraintComponent|fromUniverse": 1,
+  "Warning|QualifiedMaxCountConstraintComponent|basedIn": 1,
+  "Warning|QualifiedMaxCountConstraintComponent|hasSpouse": 1,
+  "Warning|QualifiedMaxCountConstraintComponent|ne10484d18de84e708db13e53db93a2a6b33": 1
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|fromUniverse": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:FictionalUniverse ]",
+  "Warning|QualifiedMinCountConstraintComponent|fromUniverse": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:FictionalUniverse ]",
+  "Warning|QualifiedMaxCountConstraintComponent|basedIn": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Location ]",
+  "Warning|QualifiedMaxCountConstraintComponent|hasSpouse": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Character ]",
+  "Warning|QualifiedMaxCountConstraintComponent|ne10484d18de84e708db13e53db93a2a6b33": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Character ]"
+ }
+}

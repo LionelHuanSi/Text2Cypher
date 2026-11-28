@@ -1,0 +1,34 @@
+{
+ "graph": "geography",
+ "sampled_per_class": {
+  "River": 200,
+  "Ocean": 5,
+  "Lake": 200,
+  "DrainageBasin": 200,
+  "Mountain": 200,
+  "Country": 200,
+  "Continent": 7,
+  "MountainRange": 200
+ },
+ "sampled_nodes": 1212,
+ "triples": 20397,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|locatedIn": 12,
+  "Warning|QualifiedMaxCountConstraintComponent|locatedIn": 10,
+  "Warning|QualifiedMinCountConstraintComponent|flowsThrough": 6,
+  "Warning|QualifiedMinCountConstraintComponent|n5deec01d175e43118c0c2a499370940fb52": 5,
+  "Warning|QualifiedMaxCountConstraintComponent|partOf": 3,
+  "Warning|QualifiedMaxCountConstraintComponent|flowsThrough": 3,
+  "Warning|QualifiedMaxCountConstraintComponent|flowsInto": 2
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|partOf": "Focus node does not conform to shape MaxCount 1: [ sh:class o:MountainRange ]",
+  "Warning|QualifiedMinCountConstraintComponent|n5deec01d175e43118c0c2a499370940fb52": "Focus node does not conform to shape MinCount 1: [ sh:class o:Mountain ]",
+  "Warning|QualifiedMinCountConstraintComponent|locatedIn": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Country ]",
+  "Warning|QualifiedMaxCountConstraintComponent|locatedIn": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Country ]",
+  "Warning|QualifiedMaxCountConstraintComponent|flowsInto": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Ocean ]",
+  "Warning|QualifiedMinCountConstraintComponent|flowsThrough": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Country ]",
+  "Warning|QualifiedMaxCountConstraintComponent|flowsThrough": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Country ]"
+ }
+}

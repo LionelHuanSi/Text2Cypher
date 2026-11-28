@@ -1,0 +1,140 @@
+@prefix : <http://text2cypher.local/shapes/flight_accident#> .
+@prefix o: <http://text2cypher.local/onto/flight_accident#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AircraftManufacturerShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:launch_year ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:AircraftManufacturer .
+
+:AircraftModelShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:AircraftManufacturer ;
+            sh:path o:manufacturedBy ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:wingspan_metre ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:length_metre ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:first_flight ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:height_metre ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:range_km ],
+        [ sh:path [ sh:inversePath o:involves ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:FlightAccident ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:service_entry ] ;
+    sh:targetClass o:AircraftModel .
+
+:AirportShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:iata_code ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:location ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:icao_code ] ;
+    sh:targetClass o:Airport .
+
+:FlightAccidentShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path o:destinedFor ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Airport ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:location ],
+        [ sh:class o:Operator ;
+            sh:path o:operatedBy ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:number_of_deaths ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:flight_number ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:involves ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:AircraftModel ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:AircraftModel ;
+            sh:path o:involves ],
+        [ sh:class o:Airport ;
+            sh:path o:destinedFor ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:number_of_injuries ],
+        [ sh:class o:Airport ;
+            sh:path o:departsFrom ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date ],
+        [ sh:path o:operatedBy ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Operator ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:departsFrom ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Airport ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:number_of_survivors ] ;
+    sh:targetClass o:FlightAccident .
+
+:OperatorShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:operatedBy ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:FlightAccident ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:launch_year ] ;
+    sh:targetClass o:Operator .
+

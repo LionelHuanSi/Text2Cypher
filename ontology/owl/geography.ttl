@@ -1,0 +1,205 @@
+@prefix : <http://text2cypher.local/onto/geography#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/geography> a owl:Ontology ;
+    rdfs:label "CypherBench geography application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:area_km2 a owl:DatatypeProperty ;
+    rdfs:label "area_km2" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :DrainageBasin :Lake :Ocean ) ] ;
+    rdfs:range xsd:double .
+
+:avg_vertical_depth_m a owl:DatatypeProperty ;
+    rdfs:label "avg_vertical_depth_m" ;
+    rdfs:domain :Ocean ;
+    rdfs:range xsd:double .
+
+:capital a owl:DatatypeProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain :Country ;
+    rdfs:range xsd:string .
+
+:discharge_m3_s a owl:DatatypeProperty ;
+    rdfs:label "discharge_m3_s" ;
+    rdfs:domain :River ;
+    rdfs:range xsd:double .
+
+:elevation_m a owl:DatatypeProperty ;
+    rdfs:label "elevation_m" ;
+    rdfs:domain :Mountain ;
+    rdfs:range xsd:double .
+
+:flowsInto a owl:ObjectProperty ;
+    rdfs:label "flowsInto" ;
+    t2c:factSource [ rdfs:label "River-flowsInto->Ocean" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 8.334e-01 ;
+            t2c:subjParticipation 6.21e-02 ;
+            t2c:subjsPerObjFracOne 0e+00 ],
+        [ rdfs:label "River-flowsInto->Lake" ;
+            t2c:objParticipation 8.9e-03 ;
+            t2c:objsPerSubjFracOne 9.977e-01 ;
+            t2c:subjParticipation 5.18e-02 ;
+            t2c:subjsPerObjFracOne 7.011e-01 ],
+        [ rdfs:label "River-flowsInto->River" ;
+            t2c:objParticipation 2.25e-01 ;
+            t2c:objsPerSubjFracOne 9.99e-01 ;
+            t2c:subjParticipation 7.84e-01 ;
+            t2c:subjsPerObjFracOne 4.927e-01 ] ;
+    rdfs:comment "the body of water to which the watercourse drains"@en ;
+    rdfs:domain :River ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Lake :Ocean :River ) ] ;
+    skos:closeMatch wd:P403 .
+
+:flowsThrough a owl:ObjectProperty ;
+    rdfs:label "flowsThrough" ;
+    t2c:factSource [ rdfs:label "River-flowsThrough->Country" ;
+            t2c:objParticipation 7.465e-01 ;
+            t2c:objsPerSubjFracOne 9.839e-01 ;
+            t2c:subjParticipation 9.768e-01 ;
+            t2c:subjsPerObjFracOne 4.94e-02 ] ;
+    rdfs:comment "sovereign state that this subject item is in (not to be used for human beings)"@en ;
+    rdfs:domain :River ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P17 .
+
+:length_km a owl:DatatypeProperty ;
+    rdfs:label "length_km" ;
+    rdfs:domain :River ;
+    rdfs:range xsd:double .
+
+:locatedIn a owl:ObjectProperty ;
+    rdfs:label "locatedIn" ;
+    t2c:factSource [ rdfs:label "Lake-locatedIn->Country" ;
+            t2c:objParticipation 8.157e-01 ;
+            t2c:objsPerSubjFracOne 9.987e-01 ;
+            t2c:subjParticipation 9.969e-01 ;
+            t2c:subjsPerObjFracOne 4.52e-02 ],
+        [ rdfs:label "Mountain-locatedIn->Country" ;
+            t2c:objParticipation 8.479e-01 ;
+            t2c:objsPerSubjFracOne 9.958e-01 ;
+            t2c:subjParticipation 9.821e-01 ;
+            t2c:subjsPerObjFracOne 4.89e-02 ],
+        [ rdfs:label "DrainageBasin-locatedIn->Country" ;
+            t2c:objParticipation 5.207e-01 ;
+            t2c:objsPerSubjFracOne 8.875e-01 ;
+            t2c:subjParticipation 9.964e-01 ;
+            t2c:subjsPerObjFracOne 2.832e-01 ],
+        [ rdfs:label "Country-locatedIn->Continent" ;
+            t2c:objParticipation 8.571e-01 ;
+            t2c:objsPerSubjFracOne 9.583e-01 ;
+            t2c:subjParticipation 8.848e-01 ;
+            t2c:subjsPerObjFracOne 1.667e-01 ] ;
+    rdfs:comment "sovereign state that this subject item is in (not to be used for human beings)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :DrainageBasin :Lake :Mountain ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Continent :Country ) ] ;
+    skos:closeMatch wd:P17 .
+
+:max_vertical_depth_m a owl:DatatypeProperty ;
+    rdfs:label "max_vertical_depth_m" ;
+    rdfs:domain :Ocean ;
+    rdfs:range xsd:double .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Continent :Country :DrainageBasin :Lake :Mountain :MountainRange :Ocean :River ) ] ;
+    rdfs:range xsd:string .
+
+:partOf a owl:ObjectProperty ;
+    rdfs:label "partOf" ;
+    t2c:factSource [ rdfs:label "River-partOf->DrainageBasin" ;
+            t2c:objParticipation 7.32e-01 ;
+            t2c:objsPerSubjFracOne 9.949e-01 ;
+            t2c:subjParticipation 3.367e-01 ;
+            t2c:subjsPerObjFracOne 2.993e-01 ],
+        [ rdfs:label "Mountain-partOf->MountainRange" ;
+            t2c:objParticipation 9.696e-01 ;
+            t2c:objsPerSubjFracOne 9.908e-01 ;
+            t2c:subjParticipation 6.36e-02 ;
+            t2c:subjsPerObjFracOne 3.298e-01 ],
+        [ rdfs:label "Lake-partOf->DrainageBasin" ;
+            t2c:objParticipation 4.116e-01 ;
+            t2c:objsPerSubjFracOne 9.977e-01 ;
+            t2c:subjParticipation 2.78e-02 ;
+            t2c:subjsPerObjFracOne 3.281e-01 ],
+        [ rdfs:label "MountainRange-partOf->MountainRange" ;
+            t2c:objParticipation 1.305e-01 ;
+            t2c:objsPerSubjFracOne 9.921e-01 ;
+            t2c:subjParticipation 4.154e-01 ;
+            t2c:subjsPerObjFracOne 4.465e-01 ] ;
+    rdfs:comment "area where precipitation collects and drains off into a common outlet, such as into a river, bay, or other body of water"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Lake :Mountain :MountainRange :River ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :DrainageBasin :MountainRange ) ] ;
+    skos:closeMatch wd:P4614 .
+
+:vertical_depth_m a owl:DatatypeProperty ;
+    rdfs:label "vertical_depth_m" ;
+    rdfs:domain :Lake ;
+    rdfs:range xsd:double .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Continent a owl:Class ;
+    rdfs:label "Continent" ;
+    skos:closeMatch wd:Q2418896,
+        wd:Q5107,
+        wd:Q82794 .
+
+:MountainRange a owl:Class ;
+    rdfs:label "MountainRange" ;
+    skos:closeMatch wd:Q46831 .
+
+:DrainageBasin a owl:Class ;
+    rdfs:label "DrainageBasin" ;
+    skos:closeMatch wd:Q166620 .
+
+:Mountain a owl:Class ;
+    rdfs:label "Mountain" ;
+    skos:closeMatch wd:Q8502 .
+
+:Ocean a owl:Class ;
+    rdfs:label "Ocean" ;
+    skos:closeMatch wd:Q9430 .
+
+:Country a owl:Class ;
+    rdfs:label "Country" ;
+    skos:closeMatch wd:Q3624078,
+        wd:Q6256 .
+
+:Lake a owl:Class ;
+    rdfs:label "Lake" ;
+    skos:closeMatch wd:Q23397 .
+
+:River a owl:Class ;
+    rdfs:label "River" ;
+    skos:closeMatch wd:Q4022 .
+

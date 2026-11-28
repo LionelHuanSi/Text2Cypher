@@ -1,0 +1,30 @@
+{
+ "graph": "soccer",
+ "sampled_per_class": {
+  "Player": 200,
+  "Club": 200,
+  "Position": 29,
+  "Award": 137,
+  "Venue": 200,
+  "League": 200
+ },
+ "sampled_nodes": 966,
+ "triples": 12758,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMaxCountConstraintComponent|playsPosition": 5,
+  "Warning|QualifiedMaxCountConstraintComponent|hasHomeVenue": 3,
+  "Warning|QualifiedMinCountConstraintComponent|n347ac7a70b1b4ba081a34000ad7724e3b32": 3,
+  "Warning|QualifiedMaxCountConstraintComponent|partOfLeague": 2,
+  "Warning|QualifiedMinCountConstraintComponent|n347ac7a70b1b4ba081a34000ad7724e3b74": 2,
+  "Warning|QualifiedMinCountConstraintComponent|playsFor": 1
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|hasHomeVenue": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Venue ]",
+  "Warning|QualifiedMaxCountConstraintComponent|partOfLeague": "Focus node does not conform to shape MaxCount 1: [ sh:class o:League ]",
+  "Warning|QualifiedMaxCountConstraintComponent|playsPosition": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Position ]",
+  "Warning|QualifiedMinCountConstraintComponent|playsFor": "Focus node does not conform to shape MinCount 1: [ sh:class o:Club ]",
+  "Warning|QualifiedMinCountConstraintComponent|n347ac7a70b1b4ba081a34000ad7724e3b32": "Focus node does not conform to shape MinCount 1: [ sh:class o:Club ]",
+  "Warning|QualifiedMinCountConstraintComponent|n347ac7a70b1b4ba081a34000ad7724e3b74": "Focus node does not conform to shape MinCount 1: [ sh:class o:Club ]"
+ }
+}

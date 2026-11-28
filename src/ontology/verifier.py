@@ -395,6 +395,17 @@ def ontology_issues(q, question, onto):
                                      for tt in hh.rel_types)]
                     if mand or not other:
                         continue
+                    # g đã chắc chắn tham gia quan hệ t (một MATCH bắt buộc khác đã đi qua t với g cùng vai trò):
+                    # MATCH và OPTIONAL MATCH cho cùng kết quả -> không báo (sửa 28/11/2026, 18 câu báo nhầm trên
+                    # câu Teacher đúng; xem ontology/accuracy_teacher.json)
+                    def same_role(hh, g_var=g_var, g_is_subj=g_is_subj):
+                        if (hh.left, hh.right) == ("-", "->"):
+                            return (hh.a_var == g_var) == g_is_subj
+                        if (hh.left, hh.right) == ("<-", "-"):
+                            return (hh.b_var == g_var) == g_is_subj
+                        return True
+                    if any(t in hh.rel_types and hh.clause == "MATCH" and same_role(hh) for hh in other):
+                        continue
                     g_label = r.subj if g_is_subj else r.obj
                     out.append(Issue(
                         "O_OPTIONAL", "ontology", f"{t} optional for {g_label} ({100 * part:.1f}%)",

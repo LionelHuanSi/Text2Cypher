@@ -1,0 +1,86 @@
+@prefix : <http://text2cypher.local/shapes/terrorist_attack#> .
+@prefix o: <http://text2cypher.local/onto/terrorist_attack#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CountryShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Country .
+
+:TargetShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Target .
+
+:TerroristAttackShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date ],
+        [ sh:path o:occursIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:Target ;
+            sh:path o:targets ],
+        [ sh:class o:Weapon ;
+            sh:path o:employs ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:number_of_injuries ],
+        [ sh:class o:Terrorist ;
+            sh:path o:perpetratedBy ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:number_of_deaths ],
+        [ sh:class o:Country ;
+            sh:path o:occursIn ],
+        [ sh:datatype xsd:string ;
+            sh:path o:locations ] ;
+    sh:targetClass o:TerroristAttack .
+
+:TerroristShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_birth ],
+        [ sh:datatype xsd:string ;
+            sh:path o:country_of_citizenship ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_birth ],
+        [ sh:path [ sh:inversePath o:perpetratedBy ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:TerroristAttack ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Terrorist .
+
+:WeaponShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Weapon .
+

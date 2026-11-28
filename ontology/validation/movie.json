@@ -1,0 +1,33 @@
+{
+ "graph": "movie",
+ "sampled_per_class": {
+  "Movie": 200,
+  "Person": 200,
+  "ProductionCompany": 200,
+  "Country": 200,
+  "FilmSeries": 200,
+  "Award": 200,
+  "Genre": 200
+ },
+ "sampled_nodes": 1400,
+ "triples": 22731,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b34": 7,
+  "Warning|QualifiedMaxCountConstraintComponent|directedBy": 6,
+  "Warning|QualifiedMinCountConstraintComponent|originatesFrom": 5,
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b16": 5,
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b79": 5,
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b25": 4,
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b8": 1
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|directedBy": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Person ]",
+  "Warning|QualifiedMinCountConstraintComponent|originatesFrom": "Focus node does not conform to shape MinCount 1: [ sh:class o:Country ]",
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b34": "Focus node does not conform to shape MinCount 1: [ sh:class o:Movie ]",
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b16": "Focus node does not conform to shape MinCount 1: [ sh:class o:Movie ]",
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b25": "Focus node does not conform to shape MinCount 1: [ sh:class o:Movie ]",
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b8": "Focus node does not conform to shape MinCount 1: [ sh:class o:Movie ]",
+  "Warning|QualifiedMinCountConstraintComponent|nf03554e52a584170adae5f2b9722bf79b79": "Focus node does not conform to shape MinCount 1: [ sh:class o:Movie ]"
+ }
+}

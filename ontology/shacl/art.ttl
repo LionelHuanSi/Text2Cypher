@@ -1,0 +1,120 @@
+@prefix : <http://text2cypher.local/shapes/art#> .
+@prefix o: <http://text2cypher.local/onto/art#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ArtMovementShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:end_year ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:start_year ] ;
+    sh:targetClass o:ArtMovement .
+
+:GenreShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Genre .
+
+:MuseumShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Museum .
+
+:PaintingShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:Museum ;
+            sh:path o:displayedAt ],
+        [ sh:path o:hasGenre ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Genre ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:createdBy ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Person ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country_of_origin ],
+        [ sh:class o:ArtMovement ;
+            sh:path o:associatedWith ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:creation_year ],
+        [ sh:class o:Person ;
+            sh:path o:createdBy ],
+        [ sh:class o:Genre ;
+            sh:path o:hasGenre ],
+        [ sh:path o:displayedAt ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Museum ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Painting .
+
+:PersonShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_birth ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_birth ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_death ] ;
+    sh:targetClass o:Person .
+
+:SculptureShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:country_of_origin ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:displayedAt ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Museum ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Person ;
+            sh:path o:createdBy ],
+        [ sh:class o:Museum ;
+            sh:path o:displayedAt ],
+        [ sh:class o:ArtMovement ;
+            sh:path o:associatedWith ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:creation_year ],
+        [ sh:path o:createdBy ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Person ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Genre ;
+            sh:path o:hasGenre ] ;
+    sh:targetClass o:Sculpture .
+

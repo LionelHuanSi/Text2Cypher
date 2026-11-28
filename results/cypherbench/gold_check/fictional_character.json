@@ -1,0 +1,8 @@
+{
+ "graph": "fictional_character",
+ "split": "test",
+ "n": 385,
+ "match": 385,
+ "seconds": 8,
+ "problems": []
+}

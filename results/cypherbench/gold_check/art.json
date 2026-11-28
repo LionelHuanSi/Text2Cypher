@@ -1,0 +1,8 @@
+{
+ "graph": "art",
+ "split": "train",
+ "n": 2972,
+ "match": 2972,
+ "seconds": 471,
+ "problems": []
+}

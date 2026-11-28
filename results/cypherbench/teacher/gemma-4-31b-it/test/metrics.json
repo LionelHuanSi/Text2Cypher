@@ -1,0 +1,132 @@
+{
+ "n": 2348,
+ "overall": {
+  "execution_accuracy": 0.6921,
+  "psjs": 0.8644,
+  "executable": 0.983
+ },
+ "EX_ci95": [
+  0.6746,
+  0.7108
+ ],
+ "by_graph": {
+  "company": {
+   "n": 347,
+   "execution_accuracy": 0.7262,
+   "psjs": 0.8603,
+   "executable": 0.9856
+  },
+  "fictional_character": {
+   "n": 385,
+   "execution_accuracy": 0.6701,
+   "psjs": 0.8667,
+   "executable": 0.9792
+  },
+  "flight_accident": {
+   "n": 189,
+   "execution_accuracy": 0.9471,
+   "psjs": 0.9698,
+   "executable": 0.9947
+  },
+  "geography": {
+   "n": 366,
+   "execution_accuracy": 0.6803,
+   "psjs": 0.8297,
+   "executable": 0.9645
+  },
+  "movie": {
+   "n": 401,
+   "execution_accuracy": 0.7007,
+   "psjs": 0.8375,
+   "executable": 0.9875
+  },
+  "nba": {
+   "n": 270,
+   "execution_accuracy": 0.6963,
+   "psjs": 0.8489,
+   "executable": 0.9963
+  },
+  "politics": {
+   "n": 390,
+   "execution_accuracy": 0.559,
+   "psjs": 0.8856,
+   "executable": 0.9821
+  }
+ },
+ "by_match": {
+  "basic_(n)": {
+   "n": 61,
+   "EX": 0.8852
+  },
+  "basic_(n)-(m0)": {
+   "n": 71,
+   "EX": 0.5634
+  },
+  "basic_(n)-(m0)-(m1*)": {
+   "n": 329,
+   "EX": 0.7052
+  },
+  "basic_(n)-(m0*)": {
+   "n": 356,
+   "EX": 0.8596
+  },
+  "basic_(n)-(m0*),(n)-(m1*)": {
+   "n": 333,
+   "EX": 0.7027
+  },
+  "basic_(n)=(m0)": {
+   "n": 94,
+   "EX": 0.5851
+  },
+  "basic_(n*)": {
+   "n": 59,
+   "EX": 0.9831
+  },
+  "special_comparison": {
+   "n": 147,
+   "EX": 0.8776
+  },
+  "special_optional-match": {
+   "n": 268,
+   "EX": 0.459
+  },
+  "special_three-node-groupby": {
+   "n": 260,
+   "EX": 0.5962
+  },
+  "special_time-sensitive": {
+   "n": 60,
+   "EX": 0.6833
+  },
+  "special_union": {
+   "n": 310,
+   "EX": 0.6387
+  }
+ },
+ "by_return": {
+  "n_agg": {
+   "n": 138,
+   "EX": 0.8116
+  },
+  "n_argmax": {
+   "n": 53,
+   "EX": 0.8679
+  },
+  "n_name": {
+   "n": 494,
+   "EX": 0.7551
+  },
+  "n_order_by": {
+   "n": 57,
+   "EX": 0.5088
+  },
+  "n_prop_combined": {
+   "n": 488,
+   "EX": 0.7623
+  },
+  "n_where": {
+   "n": 73,
+   "EX": 0.6438
+  }
+ }
+}

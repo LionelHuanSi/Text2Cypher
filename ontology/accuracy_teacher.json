@@ -1,0 +1,33 @@
+{
+ "pred_dir": "results/cypherbench/teacher/gemma-4-31b-it/test",
+ "n": 2348,
+ "by_constraint": {
+  "C1": {
+   "flagged": 24,
+   "flagged_wrong": 24,
+   "precision": 100.0
+  },
+  "C2": {
+   "flagged": 5,
+   "flagged_wrong": 3,
+   "precision": 60.0
+  },
+  "C3": {
+   "flagged": 21,
+   "flagged_wrong": 12,
+   "precision": 57.1
+  },
+  "C4": {
+   "flagged": 57,
+   "flagged_wrong": 37,
+   "precision": 64.9
+  },
+  "any": {
+   "flagged": 104,
+   "flagged_wrong": 74,
+   "wrong": 723,
+   "precision": 71.2,
+   "share_of_wrong_caught": 10.2
+  }
+ }
+}

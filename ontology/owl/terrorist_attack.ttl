@@ -1,0 +1,144 @@
+@prefix : <http://text2cypher.local/onto/terrorist_attack#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/terrorist_attack> a owl:Ontology ;
+    rdfs:label "CypherBench terrorist_attack application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Terrorist ;
+    rdfs:range xsd:string .
+
+:date a owl:DatatypeProperty ;
+    rdfs:label "date" ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range xsd:date .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Terrorist ;
+    rdfs:range xsd:date .
+
+:employs a owl:ObjectProperty ;
+    rdfs:label "employs" ;
+    t2c:factSource [ rdfs:label "TerroristAttack-employs->Weapon" ;
+            t2c:objParticipation 9.091e-01 ;
+            t2c:objsPerSubjFracOne 8.397e-01 ;
+            t2c:subjParticipation 1.096e-01 ;
+            t2c:subjsPerObjFracOne 5.5e-01 ] ;
+    rdfs:comment "equippable weapon item for the subject"@en ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range :Weapon ;
+    skos:closeMatch wd:P520 .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Terrorist ;
+    rdfs:range xsd:string .
+
+:locations a owl:DatatypeProperty ;
+    rdfs:label "locations" ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range xsd:string .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :Target :Terrorist :TerroristAttack :Weapon ) ] ;
+    rdfs:range xsd:string .
+
+:number_of_deaths a owl:DatatypeProperty ;
+    rdfs:label "number_of_deaths" ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range xsd:integer .
+
+:number_of_injuries a owl:DatatypeProperty ;
+    rdfs:label "number_of_injuries" ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range xsd:integer .
+
+:occursIn a owl:ObjectProperty ;
+    rdfs:label "occursIn" ;
+    t2c:factSource [ rdfs:label "TerroristAttack-occursIn->Country" ;
+            t2c:objParticipation 9.1e-01 ;
+            t2c:objsPerSubjFracOne 9.991e-01 ;
+            t2c:subjParticipation 9.623e-01 ;
+            t2c:subjsPerObjFracOne 2.527e-01 ] ;
+    rdfs:comment "sovereign state that this subject item is in (not to be used for human beings)"@en ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P17 .
+
+:perpetratedBy a owl:ObjectProperty ;
+    rdfs:label "perpetratedBy" ;
+    t2c:factSource [ rdfs:label "TerroristAttack-perpetratedBy->Terrorist" ;
+            t2c:objParticipation 9.916e-01 ;
+            t2c:objsPerSubjFracOne 8.082e-01 ;
+            t2c:subjParticipation 6.11e-02 ;
+            t2c:subjsPerObjFracOne 9.915e-01 ] ;
+    rdfs:comment "person or organization who carried out this harmful, illegal, or immoral act"@en ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range :Terrorist ;
+    skos:closeMatch wd:P8031 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Terrorist ;
+    rdfs:range xsd:string .
+
+:targets a owl:ObjectProperty ;
+    rdfs:label "targets" ;
+    t2c:factSource [ rdfs:label "TerroristAttack-targets->Target" ;
+            t2c:objParticipation 8.98e-01 ;
+            t2c:objsPerSubjFracOne 8.571e-01 ;
+            t2c:subjParticipation 5.86e-02 ;
+            t2c:subjsPerObjFracOne 9.205e-01 ] ;
+    rdfs:comment "target of an attack or military operation"@en ;
+    rdfs:domain :TerroristAttack ;
+    rdfs:range :Target ;
+    skos:closeMatch wd:P533 .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Country a owl:Class ;
+    rdfs:label "Country" ;
+    skos:closeMatch wd:Q3624078,
+        wd:Q6256 .
+
+:Target a owl:Class ;
+    rdfs:label "Target" .
+
+:Weapon a owl:Class ;
+    rdfs:label "Weapon" ;
+    skos:closeMatch wd:Q124078422 .
+
+:Terrorist a owl:Class ;
+    rdfs:label "Terrorist" ;
+    skos:closeMatch wd:Q5 .
+
+:TerroristAttack a owl:Class ;
+    rdfs:label "TerroristAttack" ;
+    skos:closeMatch wd:Q2223653 .
+

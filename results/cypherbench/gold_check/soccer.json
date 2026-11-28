@@ -1,0 +1,8 @@
+{
+ "graph": "soccer",
+ "split": "train",
+ "n": 1828,
+ "match": 1828,
+ "seconds": 107,
+ "problems": []
+}

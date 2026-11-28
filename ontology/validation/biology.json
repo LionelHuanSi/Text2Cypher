@@ -1,0 +1,18 @@
+{
+ "graph": "biology",
+ "sampled_per_class": {
+  "Taxon": 200,
+  "TaxonRank": 105,
+  "Habitat": 107,
+  "ConservationStatus": 85
+ },
+ "sampled_nodes": 497,
+ "triples": 4976,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|hasParent": 5
+ },
+ "examples": {
+  "Warning|QualifiedMinCountConstraintComponent|hasParent": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Taxon ]"
+ }
+}

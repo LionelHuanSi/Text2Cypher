@@ -1,0 +1,504 @@
+{
+ "questions": [
+  {
+   "id": "CQ1",
+   "question": "Quan hệ R nối lớp nào với lớp nào, theo chiều nào?",
+   "constraint": "C1",
+   "cypherbench": "mọi mẫu MATCH có cạnh",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p a owl:ObjectProperty ; rdfs:label ?l ; rdfs:domain ?d ; rdfs:range ?r }"
+  },
+  {
+   "id": "CQ2",
+   "question": "Lớp A có những thuộc tính và quan hệ hợp lệ nào?",
+   "constraint": "C2",
+   "cypherbench": "mọi câu hỏi",
+   "graph": "shacl",
+   "sparql": "SELECT DISTINCT ?c WHERE { ?s sh:targetClass ?c ; sh:closed true ; sh:property ?x }"
+  },
+  {
+   "id": "CQ3",
+   "question": "Quan hệ R có khoảng hiệu lực không, bằng thuộc tính nào?",
+   "constraint": "C3",
+   "cypherbench": "special_time-sensitive",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p rdfs:label ?l . { ?p t2c:intervalStart ?s ; t2c:intervalEnd ?e } UNION { ?p t2c:eventTime ?t } }"
+  },
+  {
+   "id": "CQ4",
+   "question": "Thực thể lớp A có thể không có quan hệ R không (bắt buộc hay tùy chọn)?",
+   "constraint": "C4",
+   "cypherbench": "special_optional-match",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p rdfs:label ?l ; t2c:factSource ?f . ?f t2c:subjParticipation ?a }"
+  },
+  {
+   "id": "CQ5",
+   "question": "Một thực thể lớp A có một hay nhiều láng giềng qua R (bản số)?",
+   "constraint": "bản số",
+   "cypherbench": "special_three-node-groupby, DISTINCT",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p rdfs:label ?l ; t2c:factSource ?f . ?f t2c:objsPerSubjFracOne ?a }"
+  },
+  {
+   "id": "CQ6",
+   "question": "Quan hệ R có đối xứng không?",
+   "constraint": "chiều",
+   "cypherbench": "basic_(n)-(m0) với hai đầu cùng lớp",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p a owl:SymmetricProperty ; rdfs:label ?l }"
+  },
+  {
+   "id": "CQ7",
+   "question": "Quan hệ R tương ứng thuộc tính Wikidata nào, nghĩa là gì?",
+   "constraint": "nghĩa",
+   "cypherbench": "hiểu câu hỏi",
+   "sparql": "SELECT DISTINCT ?l WHERE { ?p a owl:ObjectProperty ; rdfs:label ?l ; skos:closeMatch ?w }"
+  }
+ ],
+ "by_graph": {
+  "art": {
+   "CQ1": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   }
+  },
+  "biology": {
+   "CQ1": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 5,
+    "answered": 4,
+    "missing": [
+     "hasConservationStatus"
+    ]
+   }
+  },
+  "company": {
+   "CQ1": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 2,
+    "answered": 2,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   }
+  },
+  "fictional_character": {
+   "CQ1": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 1,
+    "answered": 1,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   }
+  },
+  "flight_accident": {
+   "CQ1": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   }
+  },
+  "geography": {
+   "CQ1": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 8,
+    "answered": 8,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   }
+  },
+  "movie": {
+   "CQ1": {
+    "expected": 9,
+    "answered": 9,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 2,
+    "answered": 2,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 9,
+    "answered": 9,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 9,
+    "answered": 9,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 9,
+    "answered": 8,
+    "missing": [
+     "releasedIn"
+    ]
+   }
+  },
+  "nba": {
+   "CQ1": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 7,
+    "answered": 7,
+    "missing": []
+   }
+  },
+  "politics": {
+   "CQ1": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 1,
+    "answered": 1,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 10,
+    "answered": 10,
+    "missing": []
+   }
+  },
+  "soccer": {
+   "CQ1": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 6,
+    "answered": 6,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 3,
+    "answered": 3,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   }
+  },
+  "terrorist_attack": {
+   "CQ1": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ2": {
+    "expected": 5,
+    "answered": 5,
+    "missing": []
+   },
+   "CQ3": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ4": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ5": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   },
+   "CQ6": {
+    "expected": 0,
+    "answered": 0,
+    "missing": []
+   },
+   "CQ7": {
+    "expected": 4,
+    "answered": 4,
+    "missing": []
+   }
+  }
+ },
+ "total": {
+  "CQ1": {
+   "expected": 69,
+   "answered": 69,
+   "pct": 100.0
+  },
+  "CQ2": {
+   "expected": 62,
+   "answered": 62,
+   "pct": 100.0
+  },
+  "CQ3": {
+   "expected": 15,
+   "answered": 15,
+   "pct": 100.0
+  },
+  "CQ4": {
+   "expected": 69,
+   "answered": 69,
+   "pct": 100.0
+  },
+  "CQ5": {
+   "expected": 69,
+   "answered": 69,
+   "pct": 100.0
+  },
+  "CQ6": {
+   "expected": 2,
+   "answered": 2,
+   "pct": 100.0
+  },
+  "CQ7": {
+   "expected": 69,
+   "answered": 67,
+   "pct": 97.1
+  }
+ }
+}

@@ -1,0 +1,2059 @@
+[
+ {
+  "graph": "art",
+  "term": "Person",
+  "kind": "class",
+  "instances": 83686,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "art",
+  "term": "Person.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "art",
+  "term": "Person.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "art",
+  "term": "Person.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "art",
+  "term": "Person.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "art",
+  "term": "Painting",
+  "kind": "class",
+  "instances": 663144,
+  "wikidata": "Q3305213",
+  "wikidata_label": "painting",
+  "wikidata_support": 1.0,
+  "description": "visual artwork, surface artistically covered with paint"
+ },
+ {
+  "graph": "art",
+  "term": "Painting.country_of_origin",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "art",
+  "term": "Painting.creation_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "art",
+  "term": "Sculpture",
+  "kind": "class",
+  "instances": 346515,
+  "wikidata": "Q860861",
+  "wikidata_label": "sculpture",
+  "wikidata_support": 0.5,
+  "description": "three-dimensional work of art"
+ },
+ {
+  "graph": "art",
+  "term": "Sculpture.country_of_origin",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "art",
+  "term": "Sculpture.creation_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "art",
+  "term": "Genre",
+  "kind": "class",
+  "instances": 17135,
+  "wikidata": "Q188451",
+  "wikidata_label": "music genre",
+  "wikidata_support": 0.35,
+  "description": "category that identifies pieces of music as belonging to a shared tradition or set of conventions"
+ },
+ {
+  "graph": "art",
+  "term": "ArtMovement",
+  "kind": "class",
+  "instances": 1288,
+  "wikidata": "Q3326717",
+  "wikidata_label": "literary movement",
+  "wikidata_support": 0.25,
+  "description": "art movement in literature"
+ },
+ {
+  "graph": "art",
+  "term": "ArtMovement.start_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "art",
+  "term": "ArtMovement.end_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "art",
+  "term": "Museum",
+  "kind": "class",
+  "instances": 4703,
+  "wikidata": "Q33506",
+  "wikidata_label": "museum",
+  "wikidata_support": 0.6,
+  "description": "institution that holds artifacts and other objects of scientific, artistic, cultural, historical, or other importance"
+ },
+ {
+  "graph": "art",
+  "term": "(Painting)-[:createdBy]->(Person)",
+  "kind": "object_property",
+  "edges": 510369,
+  "wikidata": "P170",
+  "wikidata_label": "creator",
+  "description": "maker of this creative work or other object (where no more specific property exists)"
+ },
+ {
+  "graph": "art",
+  "term": "(Sculpture)-[:createdBy]->(Person)",
+  "kind": "object_property",
+  "edges": 59342,
+  "wikidata": "P170",
+  "wikidata_label": "creator",
+  "description": "maker of this creative work or other object (where no more specific property exists)"
+ },
+ {
+  "graph": "art",
+  "term": "(Painting)-[:associatedWith]->(ArtMovement)",
+  "kind": "object_property",
+  "edges": 9722,
+  "wikidata": "P135",
+  "wikidata_label": "movement",
+  "description": "literary, artistic, scientific or philosophical movement or scene associated with this person or work. For political ideologies use P1142."
+ },
+ {
+  "graph": "art",
+  "term": "(Sculpture)-[:associatedWith]->(ArtMovement)",
+  "kind": "object_property",
+  "edges": 914,
+  "wikidata": "P135",
+  "wikidata_label": "movement",
+  "description": "literary, artistic, scientific or philosophical movement or scene associated with this person or work. For political ideologies use P1142."
+ },
+ {
+  "graph": "art",
+  "term": "(Painting)-[:hasGenre]->(Genre)",
+  "kind": "object_property",
+  "edges": 228634,
+  "wikidata": "P136",
+  "wikidata_label": "genre",
+  "description": "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic"
+ },
+ {
+  "graph": "art",
+  "term": "(Sculpture)-[:hasGenre]->(Genre)",
+  "kind": "object_property",
+  "edges": 36573,
+  "wikidata": "P136",
+  "wikidata_label": "genre",
+  "description": "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic"
+ },
+ {
+  "graph": "art",
+  "term": "(Painting)-[:displayedAt]->(Museum)",
+  "kind": "object_property",
+  "edges": 469026,
+  "wikidata": "P276",
+  "wikidata_label": "location",
+  "description": "location of the object, structure or event; use P131 to indicate the containing administrative entity, P8138 for statistical entities, or P706 for geographic entities; use P7153 for locations associated with the object"
+ },
+ {
+  "graph": "art",
+  "term": "(Sculpture)-[:displayedAt]->(Museum)",
+  "kind": "object_property",
+  "edges": 24899,
+  "wikidata": "P276",
+  "wikidata_label": "location",
+  "description": "location of the object, structure or event; use P131 to indicate the containing administrative entity, P8138 for statistical entities, or P706 for geographic entities; use P7153 for locations associated with the object"
+ },
+ {
+  "graph": "biology",
+  "term": "Taxon",
+  "kind": "class",
+  "instances": 3718751,
+  "wikidata": "Q16521",
+  "wikidata_label": "taxon",
+  "wikidata_support": 1.0,
+  "description": "group of one or more organism(s), which a taxonomist adjudges to be a unit"
+ },
+ {
+  "graph": "biology",
+  "term": "Taxon.taxon_name",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "biology",
+  "term": "Taxon.diel_cycle",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "biology",
+  "term": "Taxon.avg_gestation_period_days",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "biology",
+  "term": "Taxon.longest_lifespan_years",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "biology",
+  "term": "TaxonRank",
+  "kind": "class",
+  "instances": 105,
+  "wikidata": "Q427626",
+  "wikidata_label": "taxonomic rank",
+  "wikidata_support": 1.0,
+  "description": "in biology, level in a taxonomic hierarchy"
+ },
+ {
+  "graph": "biology",
+  "term": "Habitat",
+  "kind": "class",
+  "instances": 107,
+  "wikidata": "Q2083910",
+  "wikidata_label": "vegetational formation",
+  "wikidata_support": 0.15,
+  "description": "type of communities of plants"
+ },
+ {
+  "graph": "biology",
+  "term": "ConservationStatus",
+  "kind": "class",
+  "instances": 85,
+  "wikidata": "Q108448274",
+  "wikidata_label": "NZTCS conservation status",
+  "wikidata_support": 0.7,
+  "description": "indication of the chance of a New Zealand species' extinction"
+ },
+ {
+  "graph": "biology",
+  "term": "(Taxon)-[:hasRank]->(TaxonRank)",
+  "kind": "object_property",
+  "edges": 3707516,
+  "wikidata": "P105",
+  "wikidata_label": "taxon rank",
+  "description": "level in a taxonomic hierarchy"
+ },
+ {
+  "graph": "biology",
+  "term": "(Taxon)-[:hasParent]->(Taxon)",
+  "kind": "object_property",
+  "edges": 3651947,
+  "wikidata": "P171",
+  "wikidata_label": "parent taxon",
+  "description": "closest parent taxon of the taxon in question"
+ },
+ {
+  "graph": "biology",
+  "term": "(Taxon)-[:inhabits]->(Habitat)",
+  "kind": "object_property",
+  "edges": 2322,
+  "wikidata": "P2974",
+  "wikidata_label": "habitat",
+  "description": "the natural environment in which an organism lives, or the physical environment that surrounds a species population"
+ },
+ {
+  "graph": "biology",
+  "term": "(Taxon)-[:feedsOn]->(Taxon)",
+  "kind": "object_property",
+  "edges": 367,
+  "wikidata": "P1034",
+  "wikidata_label": "main food source",
+  "description": "species, genus or family that an organism depends on for nutrition"
+ },
+ {
+  "graph": "biology",
+  "term": "(Taxon)-[:hasConservationStatus]->(ConservationStatus)",
+  "kind": "object_property",
+  "edges": 151447,
+  "wikidata": null,
+  "wikidata_label": null,
+  "description": null
+ },
+ {
+  "graph": "company",
+  "term": "Company",
+  "kind": "class",
+  "instances": 547969,
+  "wikidata": "Q4830453",
+  "wikidata_label": "business",
+  "wikidata_support": 0.45,
+  "description": "organization undertaking commercial, industrial, or professional activity"
+ },
+ {
+  "graph": "company",
+  "term": "Company.launch_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "company",
+  "term": "Person",
+  "kind": "class",
+  "instances": 32594,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "company",
+  "term": "Person.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "company",
+  "term": "Person.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "company",
+  "term": "Person.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "company",
+  "term": "Person.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "company",
+  "term": "Person.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "company",
+  "term": "Country",
+  "kind": "class",
+  "instances": 217,
+  "wikidata": "Q6256",
+  "wikidata_label": "country",
+  "wikidata_support": 1.0,
+  "description": "distinct territorial body or political entity"
+ },
+ {
+  "graph": "company",
+  "term": "Industry",
+  "kind": "class",
+  "instances": 526,
+  "wikidata": "Q268592",
+  "wikidata_label": "industry",
+  "wikidata_support": 0.6,
+  "description": "group of firms that produce a closely related set of raw materials, goods, or services"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:subsidiaryOf]->(Company)",
+  "kind": "object_property",
+  "edges": 25298,
+  "wikidata": "P355",
+  "wikidata_label": "child organization or unit",
+  "description": "child organization/unit of an org./unit; usually a fully owned separate org.; for non-independent sub-units, see org. division (P199); opposite of parent org./unit (P749); use instance of (P31) to distinguish org. (Q43229) and org. unit (Q10387680)"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:hasCEO]->(Person)",
+  "kind": "object_property",
+  "edges": 4664,
+  "wikidata": "P169",
+  "wikidata_label": "chief executive officer",
+  "description": "highest-ranking corporate officer appointed as the CEO within an organization"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:hasBoardMember]->(Person)",
+  "kind": "object_property",
+  "edges": 3724,
+  "wikidata": "P3320",
+  "wikidata_label": "board member",
+  "description": "member(s) of the board for an organization"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:foundedBy]->(Person)",
+  "kind": "object_property",
+  "edges": 27728,
+  "wikidata": "P112",
+  "wikidata_label": "founder",
+  "description": "founder or co-founder of this organization, religion, place or entity"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:basedIn]->(Country)",
+  "kind": "object_property",
+  "edges": 194832,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "company",
+  "term": "(Company)-[:operatesIn]->(Industry)",
+  "kind": "object_property",
+  "edges": 43335,
+  "wikidata": "P452",
+  "wikidata_label": "industry",
+  "description": "specific industry of company or organization"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "FictionalUniverse",
+  "kind": "class",
+  "instances": 1278,
+  "wikidata": "Q559618",
+  "wikidata_label": "fictional universe",
+  "wikidata_support": 0.9,
+  "description": "imaginary, typically self-consistent world with its own rules and characters, different from the real world; often used as a background or basis in story telling"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "FictionalUniverse.inception_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "FictionalUniverse.copyright_holder",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "FictionalUniverse.creator",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character",
+  "kind": "class",
+  "instances": 25299,
+  "wikidata": "Q15632617",
+  "wikidata_label": "fictional human",
+  "wikidata_support": 0.9,
+  "description": "human being that only exists in fictional works"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character.creator",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character.occupation",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Character.birth_name",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Organization",
+  "kind": "class",
+  "instances": 1744,
+  "wikidata": "Q56561355",
+  "wikidata_label": "fictional gang",
+  "wikidata_support": 0.2,
+  "description": "gang which only exists in a work of fiction"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "Location",
+  "kind": "class",
+  "instances": 594,
+  "wikidata": "Q2775969",
+  "wikidata_label": "fictional planet",
+  "wikidata_support": 0.2,
+  "description": "planet that only appears in works of fiction"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:fromUniverse]->(FictionalUniverse)",
+  "kind": "object_property",
+  "edges": 26549,
+  "wikidata": "P1080",
+  "wikidata_label": "from narrative universe",
+  "description": "subject's fictional entity is in the object narrative. See also P1441 (present in work) and P1445 (fictional universe described in)"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Organization)-[:fromUniverse]->(FictionalUniverse)",
+  "kind": "object_property",
+  "edges": 1805,
+  "wikidata": null,
+  "wikidata_label": null,
+  "description": null
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:memberOf]->(Organization)",
+  "kind": "object_property",
+  "edges": 3354,
+  "wikidata": "P463",
+  "wikidata_label": "member of",
+  "description": "organization, club or musical group to which the subject belongs. Do not use for membership in ethnic or social groups, nor for holding a political position, such as a member of parliament (use P39 for that)"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:hasMother]->(Character)",
+  "kind": "object_property",
+  "edges": 1430,
+  "wikidata": "P25",
+  "wikidata_label": "mother",
+  "description": "female parent of the subject. For stepmother, use \"stepparent\" (P3448)"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:hasFather]->(Character)",
+  "kind": "object_property",
+  "edges": 2365,
+  "wikidata": "P22",
+  "wikidata_label": "father",
+  "description": "male parent of the subject. For stepfather, use \"stepparent\" (P3448)"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:hasSpouse]->(Character)",
+  "kind": "object_property",
+  "edges": 2250,
+  "wikidata": "P26",
+  "wikidata_label": "spouse",
+  "description": "the subject has the object as their spouse (husband, wife, partner, etc.). Use \"unmarried partner\" (P451) for non-married companions"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:hasStudent]->(Character)",
+  "kind": "object_property",
+  "edges": 476,
+  "wikidata": "P802",
+  "wikidata_label": "student",
+  "description": "notable student(s) of the subject individual"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:killedBy]->(Character)",
+  "kind": "object_property",
+  "edges": 775,
+  "wikidata": "P157",
+  "wikidata_label": "killed by",
+  "description": "person or organization who killed the subject"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:bornIn]->(Location)",
+  "kind": "object_property",
+  "edges": 518,
+  "wikidata": "P19",
+  "wikidata_label": "place of birth",
+  "description": "most specific known birth location of a person, animal or fictional character"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Character)-[:diedIn]->(Location)",
+  "kind": "object_property",
+  "edges": 957,
+  "wikidata": "P20",
+  "wikidata_label": "place of death",
+  "description": "most specific known (e.g. city instead of country, or hospital instead of city) death location of a person, animal or fictional character"
+ },
+ {
+  "graph": "fictional_character",
+  "term": "(Organization)-[:basedIn]->(Location)",
+  "kind": "object_property",
+  "edges": 69,
+  "wikidata": "P159",
+  "wikidata_label": "headquarters location",
+  "description": "city or town where an organization's headquarters is or has been situated. Use P276 qualifier for specific building"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident",
+  "kind": "class",
+  "instances": 605,
+  "wikidata": "Q744913",
+  "wikidata_label": "aviation accident",
+  "wikidata_support": 0.85,
+  "description": "aviation occurrence involving serious injury, death, or destruction of aircraft"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.number_of_survivors",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.number_of_injuries",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.number_of_deaths",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.date",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.location",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "FlightAccident.flight_number",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel",
+  "kind": "class",
+  "instances": 152,
+  "wikidata": "Q15056993",
+  "wikidata_label": "aircraft family",
+  "wikidata_support": 1.0,
+  "description": "group of related aircraft models sharing the same basic design"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.first_flight",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.service_entry",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.range_km",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.wingspan_metre",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.length_metre",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftModel.height_metre",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Operator",
+  "kind": "class",
+  "instances": 349,
+  "wikidata": "Q46970",
+  "wikidata_label": "airline",
+  "wikidata_support": 0.8,
+  "description": "company that provides air transport services for traveling passengers and freight"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Operator.launch_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Operator.country",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Airport",
+  "kind": "class",
+  "instances": 519,
+  "wikidata": "Q94993988",
+  "wikidata_label": "commercial traffic aerodrome",
+  "wikidata_support": 0.95,
+  "description": "aerodrome having commercial flights not just hobbyists"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Airport.iata_code",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Airport.icao_code",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Airport.location",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "Airport.country",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftManufacturer",
+  "kind": "class",
+  "instances": 58,
+  "wikidata": "Q936518",
+  "wikidata_label": "aerospace manufacturer",
+  "wikidata_support": 0.95,
+  "description": "company involved in manufacturing aircraft, aircraft parts, missiles, rockets, and/or spacecraft"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftManufacturer.launch_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "AircraftManufacturer.country",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "(FlightAccident)-[:operatedBy]->(Operator)",
+  "kind": "object_property",
+  "edges": 556,
+  "wikidata": "P137",
+  "wikidata_label": "operator",
+  "description": "person, profession, organization or entity that operates the equipment, facility, or service"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "(FlightAccident)-[:involves]->(AircraftModel)",
+  "kind": "object_property",
+  "edges": 530,
+  "wikidata": "P1876",
+  "wikidata_label": "vessel",
+  "description": "vessel involved in this mission, navigation or event"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "(AircraftModel)-[:manufacturedBy]->(AircraftManufacturer)",
+  "kind": "object_property",
+  "edges": 128,
+  "wikidata": "P176",
+  "wikidata_label": "manufacturer",
+  "description": "(main or final) manufacturer or producer of this product"
+ },
+ {
+  "graph": "flight_accident",
+  "term": "(FlightAccident)-[:departsFrom]->(Airport)",
+  "kind": "object_property",
+  "edges": 507,
+  "wikidata": "P1427",
+  "wikidata_label": "start point",
+  "description": "starting place of this journey, flight, voyage, trek, migration etc."
+ },
+ {
+  "graph": "flight_accident",
+  "term": "(FlightAccident)-[:destinedFor]->(Airport)",
+  "kind": "object_property",
+  "edges": 491,
+  "wikidata": "P1444",
+  "wikidata_label": "destination point",
+  "description": "destination for this route (journey, flight, sailing, exploration, migration, etc.)"
+ },
+ {
+  "graph": "geography",
+  "term": "River",
+  "kind": "class",
+  "instances": 82639,
+  "wikidata": "Q4022",
+  "wikidata_label": "river",
+  "wikidata_support": 0.95,
+  "description": "larger natural watercourse"
+ },
+ {
+  "graph": "geography",
+  "term": "River.length_km",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "River.discharge_m3_s",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Ocean",
+  "kind": "class",
+  "instances": 5,
+  "wikidata": "Q9430",
+  "wikidata_label": "ocean",
+  "wikidata_support": 1.0,
+  "description": "very large body of saline water"
+ },
+ {
+  "graph": "geography",
+  "term": "Ocean.area_km2",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Ocean.max_vertical_depth_m",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Ocean.avg_vertical_depth_m",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Lake",
+  "kind": "class",
+  "instances": 239318,
+  "wikidata": "Q23397",
+  "wikidata_label": "lake",
+  "wikidata_support": 0.7,
+  "description": "body of relatively still water, localized in a basin"
+ },
+ {
+  "graph": "geography",
+  "term": "Lake.area_km2",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Lake.vertical_depth_m",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "DrainageBasin",
+  "kind": "class",
+  "instances": 1392,
+  "wikidata": "Q166620",
+  "wikidata_label": "drainage basin",
+  "wikidata_support": 0.95,
+  "description": "area of land where precipitation collects and drains off into a common outlet, such as into a river, bay, or other body of water"
+ },
+ {
+  "graph": "geography",
+  "term": "DrainageBasin.area_km2",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Mountain",
+  "kind": "class",
+  "instances": 447475,
+  "wikidata": "Q8502",
+  "wikidata_label": "mountain",
+  "wikidata_support": 0.9,
+  "description": "large natural elevation of the Earth's surface"
+ },
+ {
+  "graph": "geography",
+  "term": "Mountain.elevation_m",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Country",
+  "kind": "class",
+  "instances": 217,
+  "wikidata": "Q6256",
+  "wikidata_label": "country",
+  "wikidata_support": 1.0,
+  "description": "distinct territorial body or political entity"
+ },
+ {
+  "graph": "geography",
+  "term": "Country.capital",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "geography",
+  "term": "Country.area_km2",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "geography",
+  "term": "Continent",
+  "kind": "class",
+  "instances": 7,
+  "wikidata": "Q5107",
+  "wikidata_label": "continent",
+  "wikidata_support": 1.0,
+  "description": "large landmass identified by convention"
+ },
+ {
+  "graph": "geography",
+  "term": "MountainRange",
+  "kind": "class",
+  "instances": 2436,
+  "wikidata": "Q46831",
+  "wikidata_label": "mountain range",
+  "wikidata_support": 0.9,
+  "description": "geographic area containing several geologically related mountains"
+ },
+ {
+  "graph": "geography",
+  "term": "(River)-[:flowsInto]->(River)",
+  "kind": "object_property",
+  "edges": 64853,
+  "wikidata": "P403",
+  "wikidata_label": "mouth of the watercourse",
+  "description": "the body of water to which the watercourse drains"
+ },
+ {
+  "graph": "geography",
+  "term": "(River)-[:flowsInto]->(Ocean)",
+  "kind": "object_property",
+  "edges": 5989,
+  "wikidata": "P403",
+  "wikidata_label": "mouth of the watercourse",
+  "description": "the body of water to which the watercourse drains"
+ },
+ {
+  "graph": "geography",
+  "term": "(River)-[:flowsInto]->(Lake)",
+  "kind": "object_property",
+  "edges": 4297,
+  "wikidata": "P403",
+  "wikidata_label": "mouth of the watercourse",
+  "description": "the body of water to which the watercourse drains"
+ },
+ {
+  "graph": "geography",
+  "term": "(River)-[:partOf]->(DrainageBasin)",
+  "kind": "object_property",
+  "edges": 27966,
+  "wikidata": "P4614",
+  "wikidata_label": "drainage basin",
+  "description": "area where precipitation collects and drains off into a common outlet, such as into a river, bay, or other body of water"
+ },
+ {
+  "graph": "geography",
+  "term": "(Lake)-[:partOf]->(DrainageBasin)",
+  "kind": "object_property",
+  "edges": 6676,
+  "wikidata": "P4614",
+  "wikidata_label": "drainage basin",
+  "description": "area where precipitation collects and drains off into a common outlet, such as into a river, bay, or other body of water"
+ },
+ {
+  "graph": "geography",
+  "term": "(DrainageBasin)-[:locatedIn]->(Country)",
+  "kind": "object_property",
+  "edges": 1647,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "geography",
+  "term": "(River)-[:flowsThrough]->(Country)",
+  "kind": "object_property",
+  "edges": 82155,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "geography",
+  "term": "(Lake)-[:locatedIn]->(Country)",
+  "kind": "object_property",
+  "edges": 238909,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "geography",
+  "term": "(Mountain)-[:locatedIn]->(Country)",
+  "kind": "object_property",
+  "edges": 441340,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "geography",
+  "term": "(Mountain)-[:partOf]->(MountainRange)",
+  "kind": "object_property",
+  "edges": 28741,
+  "wikidata": "P4552",
+  "wikidata_label": "mountain range",
+  "description": "range or subrange to which the geographical item belongs"
+ },
+ {
+  "graph": "geography",
+  "term": "(MountainRange)-[:partOf]->(MountainRange)",
+  "kind": "object_property",
+  "edges": 1021,
+  "wikidata": "P4552",
+  "wikidata_label": "mountain range",
+  "description": "range or subrange to which the geographical item belongs"
+ },
+ {
+  "graph": "geography",
+  "term": "(Country)-[:locatedIn]->(Continent)",
+  "kind": "object_property",
+  "edges": 200,
+  "wikidata": "P30",
+  "wikidata_label": "continent",
+  "description": "continent of which the subject is a part"
+ },
+ {
+  "graph": "movie",
+  "term": "Movie",
+  "kind": "class",
+  "instances": 218828,
+  "wikidata": "Q11424",
+  "wikidata_label": "film",
+  "wikidata_support": 0.95,
+  "description": "visual art work that simulates experiences and communicates ideas, stories, or emotions through moving images, generally synchronized with sound since the 1930s"
+ },
+ {
+  "graph": "movie",
+  "term": "Movie.global_box_office_usd",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "movie",
+  "term": "Movie.original_language",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "movie",
+  "term": "Movie.runtime_minute",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "movie",
+  "term": "Movie.filming_location",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "movie",
+  "term": "Person",
+  "kind": "class",
+  "instances": 234309,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "movie",
+  "term": "Person.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "movie",
+  "term": "Person.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "movie",
+  "term": "Person.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "movie",
+  "term": "Person.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "movie",
+  "term": "Person.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "movie",
+  "term": "ProductionCompany",
+  "kind": "class",
+  "instances": 3178,
+  "wikidata": "Q1762059",
+  "wikidata_label": "film production company",
+  "wikidata_support": 0.95,
+  "description": "company that produces films"
+ },
+ {
+  "graph": "movie",
+  "term": "ProductionCompany.country",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "movie",
+  "term": "Country",
+  "kind": "class",
+  "instances": 205,
+  "wikidata": "Q6256",
+  "wikidata_label": "country",
+  "wikidata_support": 1.0,
+  "description": "distinct territorial body or political entity"
+ },
+ {
+  "graph": "movie",
+  "term": "FilmSeries",
+  "kind": "class",
+  "instances": 596,
+  "wikidata": "Q24856",
+  "wikidata_label": "film series",
+  "wikidata_support": 0.9,
+  "description": "collection of related films in succession"
+ },
+ {
+  "graph": "movie",
+  "term": "Award",
+  "kind": "class",
+  "instances": 1583,
+  "wikidata": "Q4220917",
+  "wikidata_label": "film award",
+  "wikidata_support": 0.3,
+  "description": "recognition for cinematic achievements"
+ },
+ {
+  "graph": "movie",
+  "term": "Genre",
+  "kind": "class",
+  "instances": 694,
+  "wikidata": "Q201658",
+  "wikidata_label": "film genre",
+  "wikidata_support": 0.6,
+  "description": "classification of films based on similarities in narrative elements"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:directedBy]->(Person)",
+  "kind": "object_property",
+  "edges": 200966,
+  "wikidata": "P57",
+  "wikidata_label": "director",
+  "description": "director(s) of film, TV-series, stageplay, video game or similar"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:writtenBy]->(Person)",
+  "kind": "object_property",
+  "edges": 126050,
+  "wikidata": "P58",
+  "wikidata_label": "screenwriter",
+  "description": "person(s) who wrote the script for subject item"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:hasCastMember]->(Person)",
+  "kind": "object_property",
+  "edges": 981423,
+  "wikidata": "P161",
+  "wikidata_label": "cast member",
+  "description": "actor in the subject production [use \"character role\" (P453) and/or \"name of the character role\" (P4633) as qualifiers] [use \"voice actor\" (P725) for voice-only role] - [use \"recorded participant\" (P11108) for non-fiction productions]"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:partOfSeries]->(FilmSeries)",
+  "kind": "object_property",
+  "edges": 2476,
+  "wikidata": "P179",
+  "wikidata_label": "part of the series",
+  "description": "series which contains the subject"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:receivesAward]->(Award)",
+  "kind": "object_property",
+  "edges": 10765,
+  "wikidata": "P166",
+  "wikidata_label": "award received",
+  "description": "award or recognition received by a person, organization or creative work"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:producedBy]->(ProductionCompany)",
+  "kind": "object_property",
+  "edges": 33350,
+  "wikidata": "P272",
+  "wikidata_label": "production company",
+  "description": "company that produced this film, audio or performing arts work"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:originatesFrom]->(Country)",
+  "kind": "object_property",
+  "edges": 231287,
+  "wikidata": "P495",
+  "wikidata_label": "country of origin",
+  "description": "country of origin of this item (creative work, food, phrase, product, etc.)"
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:releasedIn]->(Country)",
+  "kind": "object_property",
+  "edges": 54218,
+  "wikidata": null,
+  "wikidata_label": null,
+  "description": null
+ },
+ {
+  "graph": "movie",
+  "term": "(Movie)-[:hasGenre]->(Genre)",
+  "kind": "object_property",
+  "edges": 251667,
+  "wikidata": "P136",
+  "wikidata_label": "genre",
+  "description": "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic"
+ },
+ {
+  "graph": "nba",
+  "term": "Team",
+  "kind": "class",
+  "instances": 30,
+  "wikidata": "Q13393265",
+  "wikidata_label": "basketball team",
+  "wikidata_support": 1.0,
+  "description": "collective name of a constituted group of players of basketball"
+ },
+ {
+  "graph": "nba",
+  "term": "Team.inception_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "nba",
+  "term": "Team.owners",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "nba",
+  "term": "Team.head_coach",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "nba",
+  "term": "Player",
+  "kind": "class",
+  "instances": 4148,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.height_cm",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.mass_kg",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.nicknames",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.handedness",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "nba",
+  "term": "Player.schools_attended",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "nba",
+  "term": "Venue",
+  "kind": "class",
+  "instances": 105,
+  "wikidata": "Q641226",
+  "wikidata_label": "arena",
+  "wikidata_support": 0.7,
+  "description": "enclosed area designed to host sporting events, theater, and musical performances"
+ },
+ {
+  "graph": "nba",
+  "term": "Division",
+  "kind": "class",
+  "instances": 6,
+  "wikidata": "Q3032333",
+  "wikidata_label": "sports division",
+  "wikidata_support": 1.0,
+  "description": "group of sports teams who compete against each other for a championship"
+ },
+ {
+  "graph": "nba",
+  "term": "Position",
+  "kind": "class",
+  "instances": 8,
+  "wikidata": "Q1148974",
+  "wikidata_label": "basketball position",
+  "wikidata_support": 1.0,
+  "description": "positions played in basketball"
+ },
+ {
+  "graph": "nba",
+  "term": "Award",
+  "kind": "class",
+  "instances": 28,
+  "wikidata": "Q15229207",
+  "wikidata_label": "sports award",
+  "wikidata_support": 0.7,
+  "description": "type of award; object (cup, medal...) awarded to a sports winner"
+ },
+ {
+  "graph": "nba",
+  "term": "Conference",
+  "kind": "class",
+  "instances": 2,
+  "wikidata": "Q2992826",
+  "wikidata_label": "athletic conference",
+  "wikidata_support": 1.0,
+  "description": "collection of sports teams, playing competitively against each other, sometimes subdivided into divisions"
+ },
+ {
+  "graph": "nba",
+  "term": "(Player)-[:playsFor]->(Team)",
+  "kind": "object_property",
+  "edges": 10223,
+  "wikidata": "P54",
+  "wikidata_label": "member of sports team",
+  "description": "sports teams or clubs that the subject represents or represented"
+ },
+ {
+  "graph": "nba",
+  "term": "(Player)-[:draftedBy]->(Team)",
+  "kind": "object_property",
+  "edges": 2889,
+  "wikidata": "P647",
+  "wikidata_label": "drafted by",
+  "description": "which team the player was drafted by"
+ },
+ {
+  "graph": "nba",
+  "term": "(Player)-[:playsPosition]->(Position)",
+  "kind": "object_property",
+  "edges": 5127,
+  "wikidata": "P413",
+  "wikidata_label": "position played on team / speciality",
+  "description": "position or specialism of a player on a team"
+ },
+ {
+  "graph": "nba",
+  "term": "(Player)-[:receivesAward]->(Award)",
+  "kind": "object_property",
+  "edges": 598,
+  "wikidata": "P166",
+  "wikidata_label": "award received",
+  "description": "award or recognition received by a person, organization or creative work"
+ },
+ {
+  "graph": "nba",
+  "term": "(Team)-[:hasHomeVenue]->(Venue)",
+  "kind": "object_property",
+  "edges": 118,
+  "wikidata": "P115",
+  "wikidata_label": "home venue",
+  "description": "home stadium or venue of a sports team or performing arts organization"
+ },
+ {
+  "graph": "nba",
+  "term": "(Team)-[:partOfDivision]->(Division)",
+  "kind": "object_property",
+  "edges": 30,
+  "wikidata": "P361",
+  "wikidata_label": "part of",
+  "description": "object of which the subject is a part (as directly as possible); inverse property of \"has part\" (P527, see also \"has parts of the class\" (P2670))"
+ },
+ {
+  "graph": "nba",
+  "term": "(Division)-[:partOfConference]->(Conference)",
+  "kind": "object_property",
+  "edges": 6,
+  "wikidata": "P361",
+  "wikidata_label": "part of",
+  "description": "object of which the subject is a part (as directly as possible); inverse property of \"has part\" (P527, see also \"has parts of the class\" (P2670))"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician",
+  "kind": "class",
+  "instances": 540962,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.place_of_death",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "politics",
+  "term": "Politician.schools_attended",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "politics",
+  "term": "Country",
+  "kind": "class",
+  "instances": 217,
+  "wikidata": "Q6256",
+  "wikidata_label": "country",
+  "wikidata_support": 1.0,
+  "description": "distinct territorial body or political entity"
+ },
+ {
+  "graph": "politics",
+  "term": "Country.founding_date",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "politics",
+  "term": "Country.official_language",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "politics",
+  "term": "PoliticalParty",
+  "kind": "class",
+  "instances": 19998,
+  "wikidata": "Q7278",
+  "wikidata_label": "political party",
+  "wikidata_support": 0.8,
+  "description": "organization that seeks to influence government policy and actions and be elected to directly take part on government or legislation"
+ },
+ {
+  "graph": "politics",
+  "term": "PoliticalParty.founding_date",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "politics",
+  "term": "Position",
+  "kind": "class",
+  "instances": 69596,
+  "wikidata": "Q4164871",
+  "wikidata_label": "position",
+  "wikidata_support": 0.75,
+  "description": "social role with a set of powers and responsibilities within an organization"
+ },
+ {
+  "graph": "politics",
+  "term": "InternationalOrganization",
+  "kind": "class",
+  "instances": 2772,
+  "wikidata": "Q7840289",
+  "wikidata_label": "tribal council",
+  "wikidata_support": 0.4,
+  "description": "alliances of band governments of Canadian First Nations for the purposes of administration"
+ },
+ {
+  "graph": "politics",
+  "term": "InternationalOrganization.founding_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "politics",
+  "term": "GovernmentOrganization",
+  "kind": "class",
+  "instances": 251643,
+  "wikidata": "Q484170",
+  "wikidata_label": "commune of France",
+  "wikidata_support": 0.25,
+  "description": "France territorial subdivision for municipalities"
+ },
+ {
+  "graph": "politics",
+  "term": "(Country)-[:hasHeadOfState]->(Politician)",
+  "kind": "object_property",
+  "edges": 688,
+  "wikidata": "P35",
+  "wikidata_label": "head of state",
+  "description": "official with the highest formal authority in a country/state"
+ },
+ {
+  "graph": "politics",
+  "term": "(Country)-[:hasHeadOfGovernment]->(Politician)",
+  "kind": "object_property",
+  "edges": 939,
+  "wikidata": "P6",
+  "wikidata_label": "head of government",
+  "description": "head of the executive power of this town, city, municipality, state, country, or other governmental body"
+ },
+ {
+  "graph": "politics",
+  "term": "(PoliticalParty)-[:headedBy]->(Politician)",
+  "kind": "object_property",
+  "edges": 3661,
+  "wikidata": "P488",
+  "wikidata_label": "chairperson",
+  "description": "presiding member of an organization, group or body"
+ },
+ {
+  "graph": "politics",
+  "term": "(Politician)-[:holdsPosition]->(Position)",
+  "kind": "object_property",
+  "edges": 975844,
+  "wikidata": "P39",
+  "wikidata_label": "position held",
+  "description": "subject currently or formerly holds the object position or public office"
+ },
+ {
+  "graph": "politics",
+  "term": "(Position)-[:leads]->(GovernmentOrganization)",
+  "kind": "object_property",
+  "edges": 4603,
+  "wikidata": "P2389",
+  "wikidata_label": "organization directed by the office or position",
+  "description": "organization or project which is directed by this office"
+ },
+ {
+  "graph": "politics",
+  "term": "(GovernmentOrganization)-[:belongsTo]->(Country)",
+  "kind": "object_property",
+  "edges": 237577,
+  "wikidata": "P1001",
+  "wikidata_label": "applies to jurisdiction",
+  "description": "the item (institution, law, public office, public register, etc) or statement belongs to or has power over or applies to the value (a territorial jurisdiction: a country, state, municipality, etc)"
+ },
+ {
+  "graph": "politics",
+  "term": "(Politician)-[:memberOf]->(PoliticalParty)",
+  "kind": "object_property",
+  "edges": 298726,
+  "wikidata": "P102",
+  "wikidata_label": "member of political party",
+  "description": "the political party of which a person is or has been a member or otherwise affiliated"
+ },
+ {
+  "graph": "politics",
+  "term": "(PoliticalParty)-[:foundedBy]->(Politician)",
+  "kind": "object_property",
+  "edges": 1806,
+  "wikidata": "P112",
+  "wikidata_label": "founder",
+  "description": "founder or co-founder of this organization, religion, place or entity"
+ },
+ {
+  "graph": "politics",
+  "term": "(PoliticalParty)-[:operatesIn]->(Country)",
+  "kind": "object_property",
+  "edges": 14399,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "politics",
+  "term": "(Country)-[:hasDiplomaticRelationWith]->(Country)",
+  "kind": "object_property",
+  "edges": 5721,
+  "wikidata": "P530",
+  "wikidata_label": "diplomatic relation",
+  "description": "diplomatic relations of the country"
+ },
+ {
+  "graph": "politics",
+  "term": "(Country)-[:memberOf]->(InternationalOrganization)",
+  "kind": "object_property",
+  "edges": 4452,
+  "wikidata": "P463",
+  "wikidata_label": "member of",
+  "description": "organization, club or musical group to which the subject belongs. Do not use for membership in ethnic or social groups, nor for holding a political position, such as a member of parliament (use P39 for that)"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player",
+  "kind": "class",
+  "instances": 237143,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.date_of_death",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.height_cm",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.mass_kg",
+  "kind": "datatype_property",
+  "type": "float"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.nicknames",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.footedness",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "soccer",
+  "term": "Player.schools_attended",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "soccer",
+  "term": "Club",
+  "kind": "class",
+  "instances": 31160,
+  "wikidata": "Q476028",
+  "wikidata_label": "association football club",
+  "wikidata_support": 0.9,
+  "description": "sports club devoted to association football (soccer)"
+ },
+ {
+  "graph": "soccer",
+  "term": "Club.inception_year",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "soccer",
+  "term": "Club.owners",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "soccer",
+  "term": "Club.country",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "soccer",
+  "term": "Club.head_coach",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "soccer",
+  "term": "Position",
+  "kind": "class",
+  "instances": 29,
+  "wikidata": "Q4611891",
+  "wikidata_label": "association football position",
+  "wikidata_support": 1.0,
+  "description": "overview about the association football positions"
+ },
+ {
+  "graph": "soccer",
+  "term": "Award",
+  "kind": "class",
+  "instances": 137,
+  "wikidata": "Q15229207",
+  "wikidata_label": "sports award",
+  "wikidata_support": 0.8,
+  "description": "type of award; object (cup, medal...) awarded to a sports winner"
+ },
+ {
+  "graph": "soccer",
+  "term": "Venue",
+  "kind": "class",
+  "instances": 5802,
+  "wikidata": "Q483110",
+  "wikidata_label": "stadium",
+  "wikidata_support": 0.75,
+  "description": "place or venue for (mostly) outdoor sports, concerts, or other events"
+ },
+ {
+  "graph": "soccer",
+  "term": "League",
+  "kind": "class",
+  "instances": 914,
+  "wikidata": "Q15991303",
+  "wikidata_label": "association football league",
+  "wikidata_support": 0.95,
+  "description": "league of association football that take place across a country or to a local area of a country"
+ },
+ {
+  "graph": "soccer",
+  "term": "(Player)-[:playsFor]->(Club)",
+  "kind": "object_property",
+  "edges": 886005,
+  "wikidata": "P54",
+  "wikidata_label": "member of sports team",
+  "description": "sports teams or clubs that the subject represents or represented"
+ },
+ {
+  "graph": "soccer",
+  "term": "(Player)-[:playsPosition]->(Position)",
+  "kind": "object_property",
+  "edges": 207589,
+  "wikidata": "P413",
+  "wikidata_label": "position played on team / speciality",
+  "description": "position or specialism of a player on a team"
+ },
+ {
+  "graph": "soccer",
+  "term": "(Player)-[:receivesAward]->(Award)",
+  "kind": "object_property",
+  "edges": 2190,
+  "wikidata": "P166",
+  "wikidata_label": "award received",
+  "description": "award or recognition received by a person, organization or creative work"
+ },
+ {
+  "graph": "soccer",
+  "term": "(Club)-[:hasHomeVenue]->(Venue)",
+  "kind": "object_property",
+  "edges": 9248,
+  "wikidata": "P115",
+  "wikidata_label": "home venue",
+  "description": "home stadium or venue of a sports team or performing arts organization"
+ },
+ {
+  "graph": "soccer",
+  "term": "(Club)-[:partOfLeague]->(League)",
+  "kind": "object_property",
+  "edges": 14734,
+  "wikidata": "P118",
+  "wikidata_label": "league or competition",
+  "description": "league or competition in which team or player has played, or in which an event occurs"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "TerroristAttack",
+  "kind": "class",
+  "instances": 1195,
+  "wikidata": "Q2223653",
+  "wikidata_label": "terrorist attack",
+  "wikidata_support": 0.55,
+  "description": "offensive action"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "TerroristAttack.number_of_injuries",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "TerroristAttack.number_of_deaths",
+  "kind": "datatype_property",
+  "type": "int"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "TerroristAttack.date",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "TerroristAttack.locations",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Terrorist",
+  "kind": "class",
+  "instances": 119,
+  "wikidata": "Q5",
+  "wikidata_label": "human",
+  "wikidata_support": 1.0,
+  "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Terrorist.country_of_citizenship",
+  "kind": "datatype_property",
+  "type": "list[str]"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Terrorist.place_of_birth",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Terrorist.gender",
+  "kind": "datatype_property",
+  "type": "str"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Terrorist.date_of_birth",
+  "kind": "datatype_property",
+  "type": "date"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Target",
+  "kind": "class",
+  "instances": 98,
+  "wikidata": "Q1054782",
+  "wikidata_label": "Renfe Cercanías",
+  "wikidata_support": 0.05,
+  "description": "Spanish commuter rail system"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Country",
+  "kind": "class",
+  "instances": 100,
+  "wikidata": "Q3624078",
+  "wikidata_label": "sovereign state",
+  "wikidata_support": 1.0,
+  "description": "state that has the highest authority over a territory"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "Weapon",
+  "kind": "class",
+  "instances": 44,
+  "wikidata": "Q124078422",
+  "wikidata_label": "weapon type",
+  "wikidata_support": 1.0,
+  "description": "type or kind of weapon. General metaclass of weapon/s"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "(TerroristAttack)-[:perpetratedBy]->(Terrorist)",
+  "kind": "object_property",
+  "edges": 120,
+  "wikidata": "P8031",
+  "wikidata_label": "perpetrator",
+  "description": "person or organization who carried out this harmful, illegal, or immoral act"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "(TerroristAttack)-[:occursIn]->(Country)",
+  "kind": "object_property",
+  "edges": 1151,
+  "wikidata": "P17",
+  "wikidata_label": "country",
+  "description": "sovereign state that this subject item is in (not to be used for human beings)"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "(TerroristAttack)-[:employs]->(Weapon)",
+  "kind": "object_property",
+  "edges": 159,
+  "wikidata": "P520",
+  "wikidata_label": "armament",
+  "description": "equippable weapon item for the subject"
+ },
+ {
+  "graph": "terrorist_attack",
+  "term": "(TerroristAttack)-[:targets]->(Target)",
+  "kind": "object_property",
+  "edges": 95,
+  "wikidata": "P533",
+  "wikidata_label": "target",
+  "description": "target of an attack or military operation"
+ }
+]

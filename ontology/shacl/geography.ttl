@@ -1,0 +1,182 @@
+@prefix : <http://text2cypher.local/shapes/geography#> .
+@prefix o: <http://text2cypher.local/onto/geography#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ContinentShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Continent .
+
+:CountryShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:capital ],
+        [ sh:path o:locatedIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Continent ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:area_km2 ],
+        [ sh:class o:Continent ;
+            sh:path o:locatedIn ] ;
+    sh:targetClass o:Country .
+
+:DrainageBasinShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path o:locatedIn ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:area_km2 ],
+        [ sh:class o:Country ;
+            sh:path o:locatedIn ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:DrainageBasin .
+
+:LakeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:locatedIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:partOf ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:DrainageBasin ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Country ;
+            sh:path o:locatedIn ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:vertical_depth_m ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:area_km2 ],
+        [ sh:class o:DrainageBasin ;
+            sh:path o:partOf ] ;
+    sh:targetClass o:Lake .
+
+:MountainRangeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:MountainRange ;
+            sh:path o:partOf ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:partOf ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:MountainRange ] ;
+            sh:severity sh:Warning ],
+        [ sh:path [ sh:inversePath o:partOf ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Mountain ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:MountainRange .
+
+:MountainShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:Country ;
+            sh:path o:locatedIn ],
+        [ sh:path o:locatedIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:partOf ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:MountainRange ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:elevation_m ],
+        [ sh:class o:MountainRange ;
+            sh:path o:partOf ] ;
+    sh:targetClass o:Mountain .
+
+:OceanShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:avg_vertical_depth_m ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:area_km2 ],
+        [ sh:path [ sh:inversePath o:flowsInto ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:River ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:max_vertical_depth_m ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Ocean .
+
+:RiverShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path o:flowsInto ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Lake ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:DrainageBasin ;
+            sh:path o:partOf ],
+        [ sh:path o:flowsInto ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:River ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:length_km ],
+        [ sh:or ( [ sh:class o:Lake ] [ sh:class o:Ocean ] [ sh:class o:River ] ) ;
+            sh:path o:flowsInto ],
+        [ sh:path o:flowsInto ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Ocean ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:flowsThrough ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Country ;
+            sh:path o:flowsThrough ],
+        [ sh:datatype xsd:double ;
+            sh:maxCount 1 ;
+            sh:path o:discharge_m3_s ],
+        [ sh:path o:partOf ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:DrainageBasin ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:River .
+

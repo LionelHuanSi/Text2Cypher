@@ -1,0 +1,219 @@
+@prefix : <http://text2cypher.local/onto/nba#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/nba> a owl:Ontology ;
+    rdfs:label "CypherBench nba application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:date .
+
+:draftedBy a owl:ObjectProperty ;
+    rdfs:label "draftedBy" ;
+    t2c:eventTime "year" ;
+    t2c:factSource [ rdfs:label "Player-draftedBy->Team" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 9.997e-01 ;
+            t2c:subjParticipation 6.962e-01 ;
+            t2c:subjsPerObjFracOne 0e+00 ] ;
+    rdfs:comment "which team the player was drafted by"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Team ;
+    skos:closeMatch wd:P647 .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:handedness a owl:DatatypeProperty ;
+    rdfs:label "handedness" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:hasHomeVenue a owl:ObjectProperty ;
+    rdfs:label "hasHomeVenue" ;
+    t2c:factSource [ rdfs:label "Team-hasHomeVenue->Venue" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 1.333e-01 ;
+            t2c:subjParticipation 1e+00 ;
+            t2c:subjsPerObjFracOne 9.333e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "home stadium or venue of a sports team or performing arts organization"@en ;
+    rdfs:domain :Team ;
+    rdfs:range :Venue ;
+    skos:closeMatch wd:P115 .
+
+:head_coach a owl:DatatypeProperty ;
+    rdfs:label "head_coach" ;
+    rdfs:domain :Team ;
+    rdfs:range xsd:string .
+
+:height_cm a owl:DatatypeProperty ;
+    rdfs:label "height_cm" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:double .
+
+:inception_year a owl:DatatypeProperty ;
+    rdfs:label "inception_year" ;
+    rdfs:domain :Team ;
+    rdfs:range xsd:integer .
+
+:mass_kg a owl:DatatypeProperty ;
+    rdfs:label "mass_kg" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:double .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Award :Conference :Division :Player :Position :Team :Venue ) ] ;
+    rdfs:range xsd:string .
+
+:nicknames a owl:DatatypeProperty ;
+    rdfs:label "nicknames" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:owners a owl:DatatypeProperty ;
+    rdfs:label "owners" ;
+    rdfs:domain :Team ;
+    rdfs:range xsd:string .
+
+:partOfConference a owl:ObjectProperty ;
+    rdfs:label "partOfConference" ;
+    t2c:factSource [ rdfs:label "Division-partOfConference->Conference" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 1e+00 ;
+            t2c:subjParticipation 1e+00 ;
+            t2c:subjsPerObjFracOne 0e+00 ] ;
+    rdfs:comment "object of which the subject is a part (as directly as possible); inverse property of \"has part\" (P527, see also \"has parts of the class\" (P2670))"@en ;
+    rdfs:domain :Division ;
+    rdfs:range :Conference ;
+    skos:closeMatch wd:P361 .
+
+:partOfDivision a owl:ObjectProperty ;
+    rdfs:label "partOfDivision" ;
+    t2c:factSource [ rdfs:label "Team-partOfDivision->Division" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 1e+00 ;
+            t2c:subjParticipation 1e+00 ;
+            t2c:subjsPerObjFracOne 0e+00 ] ;
+    rdfs:comment "object of which the subject is a part (as directly as possible); inverse property of \"has part\" (P527, see also \"has parts of the class\" (P2670))"@en ;
+    rdfs:domain :Team ;
+    rdfs:range :Division ;
+    skos:closeMatch wd:P361 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:playsFor a owl:ObjectProperty ;
+    rdfs:label "playsFor" ;
+    t2c:factSource [ rdfs:label "Player-playsFor->Team" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 4.421e-01 ;
+            t2c:subjParticipation 1e+00 ;
+            t2c:subjsPerObjFracOne 0e+00 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "sports teams or clubs that the subject represents or represented"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Team ;
+    skos:closeMatch wd:P54 .
+
+:playsPosition a owl:ObjectProperty ;
+    rdfs:label "playsPosition" ;
+    t2c:factSource [ rdfs:label "Player-playsPosition->Position" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 7.442e-01 ;
+            t2c:subjParticipation 9.764e-01 ;
+            t2c:subjsPerObjFracOne 1.25e-01 ] ;
+    rdfs:comment "position or specialism of a player on a team"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Position ;
+    skos:closeMatch wd:P413 .
+
+:receivesAward a owl:ObjectProperty ;
+    rdfs:label "receivesAward" ;
+    t2c:eventTime "year" ;
+    t2c:factSource [ rdfs:label "Player-receivesAward->Award" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 5.762e-01 ;
+            t2c:subjParticipation 3.64e-02 ;
+            t2c:subjsPerObjFracOne 4.643e-01 ] ;
+    rdfs:comment "award or recognition received by a person, organization or creative work"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Award ;
+    skos:closeMatch wd:P166 .
+
+:schools_attended a owl:DatatypeProperty ;
+    rdfs:label "schools_attended" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Award a owl:Class ;
+    rdfs:label "Award" ;
+    skos:closeMatch wd:Q15229207 .
+
+:Conference a owl:Class ;
+    rdfs:label "Conference" ;
+    skos:closeMatch wd:Q2992826 .
+
+:Position a owl:Class ;
+    rdfs:label "Position" ;
+    skos:closeMatch wd:Q1148974 .
+
+:Venue a owl:Class ;
+    rdfs:label "Venue" ;
+    skos:closeMatch wd:Q641226 .
+
+:Division a owl:Class ;
+    rdfs:label "Division" ;
+    skos:closeMatch wd:Q3032333 .
+
+:Team a owl:Class ;
+    rdfs:label "Team" ;
+    skos:closeMatch wd:Q13393265 .
+
+:Player a owl:Class ;
+    rdfs:label "Player" ;
+    skos:closeMatch wd:Q5 .
+

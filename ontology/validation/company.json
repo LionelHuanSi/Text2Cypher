@@ -1,0 +1,18 @@
+{
+ "graph": "company",
+ "sampled_per_class": {
+  "Company": 200,
+  "Person": 200,
+  "Country": 200,
+  "Industry": 200
+ },
+ "sampled_nodes": 800,
+ "triples": 12788,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|n29a937a9ff704428af3c4429d32c37f0b30": 10
+ },
+ "examples": {
+  "Warning|QualifiedMinCountConstraintComponent|n29a937a9ff704428af3c4429d32c37f0b30": "Focus node does not conform to shape MinCount 1: [ sh:class o:Company ]"
+ }
+}

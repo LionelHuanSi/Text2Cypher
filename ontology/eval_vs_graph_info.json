@@ -2,31 +2,31 @@
  "train": {
   "is_symmetric": {
    "agree_pct": 100.0,
-   "n": 13
+   "n": 18
   },
   "is_time_sensitive": {
    "agree_pct": 100.0,
-   "n": 13
+   "n": 18
   },
   "subj_cardinality": {
-   "agree_pct": 92.3,
-   "n": 13
+   "agree_pct": 94.4,
+   "n": 18
   },
   "obj_cardinality": {
-   "agree_pct": 84.6,
-   "n": 13
+   "agree_pct": 88.9,
+   "n": 18
   },
   "is_mandatory_subj": {
-   "agree_pct": 30.8,
-   "n": 13
+   "agree_pct": 33.3,
+   "n": 18
   },
   "is_mandatory_obj": {
-   "agree_pct": 53.8,
-   "n": 13
+   "agree_pct": 55.6,
+   "n": 18
   },
   "wikidata_pid_coverage": {
-   "agree_pct": 100.0,
-   "n": 13
+   "agree_pct": 94.4,
+   "n": 18
   }
  },
  "test": {
@@ -61,6 +61,7 @@
  },
  "per_graph_agree_pct": {
   "art": 79.2,
+  "biology": 83.3,
   "company": 83.3,
   "fictional_character": 93.3,
   "flight_accident": 76.7,
@@ -76,6 +77,9 @@
    "art.displayedAt: tay=True tự xây=False",
    "art.createdBy: tay=True tự xây=False",
    "art.hasGenre: tay=True tự xây=False",
+   "biology.hasParent: tay=False tự xây=True",
+   "biology.hasConservationStatus: tay=True tự xây=False",
+   "biology.inhabits: tay=True tự xây=False",
    "company.basedIn: tay=True tự xây=False",
    "company.foundedBy: tay=True tự xây=False",
    "company.operatesIn: tay=True tự xây=False",
@@ -112,6 +116,8 @@
   "is_mandatory_obj": [
    "art.displayedAt: tay=True tự xây=False",
    "art.hasGenre: tay=True tự xây=False",
+   "biology.hasRank: tay=True tự xây=False",
+   "biology.hasConservationStatus: tay=True tự xây=False",
    "company.basedIn: tay=True tự xây=False",
    "fictional_character.fromUniverse: tay=True tự xây=False",
    "fictional_character.memberOf: tay=True tự xây=False",

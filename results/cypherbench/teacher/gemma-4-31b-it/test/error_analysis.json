@@ -1,0 +1,255 @@
+{
+ "n": 2348,
+ "categories": {
+  "correct": {
+   "n": 1625,
+   "pct_of_all": 69.21
+  },
+  "schema_valid_wrong": {
+   "n": 657,
+   "pct_of_all": 27.98
+  },
+  "not_executable": {
+   "n": 40,
+   "pct_of_all": 1.7
+  },
+  "reversed_direction": {
+   "n": 13,
+   "pct_of_all": 0.55
+  },
+  "wrong_endpoint": {
+   "n": 10,
+   "pct_of_all": 0.43
+  },
+  "unknown_element": {
+   "n": 3,
+   "pct_of_all": 0.13
+  }
+ },
+ "wrong_with_any_schema_violation": 27,
+ "gold_false_positive": {
+  "n": 0,
+  "qids": []
+ },
+ "by_graph": {
+  "company": {
+   "correct": 252,
+   "schema_valid_wrong": 86,
+   "not_executable": 5,
+   "unknown_element": 2,
+   "reversed_direction": 1,
+   "wrong_endpoint": 1
+  },
+  "fictional_character": {
+   "correct": 258,
+   "schema_valid_wrong": 117,
+   "not_executable": 8,
+   "wrong_endpoint": 1,
+   "unknown_element": 1
+  },
+  "flight_accident": {
+   "correct": 179,
+   "not_executable": 1,
+   "schema_valid_wrong": 9
+  },
+  "geography": {
+   "schema_valid_wrong": 101,
+   "correct": 249,
+   "not_executable": 13,
+   "reversed_direction": 3
+  },
+  "movie": {
+   "correct": 281,
+   "schema_valid_wrong": 110,
+   "not_executable": 5,
+   "wrong_endpoint": 5
+  },
+  "nba": {
+   "correct": 188,
+   "schema_valid_wrong": 79,
+   "wrong_endpoint": 2,
+   "not_executable": 1
+  },
+  "politics": {
+   "schema_valid_wrong": 155,
+   "correct": 218,
+   "not_executable": 7,
+   "reversed_direction": 9,
+   "wrong_endpoint": 1
+  }
+ },
+ "examples": {
+  "schema_valid_wrong": [
+   {
+    "qid": "de8db4ea-7c7b-438e-81f1-50625f6ed2ad",
+    "question": "What are the names of individuals who passed away after May 5th, 1940, and who both founded and served on the board of a company?",
+    "pred": "MATCH (p:Person)-[:foundedBy]-(c:Company), (p)-[:hasBoardMember]-(c) WHERE p.date_of_death > date('1940-05-05') RETURN p.name",
+    "gold": "MATCH (n:Person)<-[r0:foundedBy]-(m0:Company),(n:Person)<-[r1:hasBoardMember]-(m0:Company) WITH DISTINCT n WHERE n.date_of_death > date('1940-05-05') RETURN n.name",
+    "violations": []
+   },
+   {
+    "qid": "fb1c2211-aaf4-478a-b662-7c7f145843e0",
+    "question": "What are the names of individuals who have both founded a company and served on its board, but are not citizens of Austria?",
+    "pred": "MATCH (p:Person)<-[:foundedBy]-(c:Company)-[:hasBoardMember]->(p) WHERE NOT \"Austria\" IN p.country_of_citizenship RETURN p.name",
+    "gold": "MATCH (n:Person)<-[r0:foundedBy]-(m0:Company),(n:Person)<-[r1:hasBoardMember]-(m0:Company) WITH DISTINCT n WHERE NOT 'Austria' IN n.country_of_citizenship RETURN n.name",
+    "violations": []
+   },
+   {
+    "qid": "87e3ee59-713e-4680-b3aa-2602cfbd3c0f",
+    "question": "Provide the names of all individuals who were founders of Viacom, along with the number of companies where each has served as CEO, either currently or in the past.",
+    "pred": "MATCH (p:Person)<-[:foundedBy]-(c:Company {name: 'Viacom'}) OPTIONAL MATCH (p)<-[:hasCEO]-(other:Company) RETURN p.name, count(other)",
+    "gold": "MATCH (n:Person)<-[r1:foundedBy]-(m1:Company {name: 'Viacom'}) OPTIONAL MATCH (n:Person)<-[r0:hasCEO]-(m0:Company) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+    "violations": []
+   }
+  ],
+  "not_executable": [
+   {
+    "qid": "3cba287f-5604-40f8-a4dc-6ffffa387a78",
+    "question": "How many companies are either based in the United States of America or own Mentor Graphics (Hungary)?",
+    "pred": "MATCH (c:Company)-[:basedIn]->(co:Country {name: 'United States of America'}) OPTIONAL MATCH (c2:Company)<-[:subsidiaryOf]-(mg:Company {name: 'Mentor Graphics (Hungary)'}) WITH collect(DISTINCT c.name) AS basedInUSA, collect(DISTINCT c2.name) AS owners UNWIND (basedInUSA + owners) AS companyName RETURN count(DISTINCT companyName)",
+    "gold": "CALL { MATCH (n:Company)-[r0:basedIn]->(m0:Country {name: 'United States of America'}) RETURN n, m0 as m UNION MATCH (n:Company)<-[r1:subsidiaryOf]-(m1:Company {name: 'Mentor Graphics (Hungary)'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+    "violations": []
+   },
+   {
+    "qid": "02635eb5-1b26-413f-9f24-d3250ba78792",
+    "question": "How many companies have either had Gerald Hassell as a board member at some point or were founded by Ralph J. Roberts?",
+    "pred": "MATCH (c:Company)-[:hasBoardMember]->(p1:Person {name: 'Gerald Hassell'}) UNION MATCH (c:Company)-[:foundedBy]->(p2:Person {name: 'Ralph J. Roberts'}) RETURN count(DISTINCT c)",
+    "gold": "CALL { MATCH (n:Company)-[r0:hasBoardMember]->(m0:Person {name: 'Gerald Hassell'}) RETURN n, m0 as m UNION MATCH (n:Company)-[r1:foundedBy]->(m1:Person {name: 'Ralph J. Roberts'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+    "violations": []
+   },
+   {
+    "qid": "ff3a6f58-d65f-4a2d-a396-46f6124910a3",
+    "question": "What are the names of companies that are subsidiaries of Marvel Entertainment or have Marvel Music as a subsidiary?",
+    "pred": "MATCH (c:Company)-[:subsidiaryOf]->(parent:Company) WHERE parent.name = 'Marvel Entertainment' RETURN c.name UNION MATCH (c:Company)<-[:subsidiaryOf]-(sub:Company) WHERE c.name = 'Marvel Music' RETURN sub.name",
+    "gold": "CALL { MATCH (n:Company)-[r0:subsidiaryOf]->(m0:Company {name: 'Marvel Entertainment'}) RETURN n, m0 as m UNION MATCH (n:Company)<-[r1:subsidiaryOf]-(m1:Company {name: 'Marvel Music'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+    "violations": []
+   }
+  ],
+  "unknown_element": [
+   {
+    "qid": "b4134040-03fe-4397-8ee4-92ed1c009c46",
+    "question": "Who are the current board members of General Motors?",
+    "pred": "MATCH (c:Company {name: 'General Motors'})-[:hasBoardMember]->(p:Person) WHERE p.end_year IS NULL OR p.end_year > date().year RETURN p.name",
+    "gold": "MATCH (n:Person)<-[r0:hasBoardMember]-(m0:Company {name: 'General Motors'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+    "violations": [
+     [
+      "unknown_element",
+      "prop Person.end_year"
+     ],
+     [
+      "unknown_element",
+      "prop Person.end_year"
+     ]
+    ]
+   },
+   {
+    "qid": "96b9f7b0-8274-46c7-bd44-5cff496b4e4d",
+    "question": "Who is the current CEO of Teva Pharmaceutical Industries Ltd.?",
+    "pred": "MATCH (c:Company {name: 'Teva Pharmaceutical Industries Ltd.'})-[:hasCEO]->(p:Person) WHERE p.end_year IS NULL OR p.end_year > date().year RETURN p.name",
+    "gold": "MATCH (n:Person)<-[r0:hasCEO]-(m0:Company {name: 'Teva- Pharmaceutical Industries Ltd.'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+    "violations": [
+     [
+      "unknown_element",
+      "prop Person.end_year"
+     ],
+     [
+      "unknown_element",
+      "prop Person.end_year"
+     ]
+    ]
+   },
+   {
+    "qid": "368bde79-3826-436e-ba45-45ba067deea8",
+    "question": "What are the names of fathers whose children killed Euron Greyjoy?",
+    "pred": "MATCH (father:Character)<-[:hasFather]-(child:Character)-[:killed]->(victim:Character {name: 'Euron Greyjoy'}) RETURN father.name",
+    "gold": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Euron Greyjoy'}) WITH DISTINCT n RETURN n.name",
+    "violations": [
+     [
+      "unknown_element",
+      "rel killed"
+     ]
+    ]
+   }
+  ],
+  "reversed_direction": [
+   {
+    "qid": "5845e6b2-a6dc-4e5e-b77d-b8f2597f71b8",
+    "question": "List the names of companies founded by individuals who also founded DreamWorks, and for each company, provide the number of such individuals.",
+    "pred": "MATCH (dw:Company {name: 'DreamWorks'})<-[:foundedBy]-(p:Person)-[:foundedBy]->(c:Company) RETURN c.name, count(p)",
+    "gold": "MATCH (n:Company)-[r0:foundedBy]->(m0:Person)<-[r1:foundedBy]-(m1:Company {name: 'DreamWorks'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+    "violations": [
+     [
+      "reversed_direction",
+      "Person-[foundedBy]->Company"
+     ],
+     [
+      "reversed_direction",
+      "Person-[foundedBy]->Company"
+     ]
+    ]
+   },
+   {
+    "qid": "e2e3d0a0-75cd-4922-bd83-817780d7f067",
+    "question": "How many countries does the Mangpa River, Lancang flow through or are located in the Yellow River Basin?",
+    "pred": "MATCH (r:River {name: \"Mangpa River, Lancang\"})-[:flowsThrough]->(c1:Country) MATCH (db:DrainageBasin {name: \"Yellow River Basin\"})<-[:locatedIn]-(c2:Country) RETURN count(DISTINCT c1) + count(DISTINCT c2)",
+    "gold": "CALL { MATCH (n:Country)<-[r0:flowsThrough]-(m0:River {name: 'Mangpa River, Lancang'}) RETURN n, m0 as m UNION MATCH (n:Country)<-[r1:locatedIn]-(m1:DrainageBasin {name: 'Yellow River Basin'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+    "violations": [
+     [
+      "reversed_direction",
+      "Country-[locatedIn]->DrainageBasin"
+     ]
+    ]
+   },
+   {
+    "qid": "a5d834eb-f5b5-4a5f-b5b1-88193de45819",
+    "question": "Provide the names of countries within the Sava Basin, along with the count of lakes located in each.",
+    "pred": "MATCH (db:DrainageBasin {name: 'Sava Basin'})<-[:locatedIn]-(c:Country) OPTIONAL MATCH (l:Lake)-[:locatedIn]->(c) RETURN c.name, count(l)",
+    "gold": "MATCH (n:Country)<-[r1:locatedIn]-(m1:DrainageBasin {name: 'Sava Basin'}) OPTIONAL MATCH (n:Country)<-[r0:locatedIn]-(m0:Lake) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+    "violations": [
+     [
+      "reversed_direction",
+      "Country-[locatedIn]->DrainageBasin"
+     ]
+    ]
+   }
+  ],
+  "wrong_endpoint": [
+   {
+    "qid": "b9844f8a-7631-4dcc-880a-a5b9324dd02b",
+    "question": "How many companies are subsidiaries of a company that has had Ulrich Bez as CEO at some point?",
+    "pred": "MATCH (c1:Company)-[:hasCEO]->(p:Person {name: 'Ulrich Bez'})<-[:subsidiaryOf]-(c2:Company) RETURN count(DISTINCT c2)",
+    "gold": "MATCH (n:Company)-[r0:subsidiaryOf]->(m0:Company)-[r1:hasCEO]->(m1:Person {name: 'Ulrich Bez'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+    "violations": [
+     [
+      "wrong_endpoint",
+      "Company-[subsidiaryOf]->Person"
+     ]
+    ]
+   },
+   {
+    "qid": "39b773ee-15d6-4eea-91e1-be8a562d86ad",
+    "question": "What are the birthplaces of characters who are members of the Brotherhood Without Banners?",
+    "pred": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Brotherhood Without Banners'})-[:bornIn]->(l:Location) RETURN l.name",
+    "gold": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Brotherhood Without Banners'}) WITH DISTINCT n RETURN n.name",
+    "violations": [
+     [
+      "wrong_endpoint",
+      "Organization-[bornIn]->Location"
+     ]
+    ]
+   },
+   {
+    "qid": "6225ae95-8c6a-45fe-8639-f785041a686f",
+    "question": "What are the names of movies that are part of the James Bond series and were produced by United Artists Corporation?",
+    "pred": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries {name: 'James Bond'})-[:producedBy]->(pc:ProductionCompany {name: 'United Artists Corporation'}) RETURN m.name;",
+    "gold": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'James Bond'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'United Artists Corporation'}) WITH DISTINCT n RETURN n.name",
+    "violations": [
+     [
+      "wrong_endpoint",
+      "FilmSeries-[producedBy]->ProductionCompany"
+     ]
+    ]
+   }
+  ]
+ }
+}

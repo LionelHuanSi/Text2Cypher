@@ -1,0 +1,8 @@
+{
+ "graph": "politics",
+ "split": "test",
+ "n": 390,
+ "match": 390,
+ "seconds": 39,
+ "problems": []
+}

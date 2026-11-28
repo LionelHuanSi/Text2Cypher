@@ -1,0 +1,222 @@
+@prefix : <http://text2cypher.local/onto/movie#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/movie> a owl:Ontology ;
+    rdfs:label "CypherBench movie application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:country a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain :ProductionCompany ;
+    rdfs:range xsd:string .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:directedBy a owl:ObjectProperty ;
+    rdfs:label "directedBy" ;
+    t2c:factSource [ rdfs:label "Movie-directedBy->Person" ;
+            t2c:objParticipation 2.532e-01 ;
+            t2c:objsPerSubjFracOne 9.519e-01 ;
+            t2c:subjParticipation 8.653e-01 ;
+            t2c:subjsPerObjFracOne 5.47e-01 ] ;
+    rdfs:comment "director(s) of film, TV-series, stageplay, video game or similar"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P57 .
+
+:filming_location a owl:DatatypeProperty ;
+    rdfs:label "filming_location" ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:global_box_office_usd a owl:DatatypeProperty ;
+    rdfs:label "global_box_office_usd" ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:double .
+
+:hasCastMember a owl:ObjectProperty ;
+    rdfs:label "hasCastMember" ;
+    t2c:factSource [ rdfs:label "Movie-hasCastMember->Person" ;
+            t2c:objParticipation 6.646e-01 ;
+            t2c:objsPerSubjFracOne 2.456e-01 ;
+            t2c:subjParticipation 6.495e-01 ;
+            t2c:subjsPerObjFracOne 4.286e-01 ] ;
+    rdfs:comment "actor in the subject production [use \"character role\" (P453) and/or \"name of the character role\" (P4633) as qualifiers] [use \"voice actor\" (P725) for voice-only role] - [use \"recorded participant\" (P11108) for non-fiction productions]"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P161 .
+
+:hasGenre a owl:ObjectProperty ;
+    rdfs:label "hasGenre" ;
+    t2c:factSource [ rdfs:label "Movie-hasGenre->Genre" ;
+            t2c:objParticipation 9.726e-01 ;
+            t2c:objsPerSubjFracOne 6.809e-01 ;
+            t2c:subjParticipation 7.731e-01 ;
+            t2c:subjsPerObjFracOne 2.652e-01 ] ;
+    rdfs:comment "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Genre ;
+    skos:closeMatch wd:P136 .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Award :Country :FilmSeries :Genre :Movie :Person :ProductionCompany ) ] ;
+    rdfs:range xsd:string .
+
+:original_language a owl:DatatypeProperty ;
+    rdfs:label "original_language" ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string .
+
+:originatesFrom a owl:ObjectProperty ;
+    rdfs:label "originatesFrom" ;
+    t2c:factSource [ rdfs:label "Movie-originatesFrom->Country" ;
+            t2c:objParticipation 9.707e-01 ;
+            t2c:objsPerSubjFracOne 9.223e-01 ;
+            t2c:subjParticipation 9.556e-01 ;
+            t2c:subjsPerObjFracOne 5.03e-02 ] ;
+    rdfs:comment "country of origin of this item (creative work, food, phrase, product, etc.)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P495 .
+
+:partOfSeries a owl:ObjectProperty ;
+    rdfs:label "partOfSeries" ;
+    t2c:factSource [ rdfs:label "Movie-partOfSeries->FilmSeries" ;
+            t2c:objParticipation 9.933e-01 ;
+            t2c:objsPerSubjFracOne 9.478e-01 ;
+            t2c:subjParticipation 1.05e-02 ;
+            t2c:subjsPerObjFracOne 1.199e-01 ] ;
+    rdfs:comment "series which contains the subject"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :FilmSeries ;
+    skos:closeMatch wd:P179 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:producedBy a owl:ObjectProperty ;
+    rdfs:label "producedBy" ;
+    t2c:factSource [ rdfs:label "Movie-producedBy->ProductionCompany" ;
+            t2c:objParticipation 9.802e-01 ;
+            t2c:objsPerSubjFracOne 8.834e-01 ;
+            t2c:subjParticipation 1.31e-01 ;
+            t2c:subjsPerObjFracOne 4.36e-01 ] ;
+    rdfs:comment "company that produced this film, audio or performing arts work"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :ProductionCompany ;
+    skos:closeMatch wd:P272 .
+
+:receivesAward a owl:ObjectProperty ;
+    rdfs:label "receivesAward" ;
+    t2c:eventTime "year" ;
+    t2c:factSource [ rdfs:label "Movie-receivesAward->Award" ;
+            t2c:objParticipation 9.924e-01 ;
+            t2c:objsPerSubjFracOne 6.947e-01 ;
+            t2c:subjParticipation 2.68e-02 ;
+            t2c:subjsPerObjFracOne 4.258e-01 ] ;
+    rdfs:comment "award or recognition received by a person, organization or creative work"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Award ;
+    skos:closeMatch wd:P166 .
+
+:releasedIn a owl:ObjectProperty ;
+    rdfs:label "releasedIn" ;
+    t2c:eventTime "date" ;
+    t2c:factSource [ rdfs:label "Movie-releasedIn->Country" ;
+            t2c:objParticipation 7.366e-01 ;
+            t2c:objsPerSubjFracOne 6.494e-01 ;
+            t2c:subjParticipation 1.101e-01 ;
+            t2c:subjsPerObjFracOne 1.523e-01 ] ;
+    rdfs:domain :Movie ;
+    rdfs:range :Country .
+
+:runtime_minute a owl:DatatypeProperty ;
+    rdfs:label "runtime_minute" ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:double .
+
+:writtenBy a owl:ObjectProperty ;
+    rdfs:label "writtenBy" ;
+    t2c:factSource [ rdfs:label "Movie-writtenBy->Person" ;
+            t2c:objParticipation 1.775e-01 ;
+            t2c:objsPerSubjFracOne 7.668e-01 ;
+            t2c:subjParticipation 4.342e-01 ;
+            t2c:subjsPerObjFracOne 5.586e-01 ] ;
+    rdfs:comment "person(s) who wrote the script for subject item"@en ;
+    rdfs:domain :Movie ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P58 .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Award a owl:Class ;
+    rdfs:label "Award" .
+
+:FilmSeries a owl:Class ;
+    rdfs:label "FilmSeries" ;
+    skos:closeMatch wd:Q24856 .
+
+:Genre a owl:Class ;
+    rdfs:label "Genre" ;
+    skos:closeMatch wd:Q201658 .
+
+:Country a owl:Class ;
+    rdfs:label "Country" ;
+    skos:closeMatch wd:Q3624078,
+        wd:Q6256 .
+
+:ProductionCompany a owl:Class ;
+    rdfs:label "ProductionCompany" ;
+    skos:closeMatch wd:Q1762059 .
+
+:Person a owl:Class ;
+    rdfs:label "Person" ;
+    skos:closeMatch wd:Q5 .
+
+:Movie a owl:Class ;
+    rdfs:label "Movie" ;
+    skos:closeMatch wd:Q11424 .
+

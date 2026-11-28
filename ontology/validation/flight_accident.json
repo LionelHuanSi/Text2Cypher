@@ -1,0 +1,27 @@
+{
+ "graph": "flight_accident",
+ "sampled_per_class": {
+  "FlightAccident": 200,
+  "AircraftModel": 152,
+  "Operator": 200,
+  "Airport": 200,
+  "AircraftManufacturer": 58
+ },
+ "sampled_nodes": 810,
+ "triples": 6500,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMaxCountConstraintComponent|departsFrom": 5,
+  "Warning|QualifiedMinCountConstraintComponent|n6436f27ff4504311bd546d9602658049b22": 4,
+  "Warning|QualifiedMaxCountConstraintComponent|destinedFor": 4,
+  "Warning|QualifiedMinCountConstraintComponent|n6436f27ff4504311bd546d9602658049b65": 3,
+  "Warning|QualifiedMaxCountConstraintComponent|operatedBy": 2
+ },
+ "examples": {
+  "Warning|QualifiedMinCountConstraintComponent|n6436f27ff4504311bd546d9602658049b22": "Focus node does not conform to shape MinCount 1: [ sh:class o:FlightAccident ]",
+  "Warning|QualifiedMaxCountConstraintComponent|destinedFor": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Airport ]",
+  "Warning|QualifiedMaxCountConstraintComponent|operatedBy": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Operator ]",
+  "Warning|QualifiedMaxCountConstraintComponent|departsFrom": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Airport ]",
+  "Warning|QualifiedMinCountConstraintComponent|n6436f27ff4504311bd546d9602658049b65": "Focus node does not conform to shape MinCount 1: [ sh:class o:FlightAccident ]"
+ }
+}

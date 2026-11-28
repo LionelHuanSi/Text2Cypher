@@ -1,0 +1,195 @@
+@prefix : <http://text2cypher.local/onto/soccer#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/soccer> a owl:Ontology ;
+    rdfs:label "CypherBench soccer application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:country a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain :Club ;
+    rdfs:range xsd:string .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:date .
+
+:footedness a owl:DatatypeProperty ;
+    rdfs:label "footedness" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:hasHomeVenue a owl:ObjectProperty ;
+    rdfs:label "hasHomeVenue" ;
+    t2c:factSource [ rdfs:label "Club-hasHomeVenue->Venue" ;
+            t2c:objParticipation 9.885e-01 ;
+            t2c:objsPerSubjFracOne 9.773e-01 ;
+            t2c:subjParticipation 2.862e-01 ;
+            t2c:subjsPerObjFracOne 6.895e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "home stadium or venue of a sports team or performing arts organization"@en ;
+    rdfs:domain :Club ;
+    rdfs:range :Venue ;
+    skos:closeMatch wd:P115 .
+
+:head_coach a owl:DatatypeProperty ;
+    rdfs:label "head_coach" ;
+    rdfs:domain :Club ;
+    rdfs:range xsd:string .
+
+:height_cm a owl:DatatypeProperty ;
+    rdfs:label "height_cm" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:double .
+
+:inception_year a owl:DatatypeProperty ;
+    rdfs:label "inception_year" ;
+    rdfs:domain :Club ;
+    rdfs:range xsd:integer .
+
+:mass_kg a owl:DatatypeProperty ;
+    rdfs:label "mass_kg" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:double .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Award :Club :League :Player :Position :Venue ) ] ;
+    rdfs:range xsd:string .
+
+:nicknames a owl:DatatypeProperty ;
+    rdfs:label "nicknames" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:owners a owl:DatatypeProperty ;
+    rdfs:label "owners" ;
+    rdfs:domain :Club ;
+    rdfs:range xsd:string .
+
+:partOfLeague a owl:ObjectProperty ;
+    rdfs:label "partOfLeague" ;
+    t2c:factSource [ rdfs:label "Club-partOfLeague->League" ;
+            t2c:objParticipation 9.814e-01 ;
+            t2c:objsPerSubjFracOne 9.858e-01 ;
+            t2c:subjParticipation 4.646e-01 ;
+            t2c:subjsPerObjFracOne 1.271e-01 ] ;
+    rdfs:comment "league or competition in which team or player has played, or in which an event occurs"@en ;
+    rdfs:domain :Club ;
+    rdfs:range :League ;
+    skos:closeMatch wd:P118 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+:playsFor a owl:ObjectProperty ;
+    rdfs:label "playsFor" ;
+    t2c:factSource [ rdfs:label "Player-playsFor->Club" ;
+            t2c:objParticipation 5.69e-01 ;
+            t2c:objsPerSubjFracOne 4.022e-01 ;
+            t2c:subjParticipation 9.978e-01 ;
+            t2c:subjsPerObjFracOne 1.84e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "sports teams or clubs that the subject represents or represented"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Club ;
+    skos:closeMatch wd:P54 .
+
+:playsPosition a owl:ObjectProperty ;
+    rdfs:label "playsPosition" ;
+    t2c:factSource [ rdfs:label "Player-playsPosition->Position" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 9.798e-01 ;
+            t2c:subjParticipation 8.574e-01 ;
+            t2c:subjsPerObjFracOne 6.9e-02 ] ;
+    rdfs:comment "position or specialism of a player on a team"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Position ;
+    skos:closeMatch wd:P413 .
+
+:receivesAward a owl:ObjectProperty ;
+    rdfs:label "receivesAward" ;
+    t2c:eventTime "year" ;
+    t2c:factSource [ rdfs:label "Player-receivesAward->Award" ;
+            t2c:objParticipation 1e+00 ;
+            t2c:objsPerSubjFracOne 8.518e-01 ;
+            t2c:subjParticipation 7.2e-03 ;
+            t2c:subjsPerObjFracOne 4.015e-01 ] ;
+    rdfs:comment "award or recognition received by a person, organization or creative work"@en ;
+    rdfs:domain :Player ;
+    rdfs:range :Award ;
+    skos:closeMatch wd:P166 .
+
+:schools_attended a owl:DatatypeProperty ;
+    rdfs:label "schools_attended" ;
+    rdfs:domain :Player ;
+    rdfs:range xsd:string .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Award a owl:Class ;
+    rdfs:label "Award" ;
+    skos:closeMatch wd:Q15229207 .
+
+:League a owl:Class ;
+    rdfs:label "League" ;
+    skos:closeMatch wd:Q15991303 .
+
+:Position a owl:Class ;
+    rdfs:label "Position" ;
+    skos:closeMatch wd:Q4611891 .
+
+:Venue a owl:Class ;
+    rdfs:label "Venue" ;
+    skos:closeMatch wd:Q483110 .
+
+:Club a owl:Class ;
+    rdfs:label "Club" ;
+    skos:closeMatch wd:Q476028 .
+
+:Player a owl:Class ;
+    rdfs:label "Player" ;
+    skos:closeMatch wd:Q5 .
+

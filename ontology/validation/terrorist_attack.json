@@ -1,0 +1,23 @@
+{
+ "graph": "terrorist_attack",
+ "sampled_per_class": {
+  "TerroristAttack": 200,
+  "Terrorist": 119,
+  "Target": 98,
+  "Country": 100,
+  "Weapon": 44
+ },
+ "sampled_nodes": 561,
+ "triples": 3956,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|occursIn": 9,
+  "Warning|QualifiedMaxCountConstraintComponent|n7942e6c36509411180258035c1ca6411b40": 1,
+  "Warning|QualifiedMinCountConstraintComponent|n7942e6c36509411180258035c1ca6411b40": 1
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|n7942e6c36509411180258035c1ca6411b40": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:TerroristAttack ]",
+  "Warning|QualifiedMinCountConstraintComponent|n7942e6c36509411180258035c1ca6411b40": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:TerroristAttack ]",
+  "Warning|QualifiedMinCountConstraintComponent|occursIn": "Focus node does not conform to shape MinCount 1 MaxCount 1: [ sh:class o:Country ]"
+ }
+}

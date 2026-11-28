@@ -1,0 +1,246 @@
+@prefix : <http://text2cypher.local/onto/politics#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/politics> a owl:Ontology ;
+    rdfs:label "CypherBench politics application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongsTo" ;
+    t2c:factSource [ rdfs:label "GovernmentOrganization-belongsTo->Country" ;
+            t2c:objParticipation 8.756e-01 ;
+            t2c:objsPerSubjFracOne 9.99e-01 ;
+            t2c:subjParticipation 9.43e-01 ;
+            t2c:subjsPerObjFracOne 5.3e-03 ] ;
+    rdfs:comment "the item (institution, law, public office, public register, etc) or statement belongs to or has power over or applies to the value (a territorial jurisdiction: a country, state, municipality, etc)"@en ;
+    rdfs:domain :GovernmentOrganization ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P1001 .
+
+:country_of_citizenship a owl:DatatypeProperty ;
+    rdfs:label "country_of_citizenship" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:string .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:date .
+
+:foundedBy a owl:ObjectProperty ;
+    rdfs:label "foundedBy" ;
+    t2c:factSource [ rdfs:label "PoliticalParty-foundedBy->Politician" ;
+            t2c:objParticipation 3.1e-03 ;
+            t2c:objsPerSubjFracOne 8.97e-01 ;
+            t2c:subjParticipation 7.63e-02 ;
+            t2c:subjsPerObjFracOne 9.196e-01 ] ;
+    rdfs:comment "founder or co-founder of this organization, religion, place or entity"@en ;
+    rdfs:domain :PoliticalParty ;
+    rdfs:range :Politician ;
+    skos:closeMatch wd:P112 .
+
+:founding_date a owl:DatatypeProperty ;
+    rdfs:label "founding_date" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :PoliticalParty ) ] ;
+    rdfs:range xsd:date .
+
+:founding_year a owl:DatatypeProperty ;
+    rdfs:label "founding_year" ;
+    rdfs:domain :InternationalOrganization ;
+    rdfs:range xsd:integer .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:string .
+
+:hasDiplomaticRelationWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "hasDiplomaticRelationWith" ;
+    t2c:factSource [ rdfs:label "Country-hasDiplomaticRelationWith->Country" ;
+            t2c:objParticipation 8.479e-01 ;
+            t2c:objsPerSubjFracOne 5.4e-03 ;
+            t2c:subjParticipation 8.525e-01 ;
+            t2c:subjsPerObjFracOne 5.4e-03 ] ;
+    rdfs:comment "diplomatic relations of the country"@en ;
+    rdfs:domain :Country ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P530 .
+
+:hasHeadOfGovernment a owl:ObjectProperty ;
+    rdfs:label "hasHeadOfGovernment" ;
+    t2c:factSource [ rdfs:label "Country-hasHeadOfGovernment->Politician" ;
+            t2c:objParticipation 1.5e-03 ;
+            t2c:objsPerSubjFracOne 3.757e-01 ;
+            t2c:subjParticipation 8.71e-01 ;
+            t2c:subjsPerObjFracOne 9.914e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "head of the executive power of this town, city, municipality, state, country, or other governmental body"@en ;
+    rdfs:domain :Country ;
+    rdfs:range :Politician ;
+    skos:closeMatch wd:P6 .
+
+:hasHeadOfState a owl:ObjectProperty ;
+    rdfs:label "hasHeadOfState" ;
+    t2c:factSource [ rdfs:label "Country-hasHeadOfState->Politician" ;
+            t2c:objParticipation 1.2e-03 ;
+            t2c:objsPerSubjFracOne 4.111e-01 ;
+            t2c:subjParticipation 8.295e-01 ;
+            t2c:subjsPerObjFracOne 9.905e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "official with the highest formal authority in a country/state"@en ;
+    rdfs:domain :Country ;
+    rdfs:range :Politician ;
+    skos:closeMatch wd:P35 .
+
+:headedBy a owl:ObjectProperty ;
+    rdfs:label "headedBy" ;
+    t2c:factSource [ rdfs:label "PoliticalParty-headedBy->Politician" ;
+            t2c:objParticipation 6.1e-03 ;
+            t2c:objsPerSubjFracOne 8.032e-01 ;
+            t2c:subjParticipation 1.103e-01 ;
+            t2c:subjsPerObjFracOne 9.367e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "presiding member of an organization, group or body"@en ;
+    rdfs:domain :PoliticalParty ;
+    rdfs:range :Politician ;
+    skos:closeMatch wd:P488 .
+
+:holdsPosition a owl:ObjectProperty ;
+    rdfs:label "holdsPosition" ;
+    t2c:factSource [ rdfs:label "Politician-holdsPosition->Position" ;
+            t2c:objParticipation 9.977e-01 ;
+            t2c:objsPerSubjFracOne 7.193e-01 ;
+            t2c:subjParticipation 9.885e-01 ;
+            t2c:subjsPerObjFracOne 4.884e-01 ] ;
+    t2c:intervalEnd "end_year" ;
+    t2c:intervalStart "start_year" ;
+    rdfs:comment "subject currently or formerly holds the object position or public office"@en ;
+    rdfs:domain :Politician ;
+    rdfs:range :Position ;
+    skos:closeMatch wd:P39 .
+
+:leads a owl:ObjectProperty ;
+    rdfs:label "leads" ;
+    t2c:factSource [ rdfs:label "Position-leads->GovernmentOrganization" ;
+            t2c:objParticipation 1.8e-02 ;
+            t2c:objsPerSubjFracOne 9.872e-01 ;
+            t2c:subjParticipation 6.5e-02 ;
+            t2c:subjsPerObjFracOne 9.841e-01 ] ;
+    rdfs:comment "organization or project which is directed by this office"@en ;
+    rdfs:domain :Position ;
+    rdfs:range :GovernmentOrganization ;
+    skos:closeMatch wd:P2389 .
+
+:memberOf a owl:ObjectProperty ;
+    rdfs:label "memberOf" ;
+    t2c:factSource [ rdfs:label "Country-memberOf->InternationalOrganization" ;
+            t2c:objParticipation 7.03e-02 ;
+            t2c:objsPerSubjFracOne 5.3e-03 ;
+            t2c:subjParticipation 8.664e-01 ;
+            t2c:subjsPerObjFracOne 2.308e-01 ],
+        [ rdfs:label "Politician-memberOf->PoliticalParty" ;
+            t2c:objParticipation 3.363e-01 ;
+            t2c:objsPerSubjFracOne 8.978e-01 ;
+            t2c:subjParticipation 4.878e-01 ;
+            t2c:subjsPerObjFracOne 3.394e-01 ] ;
+    rdfs:comment "the political party of which a person is or has been a member or otherwise affiliated"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :Politician ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :InternationalOrganization :PoliticalParty ) ] ;
+    skos:closeMatch wd:P102 .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Country :GovernmentOrganization :InternationalOrganization :PoliticalParty :Politician :Position ) ] ;
+    rdfs:range xsd:string .
+
+:official_language a owl:DatatypeProperty ;
+    rdfs:label "official_language" ;
+    rdfs:domain :Country ;
+    rdfs:range xsd:string .
+
+:operatesIn a owl:ObjectProperty ;
+    rdfs:label "operatesIn" ;
+    t2c:factSource [ rdfs:label "PoliticalParty-operatesIn->Country" ;
+            t2c:objParticipation 8.618e-01 ;
+            t2c:objsPerSubjFracOne 9.975e-01 ;
+            t2c:subjParticipation 7.169e-01 ;
+            t2c:subjsPerObjFracOne 2.14e-02 ] ;
+    rdfs:comment "sovereign state that this subject item is in (not to be used for human beings)"@en ;
+    rdfs:domain :PoliticalParty ;
+    rdfs:range :Country ;
+    skos:closeMatch wd:P17 .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:string .
+
+:place_of_death a owl:DatatypeProperty ;
+    rdfs:label "place_of_death" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:string .
+
+:schools_attended a owl:DatatypeProperty ;
+    rdfs:label "schools_attended" ;
+    rdfs:domain :Politician ;
+    rdfs:range xsd:string .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:GovernmentOrganization a owl:Class ;
+    rdfs:label "GovernmentOrganization" .
+
+:InternationalOrganization a owl:Class ;
+    rdfs:label "InternationalOrganization" .
+
+:Position a owl:Class ;
+    rdfs:label "Position" ;
+    skos:closeMatch wd:Q4164871 .
+
+:PoliticalParty a owl:Class ;
+    rdfs:label "PoliticalParty" ;
+    skos:closeMatch wd:Q7278 .
+
+:Country a owl:Class ;
+    rdfs:label "Country" ;
+    skos:closeMatch wd:Q3624078,
+        wd:Q6256 .
+
+:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    skos:closeMatch wd:Q5 .
+

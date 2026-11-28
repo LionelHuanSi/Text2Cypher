@@ -1,0 +1,21 @@
+{
+ "graph": "nba",
+ "sampled_per_class": {
+  "Team": 30,
+  "Player": 200,
+  "Venue": 105,
+  "Division": 6,
+  "Position": 8,
+  "Award": 28,
+  "Conference": 2
+ },
+ "sampled_nodes": 379,
+ "triples": 5726,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|playsPosition": 5
+ },
+ "examples": {
+  "Warning|QualifiedMinCountConstraintComponent|playsPosition": "Focus node does not conform to shape MinCount 1: [ sh:class o:Position ]"
+ }
+}

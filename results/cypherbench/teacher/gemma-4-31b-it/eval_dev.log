@@ -1,0 +1,93 @@
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 42, offset: 41} for query: "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerrorAttack {name: 'Letelier assassination'}) WHERE NOT 'Cuba' IN t.country_of_citizenship RETURN t.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 47, offset: 46} for query: "MATCH (t:Terrorist)<-[rtmp0:perpetratedBy]-(a:TerrorAttack {name: 'Letelier assassination'}) WHERE NOT 'Cuba' IN t.country_of_citizenship WITH collect(distinct elementId(a)) + collect(distinct elementId(t)) AS elemIds UNWIND elemIds AS elemId RETURN elemId AS elemId2"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 42, offset: 41} for query: "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerrorAttack {name: 'Letelier assassination'}) WHERE NOT 'Cuba' IN t.country_of_citizenship RETURN t.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 42, offset: 41} for query: "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerrorAttack)-[:employs]->(w:Weapon {name: 'pistol'}) WHERE NOT 'Japan' IN t.country_of_citizenship RETURN t.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 47, offset: 46} for query: "MATCH (t:Terrorist)<-[rtmp0:perpetratedBy]-(a:TerrorAttack)-[rtmp1:employs]->(w:Weapon {name: 'pistol'}) WHERE NOT 'Japan' IN t.country_of_citizenship WITH collect(distinct elementId(a)) + collect(distinct elementId(t)) + collect(distinct elementId(w)) AS elemIds UNWIND elemIds AS elemId RETURN elemId AS elemId2"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 42, offset: 41} for query: "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerrorAttack)-[:employs]->(w:Weapon {name: 'pistol'}) WHERE NOT 'Japan' IN t.country_of_citizenship RETURN t.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 10, offset: 9} for query: "MATCH (a:TerrorAttack)-[:occursIn]->(c:Country {name: 'Ukraine'}) WHERE NOT 'Vinnytsia' IN a.locations RETURN a.name"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 10, offset: 9} for query: "MATCH (a:TerrorAttack)-[rtmp0:occursIn]->(c:Country {name: 'Ukraine'}) WHERE NOT 'Vinnytsia' IN a.locations WITH collect(distinct elementId(a)) + collect(distinct elementId(c)) AS elemIds UNWIND elemIds AS elemId RETURN elemId AS elemId2"
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownLabelWarning} {category: UNRECOGNIZED} {title: The provided label is not in the database.} {description: One of the labels in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing label name is: TerrorAttack)} {position: line: 1, column: 10, offset: 9} for query: "MATCH (a:TerrorAttack)-[:occursIn]->(c:Country {name: 'Ukraine'}) WHERE NOT 'Vinnytsia' IN a.locations RETURN a.name"
+{
+ "n": 1442,
+ "overall": {
+  "execution_accuracy": 0.8745,
+  "psjs": 0.9033,
+  "executable": 1.0
+ },
+ "EX_ci95": [
+  0.8571,
+  0.8911
+ ],
+ "by_graph": {
+  "terrorist_attack": {
+   "n": 1442,
+   "execution_accuracy": 0.8745,
+   "psjs": 0.9033,
+   "executable": 1.0
+  }
+ },
+ "by_match": {
+  "basic_(n)": {
+   "n": 23,
+   "EX": 0.913
+  },
+  "basic_(n)-(m0)-(m1*)": {
+   "n": 229,
+   "EX": 0.8777
+  },
+  "basic_(n)-(m0*)": {
+   "n": 360,
+   "EX": 0.9444
+  },
+  "basic_(n)-(m0*),(n)-(m1*)": {
+   "n": 391,
+   "EX": 0.9258
+  },
+  "basic_(n*)": {
+   "n": 69,
+   "EX": 0.8261
+  },
+  "special_comparison": {
+   "n": 82,
+   "EX": 0.8415
+  },
+  "special_optional-match": {
+   "n": 60,
+   "EX": 0.35
+  },
+  "special_three-node-groupby": {
+   "n": 49,
+   "EX": 0.8367
+  },
+  "special_union": {
+   "n": 179,
+   "EX": 0.8324
+  }
+ },
+ "by_return": {
+  "n_agg": {
+   "n": 72,
+   "EX": 0.9028
+  },
+  "n_argmax": {
+   "n": 47,
+   "EX": 0.9787
+  },
+  "n_name": {
+   "n": 246,
+   "EX": 0.9228
+  },
+  "n_order_by": {
+   "n": 49,
+   "EX": 0.8776
+  },
+  "n_prop_combined": {
+   "n": 607,
+   "EX": 0.916
+  },
+  "n_where": {
+   "n": 51,
+   "EX": 0.8627
+  }
+ }
+}

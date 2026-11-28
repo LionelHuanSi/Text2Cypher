@@ -1,0 +1,8 @@
+{
+ "graph": "biology",
+ "split": "train",
+ "n": 2292,
+ "match": 2292,
+ "seconds": 50062,
+ "problems": []
+}

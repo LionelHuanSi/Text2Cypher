@@ -1,0 +1,24 @@
+{
+ "graph": "art",
+ "sampled_per_class": {
+  "Person": 200,
+  "Painting": 200,
+  "Sculpture": 200,
+  "Genre": 200,
+  "ArtMovement": 200,
+  "Museum": 200
+ },
+ "sampled_nodes": 1200,
+ "triples": 9303,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMaxCountConstraintComponent|createdBy": 3,
+  "Warning|QualifiedMaxCountConstraintComponent|hasGenre": 1,
+  "Warning|QualifiedMaxCountConstraintComponent|displayedAt": 1
+ },
+ "examples": {
+  "Warning|QualifiedMaxCountConstraintComponent|hasGenre": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Genre ]",
+  "Warning|QualifiedMaxCountConstraintComponent|displayedAt": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Museum ]",
+  "Warning|QualifiedMaxCountConstraintComponent|createdBy": "Focus node does not conform to shape MaxCount 1: [ sh:class o:Person ]"
+ }
+}

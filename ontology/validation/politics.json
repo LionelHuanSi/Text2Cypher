@@ -1,0 +1,20 @@
+{
+ "graph": "politics",
+ "sampled_per_class": {
+  "Politician": 200,
+  "Country": 200,
+  "PoliticalParty": 200,
+  "Position": 200,
+  "InternationalOrganization": 200,
+  "GovernmentOrganization": 200
+ },
+ "sampled_nodes": 1200,
+ "triples": 30327,
+ "violations": 0,
+ "by_kind": {
+  "Warning|QualifiedMinCountConstraintComponent|holdsPosition": 6
+ },
+ "examples": {
+  "Warning|QualifiedMinCountConstraintComponent|holdsPosition": "Focus node does not conform to shape MinCount 1: [ sh:class o:Position ]"
+ }
+}

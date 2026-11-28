@@ -1,0 +1,90 @@
+{
+ "A_greedy": {
+  "rows": 2348,
+  "unique_qids": 2348,
+  "expected_full_run": 2348,
+  "n": 2348,
+  "empty": "0 (0.0%)",
+  "multi_line": "1 (0.0%)",
+  "not_cypher_start": "0 (0.0%)",
+  "truncated": "0 (0.0%)",
+  "thinking_or_template_leak": "0 (0.0%)",
+  "gen_tokens_mean": 44.7
+ },
+ "B_greedy": {
+  "rows": 7087,
+  "unique_qids": 7087,
+  "expected_full_run": 7087,
+  "n": 7087,
+  "empty": "0 (0.0%)",
+  "multi_line": "3 (0.0%)",
+  "not_cypher_start": "0 (0.0%)",
+  "truncated": "1 (0.0%)",
+  "thinking_or_template_leak": "0 (0.0%)",
+  "gen_tokens_mean": 46.4
+ },
+ "C_greedy": {
+  "rows": 1442,
+  "unique_qids": 1442,
+  "expected_full_run": 1442,
+  "n": 1442,
+  "empty": "0 (0.0%)",
+  "multi_line": "0 (0.0%)",
+  "not_cypher_start": "0 (0.0%)",
+  "truncated": "0 (0.0%)",
+  "thinking_or_template_leak": "0 (0.0%)",
+  "gen_tokens_mean": 48.3
+ },
+ "B_sample": {
+  "rows": 7087,
+  "unique_qids": 7087,
+  "samples_per_row": [
+   4
+  ],
+  "n": 28348,
+  "empty": "0 (0.0%)",
+  "multi_line": "26 (0.1%)",
+  "not_cypher_start": "0 (0.0%)",
+  "truncated": "1 (0.0%)",
+  "thinking_or_template_leak": "0 (0.0%)",
+  "gen_tokens_mean": 46.5
+ },
+ "run_config": {
+  "model": "google/gemma-4-31B-it",
+  "tasks": [
+   "A",
+   "C",
+   "B"
+  ],
+  "smoke": 0,
+  "dtype": "bfloat16",
+  "max_model_len": 4096,
+  "max_tokens": 512,
+  "stop": "\n```",
+  "greedy": {
+   "temperature": 0.0
+  },
+  "stop_token_ids": [
+   1,
+   106,
+   50
+  ],
+  "sample": {
+   "n": 4,
+   "temperature": 0.7,
+   "top_p": 0.95,
+   "seed": 0
+  },
+  "enable_thinking": false,
+  "chat_template": "tokenizer.apply_chat_template, 1 tin nhắn user",
+  "vllm_version": "0.34.0",
+  "torch_version": "2.14.0+cu130",
+  "gpus": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "seconds": 1152,
+  "generated_this_run": 17964,
+  "prompts_file": "teacher_prompts.jsonl",
+  "finished_at": "2026-11-27 07:44:49"
+ }
+}

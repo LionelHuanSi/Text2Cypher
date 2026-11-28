@@ -1,0 +1,8 @@
+{
+ "graph": "geography",
+ "split": "test",
+ "n": 366,
+ "match": 366,
+ "seconds": 41,
+ "problems": []
+}

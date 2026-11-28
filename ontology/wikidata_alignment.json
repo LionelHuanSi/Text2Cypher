@@ -1,0 +1,1160 @@
+[
+ {
+  "graph": "art",
+  "e1": "Painting-createdBy->Person",
+  "e2": "wd:P170 (creator)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P170",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P800"
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Sculpture-createdBy->Person",
+  "e2": "wd:P170 (creator)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P170",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P800"
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Painting-associatedWith->ArtMovement",
+  "e2": "wd:P135 (movement)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P135",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Sculpture-associatedWith->ArtMovement",
+  "e2": "wd:P135 (movement)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P135",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Painting-hasGenre->Genre",
+  "e2": "wd:P136 (genre)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P136",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Sculpture-hasGenre->Genre",
+  "e2": "wd:P136 (genre)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P136",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Painting-displayedAt->Museum",
+  "e2": "wd:P276 (location)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P276",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "art",
+  "e1": "Sculpture-displayedAt->Museum",
+  "e2": "wd:P276 (location)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P276",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "biology",
+  "e1": "Taxon-hasRank->TaxonRank",
+  "e2": "wd:P105 (taxon rank)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P105",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "biology",
+  "e1": "Taxon-hasParent->Taxon",
+  "e2": "wd:P171 (parent taxon)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P171",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "biology",
+  "e1": "Taxon-inhabits->Habitat",
+  "e2": "wd:P2974 (habitat)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P2974",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P6803"
+  }
+ },
+ {
+  "graph": "biology",
+  "e1": "Taxon-feedsOn->Taxon",
+  "e2": "wd:P1034 (main food source)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1034",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "biology",
+  "e1": "Taxon-hasConservationStatus->ConservationStatus",
+  "e2": null,
+  "r": null,
+  "n": null,
+  "n_sample_edges": 12,
+  "chosen_pid": null,
+  "wikidata_constraints": null
+ },
+ {
+  "graph": "company",
+  "e1": "Company-subsidiaryOf->Company",
+  "e2": "wd:P749 (parent organization or unit)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P355",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P355"
+  }
+ },
+ {
+  "graph": "company",
+  "e1": "Company-hasCEO->Person",
+  "e2": "wd:P169 (chief executive officer)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P169",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "company",
+  "e1": "Company-hasBoardMember->Person",
+  "e2": "wd:P3320 (board member)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P3320",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "company",
+  "e1": "Company-foundedBy->Person",
+  "e2": "wd:P112 (founder)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P112",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "company",
+  "e1": "Company-basedIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "company",
+  "e1": "Company-operatesIn->Industry",
+  "e2": "wd:P452 (industry)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P452",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-fromUniverse->FictionalUniverse",
+  "e2": "wd:P1080 (from narrative universe)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1080",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Organization-fromUniverse->FictionalUniverse",
+  "e2": "wd:P1080 (from narrative universe)",
+  "r": "=",
+  "n": 0.25,
+  "n_sample_edges": 12,
+  "chosen_pid": null,
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-memberOf->Organization",
+  "e2": "wd:P463 (member of)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P463",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-hasMother->Character",
+  "e2": "wd:P40 (child)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P25",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P8810"
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-hasFather->Character",
+  "e2": "wd:P40 (child)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P22",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P8810"
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-hasSpouse->Character",
+  "e2": "wd:P26 (spouse)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P26",
+  "wikidata_constraints": {
+   "symmetric": true,
+   "single_value": false,
+   "inverse_property": "P26"
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-hasStudent->Character",
+  "e2": "wd:P802 (student)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P802",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P1066"
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-killedBy->Character",
+  "e2": "wd:P157 (killed by)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P157",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-bornIn->Location",
+  "e2": "wd:P19 (place of birth)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P19",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Character-diedIn->Location",
+  "e2": "wd:P20 (place of death)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P20",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "fictional_character",
+  "e1": "Organization-basedIn->Location",
+  "e2": "wd:P159 (headquarters location)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P159",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "flight_accident",
+  "e1": "FlightAccident-operatedBy->Operator",
+  "e2": "wd:P137 (operator)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P137",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P121"
+  }
+ },
+ {
+  "graph": "flight_accident",
+  "e1": "FlightAccident-involves->AircraftModel",
+  "e2": "wd:P1876 (vessel)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1876",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "flight_accident",
+  "e1": "AircraftModel-manufacturedBy->AircraftManufacturer",
+  "e2": "wd:P176 (manufacturer)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P176",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P1056"
+  }
+ },
+ {
+  "graph": "flight_accident",
+  "e1": "FlightAccident-departsFrom->Airport",
+  "e2": "wd:P1427 (start point)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1427",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "flight_accident",
+  "e1": "FlightAccident-destinedFor->Airport",
+  "e2": "wd:P1444 (destination point)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1444",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "River-flowsInto->River",
+  "e2": "wd:P403 (mouth of the watercourse)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P403",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "River-flowsInto->Ocean",
+  "e2": "wd:P403 (mouth of the watercourse)",
+  "r": "=",
+  "n": 0.5,
+  "n_sample_edges": 12,
+  "chosen_pid": "P403",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "River-flowsInto->Lake",
+  "e2": "wd:P403 (mouth of the watercourse)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P403",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "River-partOf->DrainageBasin",
+  "e2": "wd:P4614 (drainage basin)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P4614",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "Lake-partOf->DrainageBasin",
+  "e2": "wd:P4614 (drainage basin)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P4614",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "DrainageBasin-locatedIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "River-flowsThrough->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "Lake-locatedIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "Mountain-locatedIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "Mountain-partOf->MountainRange",
+  "e2": "wd:P4552 (mountain range)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P4552",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "MountainRange-partOf->MountainRange",
+  "e2": "wd:P4552 (mountain range)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P4552",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "geography",
+  "e1": "Country-locatedIn->Continent",
+  "e2": "wd:P30 (continent)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P30",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": true,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-directedBy->Person",
+  "e2": "wd:P57 (director)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P57",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-writtenBy->Person",
+  "e2": "wd:P58 (screenwriter)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P58",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-hasCastMember->Person",
+  "e2": "wd:P161 (cast member)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P161",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-partOfSeries->FilmSeries",
+  "e2": "wd:P179 (part of the series)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P179",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-receivesAward->Award",
+  "e2": "wd:P166 (award received)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P166",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-producedBy->ProductionCompany",
+  "e2": "wd:P272 (production company)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P272",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-originatesFrom->Country",
+  "e2": "wd:P495 (country of origin)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P495",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-releasedIn->Country",
+  "e2": "wd:P495 (country of origin)",
+  "r": "=",
+  "n": 0.083,
+  "n_sample_edges": 12,
+  "chosen_pid": null,
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "movie",
+  "e1": "Movie-hasGenre->Genre",
+  "e2": "wd:P136 (genre)",
+  "r": "=",
+  "n": 0.667,
+  "n_sample_edges": 12,
+  "chosen_pid": "P136",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Player-playsFor->Team",
+  "e2": "wd:P54 (member of sports team)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P54",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Player-draftedBy->Team",
+  "e2": "wd:P647 (drafted by)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P647",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Player-playsPosition->Position",
+  "e2": "wd:P413 (position played on team / speciality)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P413",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Player-receivesAward->Award",
+  "e2": "wd:P166 (award received)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P166",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Team-hasHomeVenue->Venue",
+  "e2": "wd:P115 (home venue)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P115",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Team-partOfDivision->Division",
+  "e2": "wd:P527 (has part(s))",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P361",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P361"
+  }
+ },
+ {
+  "graph": "nba",
+  "e1": "Division-partOfConference->Conference",
+  "e2": "wd:P527 (has part(s))",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 6,
+  "chosen_pid": "P361",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P361"
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Country-hasHeadOfState->Politician",
+  "e2": "wd:P27 (country of citizenship)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P35",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Country-hasHeadOfGovernment->Politician",
+  "e2": "wd:P27 (country of citizenship)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P6",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "PoliticalParty-headedBy->Politician",
+  "e2": "wd:P488 (chairperson)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P488",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Politician-holdsPosition->Position",
+  "e2": "wd:P39 (position held)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P39",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P1308"
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Position-leads->GovernmentOrganization",
+  "e2": "wd:P2389 (organization directed by the office or position)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P2389",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": "P2388"
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "GovernmentOrganization-belongsTo->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P1001",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Politician-memberOf->PoliticalParty",
+  "e2": "wd:P102 (member of political party)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P102",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "PoliticalParty-foundedBy->Politician",
+  "e2": "wd:P112 (founder)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P112",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "PoliticalParty-operatesIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Country-hasDiplomaticRelationWith->Country",
+  "e2": "wd:P530 (diplomatic relation)",
+  "r": "inverse",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P530",
+  "wikidata_constraints": {
+   "symmetric": true,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "politics",
+  "e1": "Country-memberOf->InternationalOrganization",
+  "e2": "wd:P463 (member of)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P463",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "soccer",
+  "e1": "Player-playsFor->Club",
+  "e2": "wd:P54 (member of sports team)",
+  "r": "=",
+  "n": 0.917,
+  "n_sample_edges": 12,
+  "chosen_pid": "P54",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "soccer",
+  "e1": "Player-playsPosition->Position",
+  "e2": "wd:P413 (position played on team / speciality)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P413",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "soccer",
+  "e1": "Player-receivesAward->Award",
+  "e2": "wd:P166 (award received)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P166",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "soccer",
+  "e1": "Club-hasHomeVenue->Venue",
+  "e2": "wd:P115 (home venue)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P115",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "soccer",
+  "e1": "Club-partOfLeague->League",
+  "e2": "wd:P118 (league or competition)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P118",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "terrorist_attack",
+  "e1": "TerroristAttack-perpetratedBy->Terrorist",
+  "e2": "wd:P8031 (perpetrator)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P8031",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "terrorist_attack",
+  "e1": "TerroristAttack-occursIn->Country",
+  "e2": "wd:P17 (country)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P17",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "terrorist_attack",
+  "e1": "TerroristAttack-employs->Weapon",
+  "e2": "wd:P520 (armament)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P520",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ },
+ {
+  "graph": "terrorist_attack",
+  "e1": "TerroristAttack-targets->Target",
+  "e2": "wd:P533 (target)",
+  "r": "=",
+  "n": 1.0,
+  "n_sample_edges": 12,
+  "chosen_pid": "P533",
+  "wikidata_constraints": {
+   "symmetric": false,
+   "single_value": false,
+   "inverse_property": null
+  }
+ }
+]

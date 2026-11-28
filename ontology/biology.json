@@ -1,0 +1,573 @@
+{
+ "graph": "biology",
+ "source": "bolt://localhost:15061",
+ "builder_version": "0.1",
+ "entities": [
+  {
+   "label": "ConservationStatus",
+   "count": 85,
+   "properties": {
+    "aliases": {
+     "types": [
+      "StringArray"
+     ]
+    },
+    "description": {
+     "types": [
+      "String"
+     ]
+    },
+    "eid": {
+     "types": [
+      "String"
+     ]
+    },
+    "name": {
+     "types": [
+      "String"
+     ]
+    },
+    "provenance": {
+     "types": [
+      "StringArray"
+     ]
+    }
+   },
+   "wikidata_classes": [
+    {
+     "qid": "Q108448274",
+     "support": 0.7,
+     "label": "NZTCS conservation status",
+     "description": "indication of the chance of a New Zealand species' extinction",
+     "aliases": [
+      "New Zealand Threat Classification System conservation status"
+     ]
+    },
+    {
+     "qid": "Q82673",
+     "support": 0.2,
+     "label": "conservation status",
+     "description": "indication of the chance of a species' extinction, regardless of authority used",
+     "aliases": [
+      "aliveness"
+     ]
+    },
+    {
+     "qid": "Q46169",
+     "support": 0.05,
+     "label": "national park",
+     "description": "park used for conservation purposes of animal life and plants",
+     "aliases": [
+      "conservation park",
+      "national reserve"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Habitat",
+   "count": 107,
+   "properties": {
+    "aliases": {
+     "types": [
+      "StringArray"
+     ]
+    },
+    "description": {
+     "types": [
+      "String"
+     ]
+    },
+    "eid": {
+     "types": [
+      "String"
+     ]
+    },
+    "name": {
+     "types": [
+      "String"
+     ]
+    },
+    "provenance": {
+     "types": [
+      "StringArray"
+     ]
+    }
+   },
+   "wikidata_classes": [
+    {
+     "qid": "Q2083910",
+     "support": 0.15,
+     "label": "vegetational formation",
+     "description": "type of communities of plants",
+     "aliases": [
+      "vegetation formation",
+      "formation",
+      "vegetation community",
+      "plant formation"
+     ]
+    },
+    {
+     "qid": "Q37813",
+     "support": 0.1,
+     "label": "ecosystem",
+     "description": "community of living organisms together with the nonliving components of their environment, interacting as a system",
+     "aliases": [
+      "ecological system",
+      "ecosystems"
+     ]
+    },
+    {
+     "qid": "Q52105",
+     "support": 0.1,
+     "label": "habitat",
+     "description": "ecological or environmental area inhabited by a particular species; natural environment in which an organism lives, or the physical environment that surrounds a species population",
+     "aliases": [
+      "wildlife habitat",
+      "animal habitat",
+      "habitats",
+      "animal habitats",
+      "wildlife habitats"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Taxon",
+   "count": 3718751,
+   "properties": {
+    "aliases": {
+     "types": [
+      "StringArray"
+     ]
+    },
+    "avg_gestation_period_days": {
+     "types": [
+      "Double"
+     ]
+    },
+    "description": {
+     "types": [
+      "String"
+     ]
+    },
+    "diel_cycle": {
+     "types": [
+      "String"
+     ],
+     "n_distinct": 6,
+     "vocab": [
+      "diurnality",
+      "nocturnal",
+      "crepuscular",
+      "cathemeral",
+      "matutinal",
+      "nocturnality"
+     ]
+    },
+    "eid": {
+     "types": [
+      "String"
+     ]
+    },
+    "longest_lifespan_years": {
+     "types": [
+      "Double"
+     ]
+    },
+    "name": {
+     "types": [
+      "String"
+     ]
+    },
+    "provenance": {
+     "types": [
+      "StringArray"
+     ]
+    },
+    "taxon_name": {
+     "types": [
+      "String"
+     ],
+     "n_distinct": 3698772
+    }
+   },
+   "wikidata_classes": [
+    {
+     "qid": "Q16521",
+     "support": 1.0,
+     "label": "taxon",
+     "description": "group of one or more organism(s), which a taxonomist adjudges to be a unit",
+     "aliases": [
+      "taxa",
+      "taxonomic unit"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "TaxonRank",
+   "count": 105,
+   "properties": {
+    "aliases": {
+     "types": [
+      "StringArray"
+     ]
+    },
+    "description": {
+     "types": [
+      "String"
+     ]
+    },
+    "eid": {
+     "types": [
+      "String"
+     ]
+    },
+    "name": {
+     "types": [
+      "String"
+     ]
+    },
+    "provenance": {
+     "types": [
+      "StringArray"
+     ]
+    }
+   },
+   "wikidata_classes": [
+    {
+     "qid": "Q427626",
+     "support": 1.0,
+     "label": "taxonomic rank",
+     "description": "in biology, level in a taxonomic hierarchy",
+     "aliases": [
+      "taxonomic category"
+     ]
+    },
+    {
+     "qid": "Q13578154",
+     "support": 0.3,
+     "label": "rank in zoology",
+     "description": "taxonomic rank in zoology",
+     "aliases": []
+    },
+    {
+     "qid": "Q3100180",
+     "support": 0.15,
+     "label": "rank in botany",
+     "description": "taxonomic rank in botany",
+     "aliases": []
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "label": "hasRank",
+   "subj_label": "Taxon",
+   "obj_label": "TaxonRank",
+   "n_edges": 3707516,
+   "properties": {},
+   "temporal_properties": {},
+   "stats": {
+    "subj_participation": 0.9969,
+    "obj_participation": 0.7333,
+    "objs_per_subj": {
+     "avg": 1.0,
+     "max": 3,
+     "frac_one": 1.0
+    },
+    "subjs_per_obj": {
+     "avg": 48149.558,
+     "max": 3103211,
+     "frac_one": 0.0649
+    },
+    "reciprocity": null
+   },
+   "wikidata": {
+    "n_sample_edges": 12,
+    "candidates": [
+     {
+      "pid": "P105",
+      "direction": "forward",
+      "support": 1.0,
+      "label": "taxon rank",
+      "description": "level in a taxonomic hierarchy",
+      "aliases": [
+       "taxonomic rank",
+       "rank",
+       "type of taxon"
+      ],
+      "symmetric": false,
+      "single_value": false,
+      "transitive": false,
+      "inverse_property": null
+     }
+    ]
+   },
+   "inferred": {
+    "symmetric": false,
+    "symmetric_evidence": [],
+    "time_sensitive": false,
+    "interval_properties": [],
+    "event_time_properties": [],
+    "obj_cardinality": "one",
+    "subj_cardinality": "many",
+    "mandatory_subj": true,
+    "mandatory_obj": false,
+    "transitive": false,
+    "wikidata_pid": "P105",
+    "wikidata_direction": "forward",
+    "meaning": "level in a taxonomic hierarchy",
+    "reading": "taxon rank",
+    "aliases": [
+     "taxonomic rank",
+     "rank",
+     "type of taxon"
+    ]
+   }
+  },
+  {
+   "label": "hasParent",
+   "subj_label": "Taxon",
+   "obj_label": "Taxon",
+   "n_edges": 3651947,
+   "properties": {},
+   "temporal_properties": {},
+   "stats": {
+    "subj_participation": 0.9796,
+    "obj_participation": 0.0929,
+    "objs_per_subj": {
+     "avg": 1.003,
+     "max": 6,
+     "frac_one": 0.9976
+    },
+    "subjs_per_obj": {
+     "avg": 10.573,
+     "max": 8309,
+     "frac_one": 0.329
+    },
+    "reciprocity": 0.0
+   },
+   "wikidata": {
+    "n_sample_edges": 12,
+    "candidates": [
+     {
+      "pid": "P171",
+      "direction": "forward",
+      "support": 1.0,
+      "label": "parent taxon",
+      "description": "closest parent taxon of the taxon in question",
+      "aliases": [
+       "taxon parent",
+       "higher taxon",
+       "supertaxon",
+       "subtaxon of"
+      ],
+      "symmetric": false,
+      "single_value": false,
+      "transitive": false,
+      "inverse_property": null
+     }
+    ]
+   },
+   "inferred": {
+    "symmetric": false,
+    "symmetric_evidence": [],
+    "time_sensitive": false,
+    "interval_properties": [],
+    "event_time_properties": [],
+    "obj_cardinality": "one",
+    "subj_cardinality": "many",
+    "mandatory_subj": true,
+    "mandatory_obj": false,
+    "transitive": false,
+    "wikidata_pid": "P171",
+    "wikidata_direction": "forward",
+    "meaning": "closest parent taxon of the taxon in question",
+    "reading": "parent taxon",
+    "aliases": [
+     "taxon parent",
+     "higher taxon",
+     "supertaxon",
+     "subtaxon of"
+    ]
+   }
+  },
+  {
+   "label": "inhabits",
+   "subj_label": "Taxon",
+   "obj_label": "Habitat",
+   "n_edges": 2322,
+   "properties": {},
+   "temporal_properties": {},
+   "stats": {
+    "subj_participation": 0.0005,
+    "obj_participation": 1.0,
+    "objs_per_subj": {
+     "avg": 1.211,
+     "max": 8,
+     "frac_one": 0.8316
+    },
+    "subjs_per_obj": {
+     "avg": 21.701,
+     "max": 790,
+     "frac_one": 0.5234
+    },
+    "reciprocity": null
+   },
+   "wikidata": {
+    "n_sample_edges": 12,
+    "candidates": [
+     {
+      "pid": "P2974",
+      "direction": "forward",
+      "support": 1.0,
+      "label": "habitat",
+      "description": "the natural environment in which an organism lives, or the physical environment that surrounds a species population",
+      "aliases": [],
+      "symmetric": false,
+      "single_value": false,
+      "transitive": false,
+      "inverse_property": "P6803"
+     }
+    ]
+   },
+   "inferred": {
+    "symmetric": false,
+    "symmetric_evidence": [],
+    "time_sensitive": false,
+    "interval_properties": [],
+    "event_time_properties": [],
+    "obj_cardinality": "many",
+    "subj_cardinality": "many",
+    "mandatory_subj": false,
+    "mandatory_obj": true,
+    "transitive": false,
+    "wikidata_pid": "P2974",
+    "wikidata_direction": "forward",
+    "meaning": "the natural environment in which an organism lives, or the physical environment that surrounds a species population",
+    "reading": "habitat",
+    "aliases": []
+   }
+  },
+  {
+   "label": "feedsOn",
+   "subj_label": "Taxon",
+   "obj_label": "Taxon",
+   "n_edges": 367,
+   "properties": {},
+   "temporal_properties": {},
+   "stats": {
+    "subj_participation": 0.0001,
+    "obj_participation": 0.0,
+    "objs_per_subj": {
+     "avg": 1.668,
+     "max": 22,
+     "frac_one": 0.7727
+    },
+    "subjs_per_obj": {
+     "avg": 2.252,
+     "max": 71,
+     "frac_one": 0.7607
+    },
+    "reciprocity": 0.0
+   },
+   "wikidata": {
+    "n_sample_edges": 12,
+    "candidates": [
+     {
+      "pid": "P1034",
+      "direction": "forward",
+      "support": 1.0,
+      "label": "main food source",
+      "description": "species, genus or family that an organism depends on for nutrition",
+      "aliases": [
+       "food source",
+       "food plant",
+       "eats",
+       "ration",
+       "diet",
+       "ecology (Fossilworks field  name)"
+      ],
+      "symmetric": false,
+      "single_value": false,
+      "transitive": false,
+      "inverse_property": null
+     }
+    ]
+   },
+   "inferred": {
+    "symmetric": false,
+    "symmetric_evidence": [],
+    "time_sensitive": false,
+    "interval_properties": [],
+    "event_time_properties": [],
+    "obj_cardinality": "many",
+    "subj_cardinality": "many",
+    "mandatory_subj": false,
+    "mandatory_obj": false,
+    "transitive": false,
+    "wikidata_pid": "P1034",
+    "wikidata_direction": "forward",
+    "meaning": "species, genus or family that an organism depends on for nutrition",
+    "reading": "main food source",
+    "aliases": [
+     "food source",
+     "food plant",
+     "eats",
+     "ration",
+     "diet",
+     "ecology (Fossilworks field  name)"
+    ]
+   }
+  },
+  {
+   "label": "hasConservationStatus",
+   "subj_label": "Taxon",
+   "obj_label": "ConservationStatus",
+   "n_edges": 151447,
+   "properties": {},
+   "temporal_properties": {},
+   "stats": {
+    "subj_participation": 0.0407,
+    "obj_participation": 0.1059,
+    "objs_per_subj": {
+     "avg": 1.0,
+     "max": 1,
+     "frac_one": 1.0
+    },
+    "subjs_per_obj": {
+     "avg": 16827.444,
+     "max": 78166,
+     "frac_one": 0.1111
+    },
+    "reciprocity": null
+   },
+   "wikidata": {
+    "n_sample_edges": 12,
+    "candidates": []
+   },
+   "inferred": {
+    "symmetric": false,
+    "symmetric_evidence": [],
+    "time_sensitive": false,
+    "interval_properties": [],
+    "event_time_properties": [],
+    "obj_cardinality": "one",
+    "subj_cardinality": "many",
+    "mandatory_subj": false,
+    "mandatory_obj": false,
+    "transitive": false,
+    "wikidata_pid": null,
+    "wikidata_direction": null,
+    "meaning": null,
+    "reading": null,
+    "aliases": []
+   }
+  }
+ ],
+ "qid_key": "eid",
+ "build_seconds": 37.2
+}

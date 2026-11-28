@@ -1,0 +1,172 @@
+@prefix : <http://text2cypher.local/onto/art#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/art> a owl:Ontology ;
+    rdfs:label "CypherBench art application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:associatedWith a owl:ObjectProperty ;
+    rdfs:label "associatedWith" ;
+    t2c:factSource [ rdfs:label "Sculpture-associatedWith->ArtMovement" ;
+            t2c:objParticipation 7.76e-02 ;
+            t2c:objsPerSubjFracOne 9.382e-01 ;
+            t2c:subjParticipation 2.5e-03 ;
+            t2c:subjsPerObjFracOne 3.1e-01 ],
+        [ rdfs:label "Painting-associatedWith->ArtMovement" ;
+            t2c:objParticipation 1.739e-01 ;
+            t2c:objsPerSubjFracOne 8.75e-01 ;
+            t2c:subjParticipation 1.3e-02 ;
+            t2c:subjsPerObjFracOne 2.277e-01 ] ;
+    rdfs:comment "literary, artistic, scientific or philosophical movement or scene associated with this person or work. For political ideologies use P1142."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range :ArtMovement ;
+    skos:closeMatch wd:P135 .
+
+:country_of_origin a owl:DatatypeProperty ;
+    rdfs:label "country_of_origin" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range xsd:string .
+
+:createdBy a owl:ObjectProperty ;
+    rdfs:label "createdBy" ;
+    t2c:factSource [ rdfs:label "Painting-createdBy->Person" ;
+            t2c:objParticipation 6.672e-01 ;
+            t2c:objsPerSubjFracOne 9.959e-01 ;
+            t2c:subjParticipation 7.662e-01 ;
+            t2c:subjsPerObjFracOne 3.9e-01 ],
+        [ rdfs:label "Sculpture-createdBy->Person" ;
+            t2c:objParticipation 1.77e-01 ;
+            t2c:objsPerSubjFracOne 9.689e-01 ;
+            t2c:subjParticipation 1.649e-01 ;
+            t2c:subjsPerObjFracOne 5.863e-01 ] ;
+    rdfs:comment "maker of this creative work or other object (where no more specific property exists)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range :Person ;
+    skos:closeMatch wd:P170 .
+
+:creation_year a owl:DatatypeProperty ;
+    rdfs:label "creation_year" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range xsd:integer .
+
+:date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "date_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:date_of_death a owl:DatatypeProperty ;
+    rdfs:label "date_of_death" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date .
+
+:displayedAt a owl:ObjectProperty ;
+    rdfs:label "displayedAt" ;
+    t2c:factSource [ rdfs:label "Sculpture-displayedAt->Museum" ;
+            t2c:objParticipation 2.549e-01 ;
+            t2c:objsPerSubjFracOne 9.947e-01 ;
+            t2c:subjParticipation 7.13e-02 ;
+            t2c:subjsPerObjFracOne 5.922e-01 ],
+        [ rdfs:label "Painting-displayedAt->Museum" ;
+            t2c:objParticipation 7.653e-01 ;
+            t2c:objsPerSubjFracOne 9.933e-01 ;
+            t2c:subjParticipation 7.024e-01 ;
+            t2c:subjsPerObjFracOne 2.559e-01 ] ;
+    rdfs:comment "location of the object, structure or event; use P131 to indicate the containing administrative entity, P8138 for statistical entities, or P706 for geographic entities; use P7153 for locations associated with the object"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range :Museum ;
+    skos:closeMatch wd:P276 .
+
+:end_year a owl:DatatypeProperty ;
+    rdfs:label "end_year" ;
+    rdfs:domain :ArtMovement ;
+    rdfs:range xsd:integer .
+
+:gender a owl:DatatypeProperty ;
+    rdfs:label "gender" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasGenre a owl:ObjectProperty ;
+    rdfs:label "hasGenre" ;
+    t2c:factSource [ rdfs:label "Painting-hasGenre->Genre" ;
+            t2c:objParticipation 1.56e-02 ;
+            t2c:objsPerSubjFracOne 9.793e-01 ;
+            t2c:subjParticipation 3.373e-01 ;
+            t2c:subjsPerObjFracOne 3.296e-01 ],
+        [ rdfs:label "Sculpture-hasGenre->Genre" ;
+            t2c:objParticipation 1.24e-02 ;
+            t2c:objsPerSubjFracOne 9.182e-01 ;
+            t2c:subjParticipation 9.7e-02 ;
+            t2c:subjsPerObjFracOne 3.897e-01 ] ;
+    rdfs:comment "creative work's genre or an artist's field of work (P101). Use main subject (P921) to relate creative works to their topic"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Painting :Sculpture ) ] ;
+    rdfs:range :Genre ;
+    skos:closeMatch wd:P136 .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :ArtMovement :Genre :Museum :Painting :Person :Sculpture ) ] ;
+    rdfs:range xsd:string .
+
+:place_of_birth a owl:DatatypeProperty ;
+    rdfs:label "place_of_birth" ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:start_year a owl:DatatypeProperty ;
+    rdfs:label "start_year" ;
+    rdfs:domain :ArtMovement ;
+    rdfs:range xsd:integer .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:Genre a owl:Class ;
+    rdfs:label "Genre" .
+
+:Museum a owl:Class ;
+    rdfs:label "Museum" ;
+    skos:closeMatch wd:Q33506 .
+
+:ArtMovement a owl:Class ;
+    rdfs:label "ArtMovement" .
+
+:Person a owl:Class ;
+    rdfs:label "Person" ;
+    skos:closeMatch wd:Q5 .
+
+:Painting a owl:Class ;
+    rdfs:label "Painting" ;
+    skos:closeMatch wd:Q3305213 .
+
+:Sculpture a owl:Class ;
+    rdfs:label "Sculpture" ;
+    skos:closeMatch wd:Q860861 .
+

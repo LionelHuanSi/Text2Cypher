@@ -1,0 +1,124 @@
+@prefix : <http://text2cypher.local/shapes/fictional_character#> .
+@prefix o: <http://text2cypher.local/onto/fictional_character#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CharacterShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path o:hasSpouse ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Character ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Location ;
+            sh:path o:bornIn ],
+        [ sh:path o:fromUniverse ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:FictionalUniverse ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:birth_name ],
+        [ sh:class o:FictionalUniverse ;
+            sh:path o:fromUniverse ],
+        [ sh:class o:Character ;
+            sh:path o:hasFather ],
+        [ sh:class o:Character ;
+            sh:path o:hasSpouse ],
+        [ sh:path o:diedIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Location ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:path o:country_of_citizenship ],
+        [ sh:class o:Character ;
+            sh:path o:hasMother ],
+        [ sh:class o:Organization ;
+            sh:path o:memberOf ],
+        [ sh:class o:Location ;
+            sh:path o:diedIn ],
+        [ sh:path o:killedBy ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Character ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:hasMother ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Character ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:path o:hasFather ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Character ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Character ;
+            sh:path o:hasStudent ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:creator ],
+        [ sh:class o:Character ;
+            sh:path o:killedBy ],
+        [ sh:path [ sh:inversePath o:hasSpouse ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Character ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:bornIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Location ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:path o:occupation ] ;
+    sh:targetClass o:Character .
+
+:FictionalUniverseShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:copyright_holder ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:inception_year ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:creator ] ;
+    sh:targetClass o:FictionalUniverse .
+
+:LocationShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:Location .
+
+:OrganizationShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:class o:Location ;
+            sh:path o:basedIn ],
+        [ sh:path o:fromUniverse ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:FictionalUniverse ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:FictionalUniverse ;
+            sh:path o:fromUniverse ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path o:basedIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Location ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Organization .
+

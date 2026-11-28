@@ -1,0 +1,138 @@
+@prefix : <http://text2cypher.local/shapes/politics#> .
+@prefix o: <http://text2cypher.local/onto/politics#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CountryShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path o:official_language ],
+        [ sh:class o:Country ;
+            sh:path o:hasDiplomaticRelationWith ],
+        [ sh:class o:InternationalOrganization ;
+            sh:path o:memberOf ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:Politician ;
+            sh:path o:hasHeadOfState ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:founding_date ],
+        [ sh:class o:Politician ;
+            sh:path o:hasHeadOfGovernment ] ;
+    sh:targetClass o:Country .
+
+:GovernmentOrganizationShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:leads ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Position ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:Country ;
+            sh:path o:belongsTo ],
+        [ sh:path o:belongsTo ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:GovernmentOrganization .
+
+:InternationalOrganizationShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:path o:founding_year ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ] ;
+    sh:targetClass o:InternationalOrganization .
+
+:PoliticalPartyShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path o:operatesIn ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Politician ;
+            sh:path o:foundedBy ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:founding_date ],
+        [ sh:class o:Politician ;
+            sh:path o:headedBy ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:Country ;
+            sh:path o:operatesIn ] ;
+    sh:targetClass o:PoliticalParty .
+
+:PoliticianShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path o:country_of_citizenship ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_birth ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:gender ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_death ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:path [ sh:inversePath o:hasHeadOfGovernment ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:class o:Position ;
+            sh:path o:holdsPosition ],
+        [ sh:path [ sh:inversePath o:hasHeadOfState ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Country ] ;
+            sh:severity sh:Warning ],
+        [ sh:path o:holdsPosition ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Position ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path o:date_of_death ],
+        [ sh:class o:PoliticalParty ;
+            sh:path o:memberOf ],
+        [ sh:datatype xsd:string ;
+            sh:path o:schools_attended ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:place_of_birth ] ;
+    sh:targetClass o:Politician .
+
+:PositionShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type o:eid o:aliases o:description o:provenance ) ;
+    sh:property [ sh:path [ sh:inversePath o:holdsPosition ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:Politician ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path o:name ],
+        [ sh:class o:GovernmentOrganization ;
+            sh:path o:leads ],
+        [ sh:path o:leads ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:class o:GovernmentOrganization ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass o:Position .
+

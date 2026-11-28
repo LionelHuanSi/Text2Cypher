@@ -1,0 +1,8 @@
+{
+ "graph": "nba",
+ "split": "test",
+ "n": 270,
+ "match": 270,
+ "seconds": 5,
+ "problems": []
+}

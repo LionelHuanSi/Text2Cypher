@@ -729,6 +729,49 @@ Theo góp ý của thầy: **không cải thiện Teacher**. Teacher là một m
 - Bước sinh **không cần Neo4j**: prompt chỉ gồm schema và câu hỏi. Kết quả tải về máy, chạy và chấm trên Neo4j cục bộ.
 - Ước tính thô: sinh toàn bộ (test greedy + train 1 greedy và 4 mẫu) mất khoảng 1–2 giờ GPU.
 
+**Kết quả chạy thật (27/11/2026):**
+
+Cấu hình: 1 × H100 80GB trên RunPod; vLLM 0.34.0, torch 2.14.0+cu130; bf16; greedy (temperature 0); max_tokens 512; tắt chế độ suy nghĩ. Lấy mẫu cho train: 4 mẫu, temperature 0,7, top_p 0,95, seed 0. Prompt: `runpod/teacher_prompts.jsonl` (sha256 ea012bb7c1f0dca3). Tổng thời gian sinh 1.152 giây cho 17.964 lượt; tổng chi phí thuê khoảng 4 USD.
+
+| Tập | Số câu | EX | Khoảng tin cậy 95% | PSJS | Chạy được |
+|---|---:|---:|---|---:|---:|
+| Test (7 đồ thị) | 2.348 | **69,21** | 67,46–71,08 | 86,44 | 98,30 |
+| Dev (terrorist_attack) | 1.442 | **87,45** | 85,71–89,11 | 90,33 | 100,00 |
+
+| Đồ thị test | Số câu | EX | PSJS |
+|---|---:|---:|---:|
+| flight_accident | 189 | 94,71 | 96,98 |
+| company | 347 | 72,62 | 86,03 |
+| movie | 401 | 70,07 | 83,75 |
+| nba | 270 | 69,63 | 84,89 |
+| geography | 366 | 68,03 | 82,97 |
+| fictional_character | 385 | 67,01 | 86,67 |
+| politics | 390 | 55,90 | 88,56 |
+
+Định dạng đầu ra (`results/cypherbench/teacher/gemma-4-31b-it/format_report.json`): 0 câu rỗng, 0 câu lộ template, 0 câu không bắt đầu bằng mệnh đề Cypher; bị cắt 1/7.087 (train greedy) và 1/28.348 (train lấy mẫu).
+
+**Đánh giá:**
+- Đạt yêu cầu của thầy (Teacher có sẵn, khoảng 60–70% trở lên), hơn Qwen2.5-Coder-7B zero-shot của Giai đoạn 1 (21,59) là 47,6 điểm.
+- **Chưa đạt tiêu chí đã đặt (77,6 ± 3):** thấp hơn mốc CYGNET 8,4 điểm, và khoảng tin cậy không chứa 77,6. Theo kế hoạch, cần kiểm tra trước khi dùng con số này làm mốc chính. Việc cần làm: (1) đối chiếu cấu hình CYGNET (chế độ suy nghĩ, giải mã, giới hạn token, nguồn chạy mô hình); (2) phân tích câu sai, bắt đầu từ politics, nơi PSJS 88,56 nhưng EX chỉ 55,90, tức kết quả gần đúng nhưng chưa khớp. Chưa có kết luận về nguyên nhân.
+
+**Phân tích câu sai của Teacher trên test (27/11/2026):**
+- *Cấu hình CYGNET:* code công khai (github.com/softmatsg/thulge-cygnet-rel) không có script sinh cho CypherBench. Phần gọi mô hình cho thấy Gemma được gọi qua API của Google (`google-genai`), nhiệt độ mặc định 0,1, không đặt chế độ suy nghĩ (theo mặc định của API). Bài báo không nêu các thông số này. Vì vậy chưa xác định được nguyên nhân chênh lệch; ghi nhận là khác biệt cách chạy mô hình.
+- *Vi phạm schema gần như không còn* (`src/cb_error_analysis.py`): trong 723 câu sai, chỉ 27 câu (1,15% toàn bộ) vi phạm schema (đảo chiều 13, sai kiểu hai đầu 10, phần tử không tồn tại 3); 657 câu (27,98%) hợp lệ theo schema nhưng sai kết quả; 40 câu (1,70%) không chạy được. Với Qwen 7B ở Giai đoạn 1, riêng đảo chiều đã là 19,1%. Hệ quả cho Giai đoạn 2: C1 và C2 gần như không lọc được gì trên dữ liệu của Teacher; giá trị nằm ở C3, C4 và bản số.
+- *So kết quả câu sai với gold trên Neo4j* (`src/teacher_diagnose.py`, 683 câu sai nhưng chạy được):
+
+| Loại | Số câu | % câu sai chạy được | % toàn bộ test |
+|---|---:|---:|---:|
+| Cùng tập dòng, chỉ khác số lần lặp (thiếu hoặc thừa DISTINCT) | 181 | 26,5 | 7,71 |
+| Pred trả rỗng, gold không rỗng | 198 | 29,0 | 8,43 |
+| Pred là tập con của gold | 38 | 5,6 | 1,62 |
+| Pred chứa gold và thừa dòng | 46 | 6,7 | 1,96 |
+| Khác số cột | 11 | 1,6 | 0,47 |
+| Khác hẳn | 209 | 30,6 | 8,90 |
+
+  EX của CypherBench so đa tập (số dòng phải bằng nhau), nên 181 câu sai chỉ vì trùng dòng. Nhóm trả rỗng (198 câu) thường do tên thực thể hoặc điều kiện lọc khác gold. EX thấp nhất ở OPTIONAL MATCH (45,9), gom nhóm và đếm (52,7) và UNION (63,9).
+- *Hệ quả cho chưng cất:* bộ lọc theo đa số kết quả thực thi không phát hiện được lỗi trùng dòng nếu cả 5 ứng viên cùng thiếu DISTINCT. Ràng buộc bản số (quan hệ một-nhiều dẫn tới trùng dòng) là ứng viên bổ sung cho C4, cần kiểm báo nhầm trên gold trước khi thêm.
+- Dữ liệu chưng cất (train art, biology, soccer) đã sinh đủ; con số trên không ảnh hưởng tới việc dùng dữ liệu này.
+
 ### 3.3 Student
 
 **Qwen3-4B-Instruct-2507**, không dùng chế độ suy nghĩ.
@@ -755,7 +798,7 @@ C1 và C2 là mức schema. C3 và C4 là tri thức ngoài schema: đây là ph
 **Bằng chứng chọn đúng 4 ràng buộc này:**
 1. **Lỗi thật của mô hình:** đảo chiều 19,1%, sai kiểu hai đầu 7,3%, phần tử không tồn tại 2,1% (C1, C2); câu thời gian chỉ đạt 1,7%, OPTIONAL 4,5% (C3, C4) (mục 1.6). Bài CypherBench cũng ghi nhận đảo chiều là lỗi hay gặp, và mô hình nhỏ vi phạm schema nhiều hơn.
 2. **Tác dụng đã kiểm chứng (mục 2.9, 2.11):** sửa theo ontology hơn schema +3,83 điểm và hơn placebo +3,28 điểm (90 câu thắng / 0 câu thua); câu thời gian từ 1,7% lên 85,0%; OPTIONAL từ 5,6% lên 13,1%.
-3. **Không báo nhầm câu đúng (kiểm ngày 27/11/2026):** 6 luật thuộc C1–C4 báo nhầm **0/8.590 câu gold** (6.242 câu train của art, soccer, terrorist_attack và 2.348 câu test). Biology sẽ kiểm sau khi nạp.
+3. **Không báo nhầm câu đúng (kiểm ngày 27/11/2026):** 6 luật thuộc C1–C4 báo nhầm **0/10.882 câu gold** (6.242 câu train của art, soccer, terrorist_attack; 2.292 câu train của biology, kiểm ngày 28/11/2026; và 2.348 câu test).
 4. **Hai luật bị bỏ vì báo nhầm:**
    - O_SEMANTIC_DIR báo nhầm trên **519/2.348 câu gold test (22%)** và đã làm hỏng 42 câu ở mục 2.11.
    - O_TIME_MISSING báo nhầm **29 câu gold** (24 câu train ở soccer, 5 câu test).
@@ -794,6 +837,77 @@ C1 và C2 là mức schema. C3 và C4 là tri thức ngoài schema: đây là ph
 | Lấy từ dữ liệu | 61 | 57 | 93,4% | 48/256 |
 
 Mọi câu nguồn chú thích tay báo, nguồn dữ liệu cũng báo; nguồn dữ liệu báo thêm 27 câu, 24 câu sai thật. Trên gold, cả hai nguồn đều 0 báo nhầm. **Kết luận:** không xây ontology từ đầu. Lấy schema và `graph_info` làm nền, rồi sửa và bổ sung bằng dữ liệu thật ở chỗ hai bên lệch (chủ yếu là C4). Khớp với bài *What Does an Ontology Catch?* (2026): mỗi nguồn đánh đổi giữa số lỗi bắt được và số báo nhầm, và ontology viết tay có thể mâu thuẫn với chính dữ liệu của nó.
+
+**Nạp biology và kiểm gold (28/11/2026):** tải `biology_simplekg.json` (2,4 GB, sha256 ghi trong `data/cypherbench/manifest.json`), nạp vào Neo4j cổng 15061: 3.719.048 nút, 7.513.599 cạnh. Chạy lại 2.292 câu gold train trên Neo4j và so với `answer_json` của tác giả (`src/cb_verify_gold.py`, so theo đa tập như code chấm EX): **khớp 2.292/2.292**. Kiểm như vậy cho cả 10 đồ thị còn lại (28/11/2026): **khớp 10.882/10.882 câu gold** (train 8.534, test 2.348; `results/cypherbench/gold_check/`), nên cả 11 đồ thị trên máy đúng bản của tác giả. Bộ kiểm V_O (6 luật C1–C4) báo nhầm 0/2.292; luật đã bỏ O_SEMANTIC_DIR báo trên 1.686/2.292 câu gold (74%), thêm một lý do để bỏ.
+
+**Ontology đã xuất ra OWL 2 và SHACL (27–28/11/2026)** bằng `src/ontology/export_owl_shacl.py`:
+- Đầu ra cho mỗi đồ thị:
+  - `ontology/owl/<g>.ttl`: lớp, thuộc tính dữ liệu, quan hệ có domain/range, quan hệ đối xứng, liên kết Wikidata (`skos:closeMatch`), khoảng thời gian (`t2c:intervalStart`, `t2c:intervalEnd`), và số liệu tham gia lấy từ dữ liệu.
+  - `ontology/shacl/<g>.ttl`: shape đóng (C2), `sh:class` trên quan hệ (C1), `sh:minCount 1` cho quan hệ bắt buộc (C4), `sh:maxCount 1` cho bản số một. Ràng buộc lấy từ thống kê (ngưỡng 95%) để mức `sh:Warning`, không phải vi phạm tuyệt đối.
+  - `ontology/alignment/<g>.json`: từng dữ kiện, giá trị theo `graph_info`, theo dữ liệu, giá trị chọn và nguồn.
+- Quy tắc chọn: C1, C2 theo schema; C3, C4, bản số, đối xứng theo dữ liệu, nếu chưa có dữ liệu thì theo `graph_info`. Cùng các dữ kiện mà bộ kiểm V_O (`src/ontology/verifier.py`) đang dùng, nên ontology và bộ kiểm không lệch nhau.
+- Kiểm chứng (bài 5.3, verification): cả 11 đồ thị đọc lại được và shapes hợp lệ theo SHACL-SHACL.
+
+| Đồ thị | Lớp | Quan hệ (biến thể) | C3: quan hệ có khoảng thời gian | C4: bắt buộc phía đầu / phía cuối | Dữ kiện `graph_info` lệch dữ liệu |
+|---|---:|---:|---:|---|---:|
+| art | 6 | 8 | 0 | 0 / 0 | 11/48 |
+| biology | 4 | 5 | 0 | 2 / 1 | 5/30 |
+| company | 4 | 6 | 2 | 0 / 1 | 6/36 |
+| fictional_character | 4 | 11 | 0 | 2 / 0 | 5/66 |
+| flight_accident | 5 | 5 | 0 | 0 / 2 | 7/30 |
+| geography | 8 | 12 | 0 | 4 / 2 | 13/72 |
+| movie | 7 | 9 | 0 | 1 / 5 | 11/54 |
+| nba | 7 | 7 | 2 | 5 / 7 | 1/42 |
+| politics | 6 | 11 | 4 | 1 / 1 | 16/66 |
+| soccer | 6 | 5 | 2 | 1 / 4 | 7/30 |
+| terrorist_attack | 5 | 4 | 0 | 1 / 1 | 6/24 |
+
+Lệch chủ yếu ở tính bắt buộc: 70/166 chiều quan hệ trên 11 đồ thị (65/156 trên 10 đồ thị như đo trước đó, cộng 5/10 của biology). Đối xứng và có thời gian khớp 100%.
+
+**Các sản phẩm còn thiếu của Ontology Development 101 (bổ sung 28/11/2026,** `src/ontology/evaluate_ontology.py`**):**
+- Bước 1, câu hỏi năng lực (`ontology/competency_questions.json`): 7 câu, mỗi câu là một truy vấn SPARQL chạy trên OWL hoặc SHACL, gắn với nhóm câu hỏi CypherBench mà nó phục vụ.
+- Bước 2, căn chỉnh Wikidata (`ontology/wikidata_alignment.json`): 83 tương ứng 〈quan hệ CypherBench, thuộc tính Wikidata, chiều, n〉, n = tỷ lệ trong 12 cạnh mẫu khớp. 80/83 có n ≥ 0,5. Ba quan hệ không căn chỉnh được: `hasConservationStatus` (biology, không có thuộc tính Wikidata ứng viên), `fromUniverse` của Organization (n = 0,25), `releasedIn` (n = 0,08).
+- Bước 3, bảng thuật ngữ (`ontology/terminology.json`): 260 mục (lớp, thuộc tính dữ liệu, quan hệ), kèm số thực thể, số cạnh và nghĩa Wikidata.
+
+**Đánh giá theo bài 5.3 (tiêu chí Vrandečić 2009):**
+
+*Độ đầy đủ* (trả lời được câu hỏi năng lực, tính trên mọi phần tử của schema 11 đồ thị):
+
+| Câu hỏi năng lực | Ràng buộc | Nhóm CypherBench | Trả lời được |
+|---|---|---|---|
+| CQ1. R nối lớp nào, chiều nào? | C1 | mọi mẫu có cạnh | 69/69 |
+| CQ2. Lớp A có thuộc tính, quan hệ hợp lệ nào? | C2 | mọi câu | 62/62 |
+| CQ3. R có khoảng hiệu lực không, bằng thuộc tính nào? | C3 | time-sensitive | 15/15 |
+| CQ4. A có thể thiếu R không? | C4 | optional-match | 69/69 |
+| CQ5. A có một hay nhiều láng giềng qua R? | bản số | three-node-groupby, DISTINCT | 69/69 |
+| CQ6. R có đối xứng không? | chiều | cạnh hai đầu cùng lớp | 2/2 |
+| CQ7. R tương ứng thuộc tính Wikidata nào? | nghĩa | hiểu câu hỏi | 67/69 |
+
+*Độ chính xác trên gold:* 6 luật C1–C4 báo nhầm **0/10.882** câu gold (toàn bộ train và test).
+
+*Độ chính xác trên lỗi thật của Teacher* (Gemma 4 31B, 2.348 câu test; `ontology/accuracy_teacher.json`):
+
+| Ràng buộc | Số câu bị báo | Trong đó sai thật | Độ chính xác khi báo |
+|---|---:|---:|---:|
+| C1 (chiều, kiểu) | 24 | 24 | 100,0% |
+| C2 (tồn tại) | 5 | 3 | 60,0% |
+| C3 (thời gian) | 21 | 12 | 57,1% |
+| C4 (bắt buộc) | 57 | 37 | 64,9% |
+| Bất kỳ | 104 | 74 | 71,2% |
+
+- Chỉ bắt được 74/723 câu sai (10,2%), vì lỗi của Teacher chủ yếu là lỗi ngữ nghĩa hợp lệ theo schema (mục 3.2). Với Qwen 7B (Giai đoạn 1), độ chính xác khi báo là 99,0% (962/972).
+- **Sửa một lỗi của luật O_OPTIONAL (28/11/2026):** khi kiểm trên câu Teacher *đúng*, luật báo 18 lần trong trường hợp thực thể đã chắc chắn có quan hệ đó, do một MATCH bắt buộc khác đã đi qua cùng quan hệ. Khi đó MATCH và OPTIONAL MATCH cho cùng kết quả. Lỗi này không lộ ra trên gold vì gold luôn dùng OPTIONAL MATCH. Sau khi sửa: gold vẫn 0/10.882; độ chính xác khi báo trên Teacher từ 64,4% lên 71,2%. Kết quả Giai đoạn 1 (mục 2) tính bằng bản cũ của luật, không chạy lại.
+- 30 câu Teacher đúng mà vẫn bị báo đều là câu **đúng nhờ dữ liệu**: sai về nguyên tắc nhưng tình cờ cho đúng kết quả trên đồ thị này. Ví dụ: câu hỏi "currently" mà không lọc `end_year`, đúng chỉ vì sân đó chỉ từng có một đội; hoặc dùng thuộc tính `Person.end_year` không tồn tại. Khi lọc dữ liệu chưng cất, bỏ những câu này là có lợi, vì Student không nên học cách viết sai nguyên tắc.
+
+*Tính nhất quán với dữ liệu (thẩm định, validation; 28/11/2026,* `src/ontology/validate_shacl_on_data.py`*):*
+- Cách làm: mỗi lớp lấy ngẫu nhiên 200 thực thể từ Neo4j; mỗi thực thể lấy mọi thuộc tính và tối đa 20 cạnh ra, vào theo mỗi kiểu quan hệ; thêm cả kiểu quan hệ ngoài schema nếu có. Literal tạo theo kiểu thật của giá trị, không theo schema, để lệch kiểu hiện ra. Sau đó chạy pyshacl với shapes của đồ thị.
+- Trước khi chạy, kiểm bộ kiểm bằng lỗi cài cố ý: thuộc tính không tồn tại, sai kiểu, thừa giá trị, đầu cuối sai lớp đều ra Violation; thiếu quan hệ bắt buộc ra Warning.
+- Kết quả: **9.825 thực thể mẫu trên 11 đồ thị, 0 vi phạm mức Violation** (C1, C2, kiểu dữ liệu). 181 cảnh báo về bắt buộc hoặc bản số, đúng với bản chất của ngưỡng 95%. Cao nhất là `fromUniverse` của fictional_character: 27 cảnh báo trên khoảng 400 thực thể, tức 6,8%, so với tỷ lệ khoảng 5% đo trên toàn đồ thị.
+- Hai lỗi phía công cụ được phát hiện và sửa nhờ bước này:
+  - Shape phía đầu cuối đòi mọi nút trỏ tới thuộc cùng một lớp, sai khi nhiều lớp cùng trỏ vào qua một quan hệ (66 cảnh báo sai ở geography). Đã đổi sang `sh:qualifiedValueShape`, đếm riêng cho từng cặp lớp.
+  - Lấy mẫu bằng `ORDER BY rand()` và gom cạnh bằng `collect()` làm Neo4j hết bộ nhớ với biology. Đã đổi sang lấy mẫu Bernoulli và truy vấn có `LIMIT` cho từng kiểu quan hệ.
+
+**Tổng kết đánh giá ontology:** đầy đủ (7 câu hỏi năng lực, 99%); chính xác (0/10.882 báo nhầm trên gold, 71,2% khi báo trên lỗi Teacher); nhất quán (0 vi phạm trên 9.825 thực thể thật). Giới hạn: chỉ bắt được 10,2% câu Teacher sai, vì lỗi còn lại của Teacher là lỗi ngữ nghĩa nằm ngoài 4 ràng buộc.
 
 ### 3.5 Pipeline chưng cất và các nhánh so sánh
 
@@ -955,6 +1069,7 @@ Khung SFT + DPO tự nó **không mới**. Điểm mới nằm ở:
 | 25/11/2026 | Pipeline chưng cất theo **Arctic-Text2SQL-R1** (SFT rồi GRPO). Baseline: reward thực thi + cú pháp (Arctic) và thêm reward schema linking (Reasoning-SQL). Phương pháp: thêm **reward vi phạm ontology** (4 luật: chiều/kiểu, tồn tại, khoảng thời gian, quan hệ không bắt buộc) và làm sạch dữ liệu SFT bằng ontology. Bỏ luật chiều đọc theo nghĩa | Công thức SFT + GRPO đang dẫn đầu cho mô hình nhỏ text-to-SQL; chưa có bài dùng vi phạm ontology làm reward; bộ kiểm ontology hay báo nhầm (What Does an Ontology Catch?, 2026) nên chỉ giữ luật không làm hỏng câu đúng |
 | 27/11/2026 | Chốt Giai đoạn 2 (mục 3), thay một phần quyết định ngày 24–25/11: Student đổi sang **Qwen3-4B-Instruct-2507**; pipeline chính là **SFT + DPO**, GRPO chuyển thành phần mở rộng; ontology gồm **4 ràng buộc** (C1 chiều/kiểu, C2 tồn tại, C3 khoảng thời gian, C4 quan hệ không bắt buộc), bỏ O_SEMANTIC_DIR và O_TIME_MISSING; dev là đồ thị terrorist_attack | Qwen3.5 dùng kiến trúc lai Gated DeltaNet, cần transformers ≥ 5.2 và kernel riêng, rủi ro trên T4/MLX. Kế hoạch GR2 ghi "hàm Loss hoặc DPO"; DPO chạy offline, việc chạy Cypher làm trên máy, không cần Neo4j trên GPU thuê. Kiểm trên gold: O_SEMANTIC_DIR báo nhầm 519/2.348 câu gold test, O_TIME_MISSING 29 câu; 6 luật còn lại báo nhầm 0/8.590 câu gold |
 | 27/11/2026 | Ontology **không xây từ đầu**: tái sử dụng schema CypherBench và `graph_info.json`, sửa và bổ sung bằng dữ liệu thật; biểu diễn bằng OWL 2 (từ vựng) + SHACL (ràng buộc); xây theo Ontology Development 101. Thêm yếu tố **nguồn ontology** vào thí nghiệm | Ràng buộc C4 từ dữ liệu bắt 48 lỗi (chính xác 93,4%), từ chú thích tay bắt 27 lỗi (97,1%) và là tập con; hai nguồn lệch nhau ở 42% chiều quan hệ; Wikidata không có ràng buộc "bắt buộc" |
+| 27/11/2026 | Chạy Teacher Gemma 4 31B trên RunPod (1 × H100, khoảng 4 USD): test EX **69,21** (CI 67,46–71,08), dev 87,45; sinh đủ dữ liệu train (7.087 greedy + 28.348 mẫu) | Đạt mức thầy yêu cầu nhưng thấp hơn mốc CYGNET 77,6 khoảng 8,4 điểm; ghi số tự đo, còn phải đối chiếu cấu hình CYGNET và phân tích câu sai (mục 3.2) |
 | 21/11/2026 | Giai đoạn 2 đặt là **chưng cất không cần nhãn**: ontology thay gold làm bộ lọc, gold chỉ là cận trên | Train có gold nên lọc bằng gold mạnh nhất; nếu không đặt bài toán như vậy, ontology không có vai trò riêng trong chưng cất |
 
 ## 5. Tái lập kết quả

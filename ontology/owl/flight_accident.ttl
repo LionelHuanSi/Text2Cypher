@@ -1,0 +1,201 @@
+@prefix : <http://text2cypher.local/onto/flight_accident#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix t2c: <http://text2cypher.local/vocab#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://text2cypher.local/onto/flight_accident> a owl:Ontology ;
+    rdfs:label "CypherBench flight_accident application ontology"@en ;
+    dct:source "CypherBench schema; CypherBench graph_info.json; statistics of the Neo4j graph" .
+
+:country a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :AircraftManufacturer :Airport :Operator ) ] ;
+    rdfs:range xsd:string .
+
+:date a owl:DatatypeProperty ;
+    rdfs:label "date" ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range xsd:date .
+
+:departsFrom a owl:ObjectProperty ;
+    rdfs:label "departsFrom" ;
+    t2c:factSource [ rdfs:label "FlightAccident-departsFrom->Airport" ;
+            t2c:objParticipation 5.78e-01 ;
+            t2c:objsPerSubjFracOne 9.84e-01 ;
+            t2c:subjParticipation 8.248e-01 ;
+            t2c:subjsPerObjFracOne 7e-01 ] ;
+    rdfs:comment "starting place of this journey, flight, voyage, trek, migration etc."@en ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range :Airport ;
+    skos:closeMatch wd:P1427 .
+
+:destinedFor a owl:ObjectProperty ;
+    rdfs:label "destinedFor" ;
+    t2c:factSource [ rdfs:label "FlightAccident-destinedFor->Airport" ;
+            t2c:objParticipation 6.339e-01 ;
+            t2c:objsPerSubjFracOne 9.855e-01 ;
+            t2c:subjParticipation 8e-01 ;
+            t2c:subjsPerObjFracOne 7.356e-01 ] ;
+    rdfs:comment "destination for this route (journey, flight, sailing, exploration, migration, etc.)"@en ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range :Airport ;
+    skos:closeMatch wd:P1444 .
+
+:first_flight a owl:DatatypeProperty ;
+    rdfs:label "first_flight" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:date .
+
+:flight_number a owl:DatatypeProperty ;
+    rdfs:label "flight_number" ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range xsd:string .
+
+:height_metre a owl:DatatypeProperty ;
+    rdfs:label "height_metre" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:double .
+
+:iata_code a owl:DatatypeProperty ;
+    rdfs:label "iata_code" ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:string .
+
+:icao_code a owl:DatatypeProperty ;
+    rdfs:label "icao_code" ;
+    rdfs:domain :Airport ;
+    rdfs:range xsd:string .
+
+:involves a owl:ObjectProperty ;
+    rdfs:label "involves" ;
+    t2c:factSource [ rdfs:label "FlightAccident-involves->AircraftModel" ;
+            t2c:objParticipation 9.737e-01 ;
+            t2c:objsPerSubjFracOne 9.981e-01 ;
+            t2c:subjParticipation 8.744e-01 ;
+            t2c:subjsPerObjFracOne 5.338e-01 ] ;
+    rdfs:comment "vessel involved in this mission, navigation or event"@en ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range :AircraftModel ;
+    skos:closeMatch wd:P1876 .
+
+:launch_year a owl:DatatypeProperty ;
+    rdfs:label "launch_year" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :AircraftManufacturer :Operator ) ] ;
+    rdfs:range xsd:integer .
+
+:length_metre a owl:DatatypeProperty ;
+    rdfs:label "length_metre" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:double .
+
+:location a owl:DatatypeProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Airport :FlightAccident ) ] ;
+    rdfs:range xsd:string .
+
+:manufacturedBy a owl:ObjectProperty ;
+    rdfs:label "manufacturedBy" ;
+    t2c:factSource [ rdfs:label "AircraftModel-manufacturedBy->AircraftManufacturer" ;
+            t2c:objParticipation 9.483e-01 ;
+            t2c:objsPerSubjFracOne 8.077e-01 ;
+            t2c:subjParticipation 6.842e-01 ;
+            t2c:subjsPerObjFracOne 4.727e-01 ] ;
+    rdfs:comment "(main or final) manufacturer or producer of this product"@en ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range :AircraftManufacturer ;
+    skos:closeMatch wd:P176 .
+
+:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :AircraftManufacturer :AircraftModel :Airport :FlightAccident :Operator ) ] ;
+    rdfs:range xsd:string .
+
+:number_of_deaths a owl:DatatypeProperty ;
+    rdfs:label "number_of_deaths" ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range xsd:integer .
+
+:number_of_injuries a owl:DatatypeProperty ;
+    rdfs:label "number_of_injuries" ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range xsd:integer .
+
+:number_of_survivors a owl:DatatypeProperty ;
+    rdfs:label "number_of_survivors" ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range xsd:integer .
+
+:operatedBy a owl:ObjectProperty ;
+    rdfs:label "operatedBy" ;
+    t2c:factSource [ rdfs:label "FlightAccident-operatedBy->Operator" ;
+            t2c:objParticipation 9.799e-01 ;
+            t2c:objsPerSubjFracOne 9.927e-01 ;
+            t2c:subjParticipation 9.107e-01 ;
+            t2c:subjsPerObjFracOne 7.398e-01 ] ;
+    rdfs:comment "person, profession, organization or entity that operates the equipment, facility, or service"@en ;
+    rdfs:domain :FlightAccident ;
+    rdfs:range :Operator ;
+    skos:closeMatch wd:P137 .
+
+:range_km a owl:DatatypeProperty ;
+    rdfs:label "range_km" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:double .
+
+:service_entry a owl:DatatypeProperty ;
+    rdfs:label "service_entry" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:date .
+
+:wingspan_metre a owl:DatatypeProperty ;
+    rdfs:label "wingspan_metre" ;
+    rdfs:domain :AircraftModel ;
+    rdfs:range xsd:double .
+
+t2c:eventTime a owl:AnnotationProperty .
+
+t2c:factSource a owl:AnnotationProperty .
+
+t2c:intervalEnd a owl:AnnotationProperty .
+
+t2c:intervalStart a owl:AnnotationProperty .
+
+t2c:objParticipation a owl:AnnotationProperty .
+
+t2c:objsPerSubjFracOne a owl:AnnotationProperty .
+
+t2c:subjParticipation a owl:AnnotationProperty .
+
+t2c:subjsPerObjFracOne a owl:AnnotationProperty .
+
+:AircraftManufacturer a owl:Class ;
+    rdfs:label "AircraftManufacturer" ;
+    skos:closeMatch wd:Q936518 .
+
+:Operator a owl:Class ;
+    rdfs:label "Operator" ;
+    skos:closeMatch wd:Q46970 .
+
+:Airport a owl:Class ;
+    rdfs:label "Airport" ;
+    skos:closeMatch wd:Q1248784,
+        wd:Q644371,
+        wd:Q94993988 .
+
+:AircraftModel a owl:Class ;
+    rdfs:label "AircraftModel" ;
+    skos:closeMatch wd:Q15056993 .
+
+:FlightAccident a owl:Class ;
+    rdfs:label "FlightAccident" ;
+    skos:closeMatch wd:Q744913 .
+

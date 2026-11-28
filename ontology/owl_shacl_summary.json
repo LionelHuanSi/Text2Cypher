@@ -1,0 +1,197 @@
+{
+ "art": {
+  "data_card": true,
+  "classes": 6,
+  "relation_variants": 8,
+  "object_properties": 4,
+  "owl_triples": 185,
+  "shacl_triples": 204,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 0,
+  "C4_mandatory_obj": 0,
+  "graph_info_vs_data_compared": 48,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 6,
+   "mandatory_obj": 4,
+   "obj_cardinality": 1
+  }
+ },
+ "biology": {
+  "data_card": true,
+  "classes": 4,
+  "relation_variants": 5,
+  "object_properties": 5,
+  "owl_triples": 110,
+  "shacl_triples": 132,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 2,
+  "C4_mandatory_obj": 1,
+  "graph_info_vs_data_compared": 30,
+  "graph_info_vs_data_disagree": {
+   "mandatory_obj": 2,
+   "mandatory_subj": 3
+  }
+ },
+ "company": {
+  "data_card": true,
+  "classes": 4,
+  "relation_variants": 6,
+  "object_properties": 6,
+  "owl_triples": 137,
+  "shacl_triples": 134,
+  "shapes_valid": true,
+  "C3_interval_relations": 2,
+  "C4_mandatory_subj": 0,
+  "C4_mandatory_obj": 1,
+  "graph_info_vs_data_compared": 36,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 4,
+   "mandatory_obj": 1,
+   "obj_cardinality": 1
+  }
+ },
+ "fictional_character": {
+  "data_card": true,
+  "classes": 4,
+  "relation_variants": 11,
+  "object_properties": 10,
+  "owl_triples": 202,
+  "shacl_triples": 200,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 2,
+  "C4_mandatory_obj": 0,
+  "graph_info_vs_data_compared": 66,
+  "graph_info_vs_data_disagree": {
+   "mandatory_obj": 3,
+   "mandatory_subj": 2
+  }
+ },
+ "flight_accident": {
+  "data_card": true,
+  "classes": 5,
+  "relation_variants": 5,
+  "object_properties": 5,
+  "owl_triples": 188,
+  "shacl_triples": 225,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 0,
+  "C4_mandatory_obj": 2,
+  "graph_info_vs_data_compared": 30,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 5,
+   "mandatory_obj": 1,
+   "obj_cardinality": 1
+  }
+ },
+ "geography": {
+  "data_card": true,
+  "classes": 8,
+  "relation_variants": 12,
+  "object_properties": 4,
+  "owl_triples": 238,
+  "shacl_triples": 318,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 4,
+  "C4_mandatory_obj": 2,
+  "graph_info_vs_data_compared": 72,
+  "graph_info_vs_data_disagree": {
+   "mandatory_obj": 4,
+   "mandatory_subj": 5,
+   "obj_cardinality": 4
+  }
+ },
+ "movie": {
+  "data_card": true,
+  "classes": 7,
+  "relation_variants": 9,
+  "object_properties": 9,
+  "owl_triples": 200,
+  "shacl_triples": 239,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 1,
+  "C4_mandatory_obj": 5,
+  "graph_info_vs_data_compared": 54,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 6,
+   "obj_cardinality": 4,
+   "mandatory_obj": 1
+  }
+ },
+ "nba": {
+  "data_card": true,
+  "classes": 7,
+  "relation_variants": 7,
+  "object_properties": 7,
+  "owl_triples": 194,
+  "shacl_triples": 284,
+  "shapes_valid": true,
+  "C3_interval_relations": 2,
+  "C4_mandatory_subj": 5,
+  "C4_mandatory_obj": 7,
+  "graph_info_vs_data_compared": 42,
+  "graph_info_vs_data_disagree": {
+   "subj_cardinality": 1
+  }
+ },
+ "politics": {
+  "data_card": true,
+  "classes": 6,
+  "relation_variants": 11,
+  "object_properties": 10,
+  "owl_triples": 239,
+  "shacl_triples": 236,
+  "shapes_valid": true,
+  "C3_interval_relations": 4,
+  "C4_mandatory_subj": 1,
+  "C4_mandatory_obj": 1,
+  "graph_info_vs_data_compared": 66,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 7,
+   "mandatory_obj": 6,
+   "obj_cardinality": 2,
+   "subj_cardinality": 1
+  }
+ },
+ "soccer": {
+  "data_card": true,
+  "classes": 6,
+  "relation_variants": 5,
+  "object_properties": 5,
+  "owl_triples": 168,
+  "shacl_triples": 229,
+  "shapes_valid": true,
+  "C3_interval_relations": 2,
+  "C4_mandatory_subj": 1,
+  "C4_mandatory_obj": 4,
+  "graph_info_vs_data_compared": 30,
+  "graph_info_vs_data_disagree": {
+   "mandatory_obj": 1,
+   "mandatory_subj": 3,
+   "obj_cardinality": 2,
+   "subj_cardinality": 1
+  }
+ },
+ "terrorist_attack": {
+  "data_card": true,
+  "classes": 5,
+  "relation_variants": 4,
+  "object_properties": 4,
+  "owl_triples": 122,
+  "shacl_triples": 149,
+  "shapes_valid": true,
+  "C3_interval_relations": 0,
+  "C4_mandatory_subj": 1,
+  "C4_mandatory_obj": 1,
+  "graph_info_vs_data_compared": 24,
+  "graph_info_vs_data_disagree": {
+   "mandatory_subj": 3,
+   "mandatory_obj": 3
+  }
+ }
+}
