@@ -1,0 +1,15 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "backend": "mlx_lm",
+ "dtype": "bf16 (weights as published)",
+ "split": "train",
+ "graphs": [
+  "terrorist_attack"
+ ],
+ "n": 1442,
+ "decoding": "greedy",
+ "max_tokens": 512,
+ "stop": "\n```",
+ "prompt": "NL2CYPHER_PROMPT_DEFAULT as single user message",
+ "machine": "macOS-26.4.1-arm64-arm-64bit"
+}

@@ -17,6 +17,8 @@ Mỗi vấn đề (Issue) hoặc SỬA TỰ ĐỘNG được (fix), hoặc sinh 
   O_TIME_MISSING   ontology  câu hỏi có năm, dùng quan hệ có khoảng thời gian, không lọc     thêm lọc khoảng (khi rõ ràng)
   O_OPTIONAL       ontology  đếm/gom qua quan hệ KHÔNG bắt buộc trong MATCH bắt buộc         thông báo
   O_SEMANTIC_DIR   ontology  quan hệ nối cùng kiểu (A)-[R]->(A): hướng theo nghĩa Wikidata   thông báo
+  O_CARDINALITY    ontology  (C5) RETURN không DISTINCT/gộp, mẫu đi qua quan hệ "nhiều" tới    thêm DISTINCT
+                             nút không trả về, không cố định -> kết quả lặp dòng
 
 Placebo (đối chứng): giữ nguyên schema, xáo các dữ kiện ontology giữa các quan hệ cùng đồ thị.
 
@@ -51,10 +53,12 @@ class RelInfo:
     reading: str = ""
     meaning: str = ""
     wd_direction: str = ""
+    obj_card: str = "many"      # số đối tượng trên mỗi chủ thể: one | many (ngưỡng 95%)
+    subj_card: str = "many"     # số chủ thể trên mỗi đối tượng
 
 
 ONTO_FIELDS = ["interval", "event_time", "mandatory_subj", "mandatory_obj", "subj_part", "obj_part",
-               "reading", "meaning", "wd_direction"]
+               "reading", "meaning", "wd_direction", "obj_card", "subj_card"]
 
 
 class Ontology:
@@ -71,7 +75,8 @@ class Ontology:
                 interval=sorted(i.get("interval_properties", [])), event_time=i.get("event_time_properties", []),
                 mandatory_subj=i["mandatory_subj"], mandatory_obj=i["mandatory_obj"],
                 subj_part=st["subj_participation"], obj_part=st.get("obj_participation", 1.0),
-                reading=i.get("reading") or "", meaning=i.get("meaning") or "", wd_direction=i.get("wikidata_direction") or "")
+                reading=i.get("reading") or "", meaning=i.get("meaning") or "", wd_direction=i.get("wikidata_direction") or "",
+                obj_card=i.get("obj_cardinality") or "many", subj_card=i.get("subj_cardinality") or "many")
         if placebo:
             # Xáo dữ kiện ontology giữa các quan hệ; trong 2000 hoán vị ngẫu nhiên, chọn hoán vị làm ít quan hệ
             # giữ lại ĐÚNG dữ kiện then chốt của mình nhất (có khoảng thời gian?, bắt buộc hai phía?, có nghĩa?).
@@ -424,6 +429,7 @@ def ontology_issues(q, question, onto):
                     "O_SEMANTIC_DIR", "ontology", f"{t}: {sense}",
                     message=(f"In (x:{r.subj})-[:{t}]->(y:{r.obj}), {sense} (Wikidata: {r.meaning or r.reading}). "
                              f"Check that the direction of :{t} in the query matches the question; reverse it if not.")))
+    out += cardinality_issues(m_q, hops, onto)
     # loại trùng
     seen, uniq = set(), []
     for i in out:
@@ -431,6 +437,98 @@ def ontology_issues(q, question, onto):
             seen.add((i.code, i.detail))
             uniq.append(i)
     return uniq
+
+
+def _final_return(m_q):
+    """Thân của mệnh đề RETURN cuối (bỏ ORDER BY/SKIP/LIMIT)."""
+    ms = list(re.finditer(r"\bRETURN\b", m_q, re.I))
+    if not ms:
+        return None
+    body = m_q[ms[-1].end():]
+    return re.split(r"\b(ORDER\s+BY|SKIP|LIMIT)\b", body, flags=re.I)[0]
+
+
+def _dedupe_by_nodes(q):
+    """Sửa C5 theo quy ước của gold: loại trùng theo NÚT được trả về (WITH DISTINCT v1, v2 ...) rồi mới RETURN,
+    để hai nút khác nhau cùng tên vẫn là hai dòng."""
+    m_q = mask_strings(q)
+    ms = list(re.finditer(r"\bRETURN\b", m_q, re.I))
+    if not ms:
+        return q
+    tail = m_q[ms[-1].end():]
+    vars_ = []
+    for v in re.findall(r"\b([A-Za-z_]\w*)\s*\.", tail):
+        if v not in vars_:
+            vars_.append(v)
+    for v in re.findall(r"(?:^|,)\s*([A-Za-z_]\w*)\s*(?=,|$|\s+AS\b|\s+ORDER\b|\s+LIMIT\b|\s+SKIP\b)", tail.strip(), re.I):
+        if v.upper() not in ("AS", "DESC", "ASC") and v not in vars_:
+            vars_.append(v)
+    if not vars_:
+        return q
+    s = ms[-1].start()
+    return q[:s] + "WITH DISTINCT " + ", ".join(vars_) + " " + q[s:]
+
+
+def cardinality_issues(m_q, hops, onto):
+    """C5 (bản số): kết quả lặp dòng khi RETURN không DISTINCT, không hàm gộp, mà mẫu MATCH đi qua quan hệ có
+    bản số "nhiều" (theo ontology) tới một nút KHÔNG được trả về và KHÔNG bị cố định (tên hằng). Khi đó mỗi nút
+    trả về có thể khớp nhiều lần. Bỏ qua: UNION (đã loại trùng), WITH DISTINCT, độ dài biến đổi (*)."""
+    body = _final_return(m_q)
+    if body is None or re.match(r"\s*DISTINCT\b", body, re.I) or AGG.search(body):
+        return []
+    if re.search(r"\bUNION\b(?!\s+ALL)", m_q, re.I) or re.search(r"\bWITH\s+DISTINCT\b", m_q, re.I):
+        return []
+    if re.search(r"\bWITH\b", m_q, re.I):          # có WITH: phép chiếu trung gian, không phân tích (thận trọng)
+        return []
+    returned = set(re.findall(r"\b([A-Za-z_]\w*)\s*(?:\.|,|$|\s+AS\b)", body.strip() + ",", re.I)) - {"AS"}
+    if not returned:
+        return []
+
+    def anchored(v, props):
+        """Nút bị cố định vào MỘT thực thể: {name: 'x'} hoặc v.name = 'x' (IN với nhiều tên thì không)."""
+        if props and re.search(r"\bname\s*:", props):
+            return True
+        if not v:
+            return False
+        if re.search(rf"\b{v}\.name\s*=", m_q, re.I):
+            return True
+        m = re.search(rf"\b{v}\.name\s+IN\s*\[([^\]]*)\]", m_q, re.I)
+        return bool(m) and len(re.findall(r"'[^']*'|\"[^\"]*\"", m.group(1))) <= 1   # IN với một tên = cố định
+
+    out = []
+    for h in hops:
+        if h.clause not in ("MATCH", "OPTIONAL MATCH") or h.star:
+            continue
+        o = h.oriented()
+        labs = o if o else (h.a_lab, h.b_lab)
+        if not all(labs):
+            continue
+        for t in h.rel_types:
+            r = onto.get(labs[0], t, labs[1])
+            if not r:
+                continue
+            subj_side = (h.a_var, h.a_props) if (h.left, h.right) == ("-", "->") else (h.b_var, h.b_props)
+            obj_side = (h.b_var, h.b_props) if (h.left, h.right) == ("-", "->") else (h.a_var, h.a_props)
+            # đi từ phía chủ thể sang đối tượng "nhiều", hoặc ngược lại
+            multi_edge = bool(r.interval)   # quan hệ có khoảng hiệu lực: cùng một cặp có thể nối nhiều lần
+            for (src, dst), card in (((subj_side, obj_side), r.obj_card), ((obj_side, subj_side), r.subj_card)):
+                if dst[0] in returned:
+                    continue
+                if src[0] not in returned and not anchored(*src):
+                    continue      # chỉ xét bước nối trực tiếp từ nút trả về hoặc nút cố định
+                if anchored(*dst):
+                    if not (multi_edge and src[0] in returned):
+                        continue  # đầu kia cố định: chỉ lặp khi cùng cặp có nhiều cạnh
+                elif card != "many" and not multi_edge:
+                    continue
+                out.append(Issue(
+                    "O_CARDINALITY", "ontology", f"{t}: many {('objects' if dst is obj_side else 'subjects')} per node",
+                    message=(f"(:{r.subj})-[:{t}]->(:{r.obj}) is one-to-many on this side, and the query returns "
+                             f"rows without DISTINCT while ({dst[0] or 'an unnamed node'}) is not returned, so the "
+                             f"same answer can appear several times. Use RETURN DISTINCT if the question asks for a set."),
+                    fix=_dedupe_by_nodes))
+                break
+    return out[:1]
 
 
 def grouping_keys(m_q):

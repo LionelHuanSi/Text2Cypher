@@ -141,7 +141,7 @@ def main():
     print("stop_token_ids:", eos_ids, flush=True)
     common = dict(max_tokens=args.max_tokens, stop=[STOP], stop_token_ids=eos_ids or None)
     sp_greedy = SamplingParams(temperature=0.0, **common)
-    sp_sample = SamplingParams(n=args.n_samples, temperature=args.temperature, top_p=args.top_p,
+    sp_sample = SamplingParams(n=max(1, args.n_samples), temperature=args.temperature, top_p=args.top_p,
                                seed=args.seed, **common)
 
     t_start = time.time()

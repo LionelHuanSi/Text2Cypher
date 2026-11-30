@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max_tokens", type=int, default=512)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--sample", type=int, default=0, help="lấy ngẫu nhiên N câu (seed cố định) thay vì N câu đầu")
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -39,6 +41,9 @@ def main():
         done = {json.loads(l)["qid"] for l in pred_path.read_text().splitlines() if l.strip()}
 
     items = load_split(args.split, set(args.graphs))
+    if args.sample and args.sample < len(items):
+        import random
+        items = random.Random(args.seed).sample(items, args.sample)
     if args.limit:
         items = items[: args.limit]
     schemas = {g: schema_str(g) for g in args.graphs}

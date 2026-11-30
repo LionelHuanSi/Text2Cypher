@@ -1,0 +1,106 @@
+{
+ "art": {
+  "n": 2971,
+  "greedy_EX": 24.23,
+  "oracle@5": 24.23,
+  "majority_EX": 24.23,
+  "filter_kept": 1385,
+  "filter_kept_pct": 46.62,
+  "filter_precision": 51.99,
+  "greedy_wrong_by_cat": {
+   "pred_empty": 1216,
+   "other": 433,
+   "error": 370,
+   "same_set_dup": 142,
+   "subset": 40,
+   "superset": 37,
+   "col_count": 13
+  },
+  "ontology_flag_rate_correct": 0.14,
+  "ontology_flag_rate_wrong": 43.14,
+  "ontology_flagged_wrong": 971
+ },
+ "biology": {
+  "n": 2288,
+  "greedy_EX": 26.4,
+  "oracle@5": 26.4,
+  "majority_EX": 26.4,
+  "filter_kept": 1089,
+  "filter_kept_pct": 47.6,
+  "filter_precision": 55.46,
+  "greedy_wrong_by_cat": {
+   "pred_empty": 749,
+   "error": 450,
+   "other": 335,
+   "superset": 74,
+   "same_set_dup": 44,
+   "subset": 26,
+   "col_count": 6
+  },
+  "ontology_flag_rate_correct": 0.17,
+  "ontology_flag_rate_wrong": 19.77,
+  "ontology_flagged_wrong": 333
+ },
+ "soccer": {
+  "n": 1828,
+  "greedy_EX": 29.16,
+  "oracle@5": 29.16,
+  "majority_EX": 29.16,
+  "filter_kept": 1110,
+  "filter_kept_pct": 60.72,
+  "filter_precision": 48.02,
+  "greedy_wrong_by_cat": {
+   "pred_empty": 408,
+   "other": 315,
+   "error": 310,
+   "same_set_dup": 141,
+   "superset": 88,
+   "subset": 19,
+   "col_count": 14
+  },
+  "ontology_flag_rate_correct": 1.69,
+  "ontology_flag_rate_wrong": 37.22,
+  "ontology_flagged_wrong": 482
+ },
+ "terrorist_attack": {
+  "n": 1442,
+  "greedy_EX": 29.4,
+  "oracle@5": 29.4,
+  "majority_EX": 29.4,
+  "filter_kept": 629,
+  "filter_kept_pct": 43.62,
+  "filter_precision": 67.41,
+  "greedy_wrong_by_cat": {
+   "pred_empty": 566,
+   "error": 247,
+   "other": 123,
+   "same_set_dup": 49,
+   "superset": 24,
+   "col_count": 9
+  },
+  "ontology_flag_rate_correct": 0.0,
+  "ontology_flag_rate_wrong": 48.23,
+  "ontology_flagged_wrong": 491
+ },
+ "TOTAL": {
+  "n": 8529,
+  "greedy_EX": 26.74,
+  "oracle@5": 26.74,
+  "majority_EX": 26.74,
+  "filter_kept": 4213,
+  "filter_kept_pct": 49.4,
+  "filter_precision": 54.14,
+  "greedy_wrong_by_cat": {
+   "pred_empty": 2939,
+   "error": 1377,
+   "other": 1206,
+   "same_set_dup": 376,
+   "superset": 223,
+   "subset": 85,
+   "col_count": 42
+  },
+  "ontology_flag_rate_correct": 0.48,
+  "ontology_flag_rate_wrong": 36.44,
+  "ontology_flagged_wrong": 2277
+ }
+}

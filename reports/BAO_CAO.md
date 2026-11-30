@@ -793,6 +793,15 @@ Ontology của mỗi đồ thị gồm schema cộng hai loại dữ kiện lấ
 
 C1 và C2 là mức schema. C3 và C4 là tri thức ngoài schema: đây là phần riêng của ontology, và placebo xáo chính phần này.
 
+**Cách gọi (thống nhất 29/11/2026):** cả 4 ràng buộc gọi chung là **ràng buộc ontology**. C1 chính là `rdfs:domain`/`rdfs:range` của object property trong OWL (bài 4.3), C2 là shape đóng của SHACL. Chia hai tầng, báo cáo và thí nghiệm cắt bỏ riêng từng tầng:
+
+| Tầng | Ràng buộc | Nguồn |
+|---|---|---|
+| Cấu trúc | C1 chiều, kiểu; C2 tồn tại | Suy ra được từ schema CypherBench |
+| Ngữ nghĩa | C3 thời gian; C4 bắt buộc (bản số nếu thêm) | Học từ dữ liệu và Wikidata, ngoài schema |
+
+Không nhận C1 là điểm mới (Yang và cộng sự 2026 đã dùng câu sai chiều làm câu xấu cho DPO). Điểm mới nằm ở cả bộ ràng buộc, xây theo quy trình ontology, dùng khi chưng cất.
+
 **Cách xây:** tự động, vài giây mỗi đồ thị, **không cần Wikidata**: đọc schema (C1, C2), tìm thuộc tính start/end trên cạnh (C3), đếm tỷ lệ tham gia (C4). Wikidata chỉ dùng cho luật chiều đọc theo nghĩa, mà luật này đã bị bỏ.
 
 **Bằng chứng chọn đúng 4 ràng buộc này:**
@@ -910,6 +919,26 @@ Lệch chủ yếu ở tính bắt buộc: 70/166 chiều quan hệ trên 11 đ�
 **Tổng kết đánh giá ontology:** đầy đủ (7 câu hỏi năng lực, 99%); chính xác (0/10.882 báo nhầm trên gold, 71,2% khi báo trên lỗi Teacher); nhất quán (0 vi phạm trên 9.825 thực thể thật). Giới hạn: chỉ bắt được 10,2% câu Teacher sai, vì lỗi còn lại của Teacher là lỗi ngữ nghĩa nằm ngoài 4 ràng buộc.
 
 ### 3.5 Pipeline chưng cất và các nhánh so sánh
+
+**Đề xuất đang thảo luận, CHƯA CHỐT (29/11/2026).** Thiết kế chính thức vẫn là phương án 27/11/2026 bên dưới. Đã đồng ý chạy bước A để có số liệu cho thảo luận.
+- **Lý do:** Teacher mạnh gần như không vi phạm ontology. Chỉ 1,72% trong 28.348 ứng viên train bị bộ kiểm báo; bộ kiểm bắt 10,2% câu Teacher sai trên test. Vì vậy dùng ontology để **lọc** dữ liệu Teacher (nhánh S-onto như thiết kế dưới đây) gần như không đổi gì: chỉ khác khoảng 2% dữ liệu. Đây mới là kết luận về **một** cơ chế (lọc dữ liệu Teacher), chưa phải về vai trò của ontology trong toàn bộ quá trình chưng cất.
+- **Một phương án đang cân nhắc:** dùng ontology để **sửa** câu Teacher trước khi chưng cất, thay vì chỉ bỏ câu. Gần nhất trong tài liệu là *Self-Correction Distillation* (AAAI 2026): Teacher sửa câu theo thông báo lỗi của bộ kiểm luật, Student học câu đã sửa. Nhưng bộ kiểm của bài đó chỉ kiểm cú pháp và lỗi thực thi. Đề tài thay bằng bộ kiểm ontology.
+- **Ontology hạng nặng hơn, nhưng chỉ cho đồ thị train** (art, biology, soccer, terrorist_attack), xây theo lỗi Teacher thật trên train (câu hỏi năng lực lấy từ lỗi, bài 5.2):
+  - bản số và tính duy nhất (lỗi thiếu DISTINCT; trên test chiếm 7,71 điểm);
+  - từ vựng giá trị có kiểm soát (SKOS);
+  - luật thời gian bằng SHACL-SPARQL, tái sử dụng OWL-Time.
+- Tra tên thực thể trong đồ thị là **neo vào đồ thị (ABox), không phải ontology**: nếu dùng thì báo cáo tách riêng. Đồ thị test vẫn dùng ontology tự động, không chỉnh tay theo test.
+- **Các bước dự kiến nếu chọn phương án này, có chốt chặn:**
+
+| Bước | Việc | Chốt chặn |
+|---|---|---|
+| A | Chạy 5 ứng viên của Teacher trên đồ thị train, so với gold (gold chỉ để đo): EX, oracle@5, bỏ phiếu đa số, loại lỗi | |
+| B | Xây ontology bản 2 cho đồ thị train theo bảng lỗi ở bước A; mỗi luật phải 0 báo nhầm trên gold | |
+| C | Sửa ứng viên theo ontology, chạy lại, chọn theo đa số; đo tỷ lệ đúng của dữ liệu trước và sau khi sửa | **Chỉ train Student nếu dữ liệu tốt lên rõ** (khoảng 3 điểm trở lên) |
+| D | Đo Student zero-shot: EX và tỷ lệ vi phạm | Quyết định có làm nhánh DPO theo ontology hay không |
+| E | Chưng cất: S-exec, S-onto-repair, S-onto-repair kèm ghi chú, S-placebo (và nhánh DPO nếu D cho phép) | |
+
+Thiết kế chính thức (27/11/2026):
 
 **Khung lấy từ text-to-SQL:**
 - **Chưng cất mức câu** (Kim & Rush 2016): Student học câu Cypher do Teacher sinh ra. Đây là cách duy nhất dùng được khi Teacher và Student khác bộ tách từ (Gemma khác Qwen). DistilCypherGPT và KID chưng cất theo logit, đòi hỏi Teacher và Student cùng họ.
@@ -1043,6 +1072,56 @@ Khung SFT + DPO tự nó **không mới**. Điểm mới nằm ở:
 | Bằng chứng nhân quả ở Giai đoạn 1 (+3,83, 90/0) | So sánh nguồn ontology khi train (chú thích tay, từ dữ liệu, LLM sinh) |
 | Kế hoạch Teacher, Student, chưng cất | Thêm 1 Student khác họ để chứng minh không phụ thuộc mô hình |
 | | Nếu có thời gian: benchmark thứ hai có ontology chuyên ngành, ví dụ bio2C (đồ thị RNA-KG xây trên ontology) |
+
+### 3.11 Rà soát tài liệu lần 2 (29/11/2026): đề tài đứng ở đâu
+
+Mục đích: kiểm xem các điểm định nhận là mới đã có ai làm chưa, trước khi viết phần đóng góp. Tìm trên web (arXiv, ACL Anthology, ICML, PMLR) với các từ khóa: chưng cất Text-to-Cypher, suy luận có cấu trúc, ràng buộc ontology hoặc SHACL khi fine-tune, sửa lỗi Cypher. Chưa phải rà soát hệ thống; có thể còn sót bài.
+
+**Bài mới tìm được, xếp theo mức gần với đề tài:**
+
+| Bài | Làm gì | Có train Student nhỏ | Dùng ontology | Liên quan đến đề tài |
+|---|---|---|---|---|
+| CypherGuard (arXiv 2610.41755, 2026) | Sửa câu lúc chạy, 3 tầng (luật rút từ lỗi trên train, sửa schema tất định, vòng chạy lại); 8 họ lỗi gồm chiều, gộp/DISTINCT, giá trị literal, khoảng thời gian | Không (chỉ suy luận, gpt-5.4-mini, claude-sonnet-4.6) | Không (chỉ schema và dữ liệu) | CypherBench test **88,50**. Kiểm và sửa lúc chạy đã được làm rất mạnh, nên **không nhận làm điểm mới** |
+| CyDRA (ICML 2026) | Phân loại lỗi 11 nhóm (có nhóm khử trùng) bằng so với gold trên train, rồi viết thành prompt cố định | Không | Không | +8,92 EX trên 7 đồ thị test CypherBench. Phân tích lỗi lặp dòng **không mới** |
+| Ozsoy (arXiv 2605.10318, 2026) | Lọc ứng viên theo ngữ pháp rồi theo schema lúc chạy | Không | Không | Lọc theo chiều quan hệ tăng khoảng 0,06 nhưng tăng câu rỗng. C1 lúc chạy **không mới** |
+| Struct-SQL (PMLR 318, 2026) | Chưng cất kế hoạch có cấu trúc (theo kế hoạch thực thi) xuống Qwen3-4B cho SQL | Có | Không | Gần nhất về **cách** chưng cất; chưa làm cho Cypher, nội dung kế hoạch không phải ontology |
+| Li và cộng sự (EMNLP Findings 2025) | Chưng cất CoT dài: đổi **nội dung** (số sai, đáp án sai) gần như không ảnh hưởng; đổi **cấu trúc** mới ảnh hưởng | Có (32B) | Không | **Bằng chứng ngược**: nội dung có thể không quan trọng. Lý do bắt buộc có nhánh placebo |
+| Yang và cộng sự (IPM 2026, Aalto) | SFT + DPO, dữ liệu sinh theo template, câu xấu sai chiều | Có | Không (schema) | Đã có trong 3.10; chưa đọc được toàn văn |
+| CYQUARK (arXiv 2606.14325), CypherSmith (Zhang và cộng sự 2026), SyntheT2C (COLING 2025), Cypher-RI (NeurIPS 2025) | Sinh dữ liệu tổng hợp hoặc RL để train mô hình nhỏ | Có | Không | Cách train Student cho Cypher; không có suy luận theo ontology |
+| QRAKEN (arXiv 2610.08095), Chase & Backchase (arXiv 2605.00845) | Không train; tóm đồ thị vào prompt, kiểm mẫu bộ ba theo dữ liệu | Không | Có (RDF, SPARQL) | Ontology chỉ dùng lúc chạy |
+| FIRESPARQL (arXiv 2508.10467) | Fine-tune LoRA cho SPARQL | Có | Không | Tự nêu "giám sát yếu từ ontology" là việc tương lai |
+
+**Kết luận rà soát:**
+1. **Không còn là điểm mới:** kiểm và sửa câu lúc chạy theo schema (CypherGuard, Ozsoy, CYGNET); phân tích lỗi lặp dòng (CyDRA); câu xấu sai chiều cho DPO (Yang và cộng sự). Các phần này giữ làm thành phần phụ, có trích dẫn.
+2. **Chưa thấy bài nào làm:** chưng cất xuống Student nhỏ cho Text-to-Cypher mà phần Student học có chứa tri thức ontology (domain/range, thời gian, bắt buộc, bản số), kèm đối chứng placebo để tách tác dụng của nội dung ontology.
+3. **Có một câu hỏi nghiên cứu rõ:** ở Giai đoạn 1 (mục 2.4), ontology đọc qua prompt **không có tác dụng** (C − D = 0 trên cả hai backend). Li và cộng sự (2025) cũng thấy nội dung suy luận ít quan trọng hơn cấu trúc. Câu hỏi là: khi Student được **train** để dùng tri thức ontology, nội dung ontology có tạo khác biệt không. Kết quả nào cũng có giá trị, nhưng kết quả dương mạnh hơn nhiều.
+4. **Vị trí so với SOTA:** CypherGuard đạt 88,50 bằng mô hình lớn lúc chạy; Cypher-RI 69,59. Đề tài không cạnh tranh SOTA mà là thí nghiệm có đối chứng về vai trò của ontology khi chưng cất, so trên cùng dữ liệu và cùng Student.
+
+**Cách phát biểu đóng góp (đang thảo luận, chưa chốt; phụ thuộc kết quả chạy thử S-exec so với S-onto-plan):**
+1. Phát hiện: khoảng cách Teacher và Student chủ yếu là lỗi ontology (vi phạm 1,9% so với 26,8%; bộ kiểm báo 36,4% câu sai của Student, 0,48% câu đúng), trong khi lỗi của Teacher phần lớn không phải lỗi ontology.
+2. Phương pháp: kế hoạch suy luận theo ontology, sinh tất định từ câu của Teacher và OWL/SHACL.
+3. Bằng chứng: đối chứng placebo trên đồ thị chưa thấy.
+4. Tài nguyên: OWL và SHACL cho 11 đồ thị CypherBench, đã đánh giá.
+
+Việc còn phải làm trước khi viết: đọc toàn văn Yang và cộng sự (IPM 2026) và CypherSmith để chắc hai bài này không có suy luận theo ontology.
+
+**Hướng cho bài tạp chí Q1 (30/11/2026):**
+
+Trọng tâm (theo ý của bạn, 30/11): **đề xuất một khung chưng cất có ràng buộc ontology để Student nhỏ đạt độ chính xác (EX) cao**. Ontology là công cụ; mục tiêu là EX. Câu hỏi "Student có thật sự dùng ontology không" chỉ là phân tích phụ, dùng để chứng minh phần tăng là nhờ ontology.
+
+Thiết kế khung (đang thảo luận, chưa chốt): ontology tham gia cả 3 chặng của chưng cất, mỗi chặng nhắm vào một loại lỗi đã đo được.
+1. Chặng dữ liệu: sửa và lọc dữ liệu Teacher bằng ontology.
+2. Chặng train:
+   - SFT với kế hoạch theo ontology;
+   - DPO với cặp đối nghịch theo ontology.
+3. Chặng chạy: kiểm kế hoạch và câu theo OWL/SHACL, rồi sửa hoặc sinh lại.
+
+Bằng chứng cần có:
+- EX hơn S-exec và S-plan (Struct-SQL cho Cypher) có ý nghĩa thống kê;
+- ablation từng chặng và từng ràng buộc;
+- placebo ontology;
+- 2 họ Student;
+- 2 benchmark.
 
 ---
 

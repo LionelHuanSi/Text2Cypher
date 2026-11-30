@@ -95,3 +95,18 @@ Trong trang RunPod: **Terminate** pod và **xóa volume**. Chỉ "Stop" thì vol
 .venv-cb/bin/python src/cb_evaluate.py --pred_dir results/cypherbench/teacher/gemma-4-31b-it/dev --split train --graphs terrorist_attack
 ```
 Điền kết quả vào tài liệu "Phương án Giai đoạn 2" (mục Kết quả Teacher) và `reports/BAO_CAO.md`.
+
+---
+
+# Đo Student zero-shot (Qwen3-4B-Instruct-2507) trên GPU rẻ (29/11/2026)
+
+Mục đích: EX và tỷ lệ vi phạm ontology của Student chưa train, trên toàn bộ train (7.087 câu, nhiệm vụ B) và dev
+(1.442 câu, nhiệm vụ C). **Không chạy test** (nhiệm vụ A): test chỉ chạy một lần ở cuối.
+Dùng lại `gen_teacher.py` và `teacher_prompts.jsonl`, chỉ đổi `--model`; chỉ greedy (`--n_samples 0`).
+Đã kiểm trên máy: chat template của Qwen3-4B-Instruct-2507 không có thẻ suy nghĩ, không có `<bos>`, token kết thúc [151645, 151643].
+
+- GPU: 1 GPU từ 24 GB (RTX 4090, RTX 3090, L4, A5000...), khoảng 0,3–0,7 USD/giờ. Bỏ tích Auto-Deploy; Volume 40 GB.
+- Cài đặt như Bước 2 ở trên, tải `Qwen/Qwen3-4B-Instruct-2507` (khoảng 8 GB).
+- Chạy thử: `python gen_teacher.py --prompts teacher_prompts.jsonl --model Qwen/Qwen3-4B-Instruct-2507 --out out_student_smoke --tasks C B --n_samples 0 --smoke 5`
+- Chạy đủ: `python gen_teacher.py --prompts teacher_prompts.jsonl --model Qwen/Qwen3-4B-Instruct-2507 --out out_student --tasks C B --n_samples 0 > student.log 2>&1`
+- Kiểm: `wc -l out_student/*.jsonl` phải là C_greedy 1442, B_greedy 7087. Tải về rồi Terminate.
