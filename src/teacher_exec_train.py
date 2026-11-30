@@ -64,8 +64,8 @@ def main():
     gold = {x["qid"]: x for x in json.load(open(ROOT / "data/cypherbench/raw/train.json")) if x["graph"] == a.graph}
     greedy = {r["qid"]: r for r in map(json.loads, open(OUT / f"{task}_greedy.jsonl")) if r["graph"] == a.graph}
     samples = {}
-    if task == "B" and (OUT / "B_sample.jsonl").exists():
-        samples = {r["qid"]: r for r in map(json.loads, open(OUT / "B_sample.jsonl")) if r["graph"] == a.graph}
+    if (OUT / f"{task}_sample.jsonl").exists():
+        samples = {r["qid"]: r for r in map(json.loads, open(OUT / f"{task}_sample.jsonl")) if r["graph"] == a.graph}
     qids = list(greedy)
     if a.limit:
         qids = qids[:a.limit]

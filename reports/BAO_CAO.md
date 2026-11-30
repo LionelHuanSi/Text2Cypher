@@ -1416,6 +1416,48 @@ Kết quả kế hoạch v1 và v2 vẫn giữ trong bài như một kết quả
    - Với dữ liệu Teacher, ràng buộc tầng ontology (C5, C4, C3) đóng góp chính.
    - Không được trình bày toàn bộ +8,25 của Student là nhờ tri thức ontology ngữ nghĩa.
 
+**Đối chứng chặt hơn: ontology đảo ngược** (`Ontology(invert=True)`).
+- Đảo dữ kiện C4 và C5 của mọi quan hệ: bản số một thành nhiều và ngược lại; bắt buộc thành tùy chọn và ngược lại.
+- Schema và dữ kiện thời gian giữ nguyên.
+
+| Ontology dùng khi sửa | S-exec, dev | Teacher, dev | Teacher, soccer | Teacher, art | Teacher, biology | Teacher, tổng |
+|---|---|---|---|---|---|---|
+| Thật, tất cả luật | 88,07 (119/0) | 91,33 (56/0) | 74,95 (176/8) | 67,59 (176/0) | 69,49 (63/1) | **73,69** (471/9) |
+| Xáo, tất cả luật | 87,73 (114/0) | 89,53 (30/0) | 69,91 (87/11) | 67,35 (169/0) | 69,45 (62/1) | 72,21 (348/12) |
+| **Đảo ngược, tất cả luật** | 86,89 (102/0) | 87,59 (2/0) | 73,74 (154/8) | 62,13 (14/0) | 67,05 (7/1) | **70,24** (177/9) |
+| Thật, chỉ C4 | 80,10 | 89,88 | 65,97 | 61,80 | 67,31 | 68,92 (55/0) |
+| Đảo ngược, chỉ C4 | 79,82 | 87,45 | 65,75 | 61,66 | 66,78 | 68,27 (0/0) |
+| Thật, chỉ C5 | 80,72 | 88,90 | 74,07 | 67,45 | 68,97 | 72,90 (396/1) |
+| Đảo ngược, chỉ C5 | 79,82 | 87,59 | 73,09 | 62,13 | 67,05 | 70,10 (157/1) |
+
+Kết luận:
+- Với dữ liệu Teacher, phần tăng từ ontology thật là +5,42; ontology đảo ngược chỉ còn +1,97.
+- C4 đảo ngược không cứu được câu nào.
+- C5 đảo ngược giảm từ 396 xuống 157 câu được cứu. Phần còn lại gần hết ở soccer, nơi luật C5 dựa vào dữ kiện khoảng thời gian (cùng một cặp nút có nhiều cạnh), không bị đảo.
+- **Dữ kiện ontology đúng là nguyên nhân của phần lớn phần tăng ở chặng dữ liệu.**
+- Với Student, kết quả gần như không đổi (86,89), vì phần tăng của Student nằm ở C1 (schema).
+
+### 3.18 Chọn câu bằng ontology trong nhiều ứng viên, thử trên dữ liệu Teacher (01/12/2026)
+
+`src/select_candidates.py`.
+- Mỗi câu hỏi train có 5 ứng viên của Teacher (greedy và 4 mẫu).
+- Mỗi ứng viên được sửa bằng ontology rồi chạy lại.
+- Cách chọn: bỏ phiếu đa số theo kết quả (self-consistency); bản `onto` chỉ xét ứng viên không còn vi phạm ontology.
+- Gold chỉ dùng để chấm.
+
+| Đồ thị train | Greedy | Greedy và sửa | Đa số | **Đa số và sửa** | Đa số, sửa và lọc ontology | Trần (ít nhất 1 ứng viên đúng sau sửa) |
+|---|---:|---:|---:|---:|---:|---:|
+| soccer | 65,75 | 74,95 | 66,96 | **76,26** | 76,31 | 77,84 |
+| art | 61,66 | 67,59 | 63,51 | **69,57** | 69,61 | 70,85 |
+| biology | 66,78 | 69,49 | 69,27 | **72,33** | 72,20 | 72,86 |
+| Tổng 7.087 câu | 64,37 | 70,10 | | **72,19** | 72,17 | 73,30 |
+
+Nhận xét:
+- Sửa từng ứng viên rồi mới bỏ phiếu cho độ chính xác 72,19%, gần trần 73,30%, trên toàn bộ câu train, không bỏ câu nào.
+- Bộ dữ liệu hiện tại (giữ 5.805 câu có ít nhất 3 phiếu, rồi sửa) bỏ 18% số câu.
+- Lọc thêm theo vi phạm ontology sau khi sửa không thêm gì, vì sau khi sửa gần như không còn vi phạm.
+- Script này dùng cho bước (b) với Student: sinh greedy và 8 mẫu trên dev, chọn bằng sửa rồi bỏ phiếu.
+
 ---
 
 ## 4. Nhật ký quyết định

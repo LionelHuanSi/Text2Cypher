@@ -7,7 +7,8 @@ Ràng buộc -> mã luật SỬA ĐƯỢC của bộ kiểm (src/ontology/verifi
   C4 tùy chọn    : O_OPTIONAL                    (tầng ontology)
   C5 bản số      : O_CARDINALITY                 (tầng ontology)
 Cấu hình: none | only_Ck | all_minus_Ck | all, với ontology thật; và all, only_C3/C4/C5 với ontology placebo
-(dữ kiện ontology xáo giữa các quan hệ, schema giữ nguyên; Ontology(placebo=True)).
+(dữ kiện ontology xáo giữa các quan hệ, schema giữ nguyên; Ontology(placebo=True)); và all, only_C4/C5 với
+ontology đảo ngược (bản số một <-> nhiều, bắt buộc <-> tùy chọn; Ontology(invert=True)).
 Gold chỉ dùng để chấm.
 
 Chạy (Neo4j của đồ thị đang bật):
@@ -57,12 +58,13 @@ def main():
     ap.add_argument("--src", required=True, help="thư mục *_exec chứa <graph>.jsonl")
     ap.add_argument("--name", required=True)
     a = ap.parse_args()
-    real, plac = Ontology(a.graph), Ontology(a.graph, placebo=True)
+    real, plac, inv = Ontology(a.graph), Ontology(a.graph, placebo=True), Ontology(a.graph, invert=True)
     configs = [("none", real, set())]
     configs += [(f"only_{k}", real, v) for k, v in GROUPS.items()]
     configs += [(f"all_minus_{k}", real, ALL - v) for k, v in GROUPS.items()]
     configs += [("all", real, ALL), ("placebo_all", plac, ALL)]
     configs += [(f"placebo_only_{k}", plac, GROUPS[k]) for k in ("C3", "C4", "C5")]
+    configs += [("invert_all", inv, ALL)] + [(f"invert_only_{k}", inv, GROUPS[k]) for k in ("C4", "C5")]
     gold = {x["qid"]: x for x in json.load(open(ROOT / "data/cypherbench/raw/train.json")) if x["graph"] == a.graph}
     recs = [json.loads(l) for l in open(Path(a.src) / f"{a.graph}.jsonl")]
     conn, cache = connector(a.graph), {}

@@ -47,7 +47,8 @@ def main():
     ap.add_argument("--out", default="out")
     ap.add_argument("--tasks", nargs="+", default=["A", "C", "B"])
     ap.add_argument("--smoke", type=int, default=0, help="chỉ lấy N câu đầu mỗi đồ thị (chạy thử)")
-    ap.add_argument("--n_samples", type=int, default=4, help="số mẫu thêm cho nhiệm vụ B")
+    ap.add_argument("--n_samples", type=int, default=4, help="số mẫu thêm cho các nhiệm vụ trong --sample_tasks")
+    ap.add_argument("--sample_tasks", nargs="+", default=["B"], help="nhiệm vụ được lấy mẫu thêm (mặc định chỉ B)")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top_p", type=float, default=0.95)
     ap.add_argument("--max_tokens", type=int, default=512)
@@ -77,7 +78,7 @@ def main():
     for task in args.tasks:
         task_rows = [r for r in rows if r["task"] == task]
         jobs.append((out / f"{task}_greedy.jsonl", "greedy", task_rows))
-        if task == "B" and args.n_samples > 0:
+        if task in args.sample_tasks and args.n_samples > 0:
             jobs.append((out / f"{task}_sample.jsonl", "sample", task_rows))
     todo_total = 0
     for path, kind, rs in jobs:

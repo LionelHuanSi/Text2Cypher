@@ -62,7 +62,7 @@ ONTO_FIELDS = ["interval", "event_time", "mandatory_subj", "mandatory_obj", "sub
 
 
 class Ontology:
-    def __init__(self, graph, level="ontology", placebo=False, seed=0):
+    def __init__(self, graph, level="ontology", placebo=False, seed=0, invert=False):
         assert level in ("schema", "ontology")
         self.graph, self.level, self.placebo = graph, level, placebo
         o = json.loads((ROOT / f"ontology/{graph}.json").read_text())
@@ -97,6 +97,13 @@ class Ontology:
             for r, p in zip(rels, best):
                 for k, v in p.items():
                     setattr(r, k, v)
+        if invert:
+            # Đối chứng ngược (chặt hơn placebo xáo): đảo dữ kiện C4 và C5 của MỌI quan hệ:
+            # bản số một <-> nhiều, bắt buộc <-> tùy chọn. Schema và dữ kiện thời gian giữ nguyên.
+            for r in self.rels.values():
+                r.obj_card = "one" if r.obj_card == "many" else "many"
+                r.subj_card = "one" if r.subj_card == "many" else "many"
+                r.mandatory_subj, r.mandatory_obj = not r.mandatory_subj, not r.mandatory_obj
         self.rel_names = {r.label for r in self.rels.values()}
         self.rel_props = {}
         for r in self.rels.values():

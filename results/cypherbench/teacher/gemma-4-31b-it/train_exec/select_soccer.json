@@ -1,0 +1,20 @@
+{
+ "k=5": {
+  "greedy_raw": 65.75,
+  "greedy_fix": 74.95,
+  "maj_raw": 66.96,
+  "maj_fix": 76.26,
+  "onto_maj_fix": 76.31,
+  "oracle_fix": 77.84,
+  "n": 1828
+ },
+ "k=all": {
+  "greedy_raw": 65.75,
+  "greedy_fix": 74.95,
+  "maj_raw": 66.96,
+  "maj_fix": 76.26,
+  "onto_maj_fix": 76.31,
+  "oracle_fix": 77.84,
+  "n": 1828
+ }
+}

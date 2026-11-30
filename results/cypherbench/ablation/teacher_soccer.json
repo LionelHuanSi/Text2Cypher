@@ -95,5 +95,23 @@
   "changed": 443,
   "rescued": 83,
   "broken": 0
+ },
+ "invert_all": {
+  "EX": 73.74,
+  "changed": 624,
+  "rescued": 154,
+  "broken": 8
+ },
+ "invert_only_C4": {
+  "EX": 65.75,
+  "changed": 10,
+  "rescued": 0,
+  "broken": 0
+ },
+ "invert_only_C5": {
+  "EX": 73.09,
+  "changed": 606,
+  "rescued": 134,
+  "broken": 0
  }
 }
