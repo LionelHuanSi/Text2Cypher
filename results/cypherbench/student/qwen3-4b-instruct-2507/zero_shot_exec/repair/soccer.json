@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 1828,
+  "EX_before": 29.16,
+  "EX_after": 35.18,
+  "changed": 444,
+  "changed_was_correct": 107.0,
+  "rescued": 110,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names of players who have received an award and are taller than 170 cm?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.height_cm > 170 RETURN p.name",
+    "after": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.height_cm > 170 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "How much taller is Lucas Finazzi compared to Gino Peruzzi?",
+    "before": "MATCH (p1:Player {name: 'Lucas Finazzi'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Gino Peruzzi'})-[:playsFor]->(c2:Club) RETURN p1.height_cm - p2.height_cm",
+    "after": "MATCH (p1:Player {name: 'Lucas Finazzi'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Gino Peruzzi'})-[:playsFor]->(c2:Club) WITH DISTINCT p1, p2 RETURN p1.height_cm - p2.height_cm",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "How much taller is Luigi Muraro compared to Hoda Lattaf?",
+    "before": "MATCH (p1:Player {name: 'Luigi Muraro'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Hoda Lattaf'})-[:playsFor]->(c2:Club) RETURN p1.height_cm - p2.height_cm",
+    "after": "MATCH (p1:Player {name: 'Luigi Muraro'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Hoda Lattaf'})-[:playsFor]->(c2:Club) WITH DISTINCT p1, p2 RETURN p1.height_cm - p2.height_cm",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have been part of either A.S. Roma or Paris Saint-Germain F.C. at any time?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S. Roma', 'Paris Saint-Germain F.C.'] RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S. Roma', 'Paris Saint-Germain F.C.'] WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have been part of either A.S.D. Gallipoli Football 1909 or Cavese 1919 at any time?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S.D. Gallipoli Football 1909', 'Cavese 1919'] RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S.D. Gallipoli Football 1909', 'Cavese 1919'] WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have played for a club in Liga 1 and weigh 85 kilograms or less?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 1828,
+  "EX_before": 29.16,
+  "EX_after": 39.82,
+  "changed": 579,
+  "changed_was_correct": 109.0,
+  "rescued": 196,
+  "broken": 1,
+  "examples": [
+   {
+    "question": "What are the names of players who have received an award and are taller than 170 cm?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.height_cm > 170 RETURN p.name",
+    "after": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.height_cm > 170 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "How much taller is Lucas Finazzi compared to Gino Peruzzi?",
+    "before": "MATCH (p1:Player {name: 'Lucas Finazzi'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Gino Peruzzi'})-[:playsFor]->(c2:Club) RETURN p1.height_cm - p2.height_cm",
+    "after": "MATCH (p1:Player {name: 'Lucas Finazzi'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Gino Peruzzi'})-[:playsFor]->(c2:Club) WITH DISTINCT p1, p2 RETURN p1.height_cm - p2.height_cm",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "How much taller is Luigi Muraro compared to Hoda Lattaf?",
+    "before": "MATCH (p1:Player {name: 'Luigi Muraro'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Hoda Lattaf'})-[:playsFor]->(c2:Club) RETURN p1.height_cm - p2.height_cm",
+    "after": "MATCH (p1:Player {name: 'Luigi Muraro'})-[:playsFor]->(c1:Club), (p2:Player {name: 'Hoda Lattaf'})-[:playsFor]->(c2:Club) WITH DISTINCT p1, p2 RETURN p1.height_cm - p2.height_cm",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have been part of either A.S. Roma or Paris Saint-Germain F.C. at any time?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S. Roma', 'Paris Saint-Germain F.C.'] RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S. Roma', 'Paris Saint-Germain F.C.'] WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of clubs founded in 1892 that have had a player in the left winger position?",
+    "before": "MATCH (c:Club {inception_year: 1892})-[r:partOfLeague]->(l:League), (c)-[:playsFor]->(p:Player)-[:playsPosition]->(pos:Position {name: 'left winger'}) RETURN DISTINCT c.name",
+    "after": "MATCH (c:Club {inception_year: 1892})-[r:partOfLeague]->(l:League), (c)<-[:playsFor]-(p:Player)-[:playsPosition]->(pos:Position {name: 'left winger'}) RETURN DISTINCT c.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have been part of either A.S.D. Gallipoli Football 1909 or Cavese 1919 at any time?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S.D. Gallipoli Football 1909', 'Cavese 1919'] RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club) WHERE c.name IN ['A.S.D. Gallipoli Football 1909', 'Cavese 1919'] WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}

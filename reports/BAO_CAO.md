@@ -1107,7 +1107,7 @@ Việc còn phải làm trước khi viết: đọc toàn văn Yang và cộng s
 
 **Hướng cho bài tạp chí Q1 (30/11/2026):**
 
-Trọng tâm (theo ý của bạn, 30/11): **đề xuất một khung chưng cất có ràng buộc ontology để Student nhỏ đạt độ chính xác (EX) cao**. Ontology là công cụ; mục tiêu là EX. Câu hỏi "Student có thật sự dùng ontology không" chỉ là phân tích phụ, dùng để chứng minh phần tăng là nhờ ontology.
+Trọng tâm (đã chốt 30/11): **đề xuất một khung chưng cất có ràng buộc ontology để Student nhỏ đạt độ chính xác (EX) cao**. Ontology là công cụ; mục tiêu là EX. Câu hỏi "Student có thật sự dùng ontology không" chỉ là phân tích phụ, dùng để chứng minh phần tăng là nhờ ontology.
 
 Thiết kế khung (đang thảo luận, chưa chốt): ontology tham gia cả 3 chặng của chưng cất, mỗi chặng nhắm vào một loại lỗi đã đo được.
 1. Chặng dữ liệu: sửa và lọc dữ liệu Teacher bằng ontology.
@@ -1122,6 +1122,71 @@ Bằng chứng cần có:
 - placebo ontology;
 - 2 họ Student;
 - 2 benchmark.
+
+### 3.12 Bước 1 (30/11/2026): bộ sinh kế hoạch theo ontology và tác dụng của việc sửa dữ liệu bằng ontology
+
+**a) Bộ sinh kế hoạch** (`src/onto_plan.py`; cách làm theo Struct-SQL, nội dung là dữ kiện ontology C1–C5).
+
+Kế hoạch sinh tất định từ câu Cypher của Teacher và ontology, không gọi thêm mô hình. Có 3 chế độ ứng với 3 nhánh:
+- `onto`: có dữ kiện ontology;
+- `plain`: chỉ mẫu quan hệ, điều kiện lọc và kiểu trả về;
+- `placebo`: dữ kiện ontology bị xáo giữa các quan hệ.
+
+Thêm thẻ ontology đưa vào prompt cả lúc train và lúc chạy, vì C3–C5 không có trong schema của prompt gốc.
+
+Ví dụ (soccer, "sân nhà của S.L. Benfica năm 1913"):
+```
+Plan:
+Relations:
+- (:Club)-[:hasHomeVenue]->(:Venue), written as ontology: valid-time end_year/start_year; optional for Club (29% have it); each Club -> one Venue; each Venue <- many Club
+Time: question asks a specific year; filter r.start_year <= 1913 AND (r.end_year >= 1913 OR r.end_year IS NULL)
+Duplicates: none needed
+Return: values
+```
+
+Kiểm trên 5.823 câu đúng của Teacher (train cộng dev):
+
+| Đồ thị | Số câu | Quan hệ không có trong ontology | Viết ngược chiều | Token kế hoạch onto / plain / placebo | Token Cypher | Token thẻ ontology |
+|---|---:|---:|---:|---|---:|---:|
+| art | 1.832 | 1 | 0 | 86 / 27 / 86 | 44 | 328 |
+| biology | 1.528 | 0 | 0 | 91 / 28 / 91 | 47 | 213 |
+| soccer | 1.202 | 1 | 0 | 71 / 22 / 72 | 43 | 192 |
+| terrorist_attack | 1.261 | 0 | 0 | 89 / 28 / 89 | 46 | 186 |
+
+Nhận xét:
+- Kế hoạch `onto` và `placebo` dài bằng nhau, nên placebo kiểm soát được độ dài.
+- Kế hoạch `plain` ngắn hơn khoảng 3 lần. Đây là khác biệt cần nêu khi so S-plan với S-onto-plan.
+- Câu trả lời của Student dài thêm khoảng 2 lần (kế hoạch khoảng 85 token, Cypher khoảng 45 token).
+
+**b) Tác dụng của việc sửa câu bằng ontology** (`src/repair_eval.py`).
+
+Cách đo:
+- Áp luật sửa tự động lên câu greedy rồi chạy lại trên Neo4j.
+- Gold chỉ dùng để đo; việc sửa không cần gold.
+- `c5` là chỉ luật bản số (thêm `WITH DISTINCT` theo nút trả về).
+- `all` là mọi luật sửa tự động của bộ kiểm.
+
+| Nguồn | Luật | Số câu | EX trước | EX sau | Tăng | Câu bị sửa | Sai thành đúng | Đúng thành sai |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Teacher (train cộng dev) | c5 | 8.529 | 68,27 | 72,90 | +4,63 | 1.506 | 396 | 1 |
+| Teacher (train cộng dev) | all | 8.529 | 68,27 | 73,04 | +4,77 | 1.514 | 416 | 9 |
+| Student chưa train | c5 | 8.529 | 26,74 | 29,41 | +2,66 | 1.724 | 227 | 0 |
+| Student chưa train | all | 8.529 | 26,74 | 32,17 | +5,43 | 2.138 | 464 | 1 |
+
+Theo từng đồ thị, Teacher với `c5`:
+- soccer: 65,75 lên 74,07;
+- art: 61,66 lên 67,45;
+- biology: 66,78 lên 68,97;
+- terrorist_attack (dev): 87,45 lên 88,90.
+
+Diễn giải:
+1. **Chặng dữ liệu có tác dụng rõ.** Sửa bằng ontology, không cần gold, cứu thêm 396–416 câu đúng cho dữ liệu chưng cất, và gần như không làm hỏng câu đúng (1–9 câu).
+2. Với Student chưa train, các luật C1–C4 cứu thêm nhiều (từ +2,66 lên +5,43), đúng với việc lỗi của Student chủ yếu là lỗi ontology. Đây là căn cứ cho chặng chạy.
+3. **Giới hạn:** luật C5 được viết và chỉnh trên chính các đồ thị train và dev này, nên phần tăng trên dev có thể lạc quan. Tác dụng thật lúc chạy chỉ xác nhận được trên test, chạy một lần ở cuối.
+
+Kết quả gốc:
+- `results/cypherbench/teacher/gemma-4-31b-it/train_exec/repair/`
+- `results/cypherbench/student/qwen3-4b-instruct-2507/zero_shot_exec/repair/`
 
 ---
 

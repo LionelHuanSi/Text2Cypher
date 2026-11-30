@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 2288,
+  "EX_before": 26.4,
+  "EX_after": 27.97,
+  "changed": 565,
+  "changed_was_correct": 126.0,
+  "rescued": 36,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names and average gestation periods in days of taxa that feed on other taxa?",
+    "before": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon) RETURN t1.name, t1.avg_gestation_period_days",
+    "after": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon) WITH DISTINCT t1 RETURN t1.name, t1.avg_gestation_period_days",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that are preyed upon by either Erinnyis ello or Tetranychus tumidus?",
+    "before": "MATCH (t:Taxon)-[:feedsOn]->(prey:Taxon) WHERE t.name IN ['Erinnyis ello', 'Tetranychus tumidus'] RETURN prey.name",
+    "after": "MATCH (t:Taxon)-[:feedsOn]->(prey:Taxon) WHERE t.name IN ['Erinnyis ello', 'Tetranychus tumidus'] WITH DISTINCT prey RETURN prey.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that live in either lowland forest or mountain forest?",
+    "before": "MATCH (t:Taxon)-[:inhabits]->(h:Habitat) WHERE h.name IN ['lowland forest', 'mountain forest'] RETURN t.name",
+    "after": "MATCH (t:Taxon)-[:inhabits]->(h:Habitat) WHERE h.name IN ['lowland forest', 'mountain forest'] WITH DISTINCT t RETURN t.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that feed on a taxon ranked as a family, sorted by their average gestation period from shortest to longest?",
+    "before": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon)-[:hasRank]->(tr:TaxonRank) WHERE tr.name = 'family' RETURN t1.name ORDER BY t1.avg_gestation_period_days ASC",
+    "after": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon)-[:hasRank]->(tr:TaxonRank) WHERE tr.name = 'family' WITH DISTINCT t1 RETURN t1.name ORDER BY t1.avg_gestation_period_days ASC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the conservation statuses of the organisms that Bassettia pallida preys on?",
+    "before": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus) WHERE t1.name = 'Bassettia pallida' RETURN cs.name",
+    "after": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus) WHERE t1.name = 'Bassettia pallida' WITH DISTINCT cs RETURN cs.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxonomic ranks associated with either Dicaeum ignicolle or Ulmus lanceifolia?",
+    "before": "MATCH (t:Taxon)-[:hasRank]->(tr:TaxonRank) WHERE t.name IN ['Dicaeum ignicolle', 'Ulmus lanceifolia'] RETURN tr.name",
+    "after": "MATCH (t:Taxon)-[:hasRank]->(tr:TaxonRank) WHERE t.name IN ['Dicaeum ignicolle', 'Ulmus lanceifolia'] WITH DISTINCT tr RETURN tr.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 2288,
+  "EX_before": 26.4,
+  "EX_after": 28.32,
+  "changed": 578,
+  "changed_was_correct": 126.0,
+  "rescued": 44,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names and average gestation periods in days of taxa that feed on other taxa?",
+    "before": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon) RETURN t1.name, t1.avg_gestation_period_days",
+    "after": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon) WITH DISTINCT t1 RETURN t1.name, t1.avg_gestation_period_days",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that share habitats with Wrightia laevis, and how many of those habitats do they inhabit?",
+    "before": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)-[:inhabits]->(t2:Taxon) WHERE t2.name = 'Wrightia laevis' RETURN t1.name, count(h) AS habitat_count",
+    "after": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)<-[:inhabits]-(t2:Taxon) WHERE t2.name = 'Wrightia laevis' RETURN t1.name, count(h) AS habitat_count",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that are preyed upon by either Erinnyis ello or Tetranychus tumidus?",
+    "before": "MATCH (t:Taxon)-[:feedsOn]->(prey:Taxon) WHERE t.name IN ['Erinnyis ello', 'Tetranychus tumidus'] RETURN prey.name",
+    "after": "MATCH (t:Taxon)-[:feedsOn]->(prey:Taxon) WHERE t.name IN ['Erinnyis ello', 'Tetranychus tumidus'] WITH DISTINCT prey RETURN prey.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that live in either lowland forest or mountain forest?",
+    "before": "MATCH (t:Taxon)-[:inhabits]->(h:Habitat) WHERE h.name IN ['lowland forest', 'mountain forest'] RETURN t.name",
+    "after": "MATCH (t:Taxon)-[:inhabits]->(h:Habitat) WHERE h.name IN ['lowland forest', 'mountain forest'] WITH DISTINCT t RETURN t.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that share a habitat with Speranskia tuberculata?",
+    "before": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)-[:inhabits]->(t2:Taxon) WHERE t1.name = 'Speranskia tuberculata' RETURN t2.name",
+    "after": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)<-[:inhabits]-(t2:Taxon) WHERE t1.name = 'Speranskia tuberculata' WITH DISTINCT t2 RETURN t2.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of taxa that share a habitat with Speranskia tuberculata, excluding those named Primulina beiliuensis?",
+    "before": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)-[:inhabits]->(t2:Taxon) WHERE t1.name = 'Speranskia tuberculata' AND t2.name <> 'Primulina beiliuensis' RETURN t2.name",
+    "after": "MATCH (t1:Taxon)-[:inhabits]->(h:Habitat)<-[:inhabits]-(t2:Taxon) WHERE t1.name = 'Speranskia tuberculata' AND t2.name <> 'Primulina beiliuensis' WITH DISTINCT t2 RETURN t2.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}

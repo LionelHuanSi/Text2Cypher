@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 1828,
+  "EX_before": 65.75,
+  "EX_after": 74.07,
+  "changed": 608,
+  "changed_was_correct": 374.0,
+  "rescued": 152,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names of players who have received an award and are taller than 170 cm?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(:Award) WHERE p.height_cm > 170 RETURN p.name",
+    "after": "MATCH (p:Player)-[:receivesAward]->(:Award) WHERE p.height_cm > 170 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and birthplaces of players who have received the Piłka nożna magazine plebiscite award and have played for Borussia Dortmund at some point?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Piłka nożna magazine plebiscite'}), (p)-[:playsFor]->(c:Club {name: 'Borussia Dortmund'}) RETURN p.name, p.place_of_birth",
+    "after": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Piłka nożna magazine plebiscite'}), (p)-[:playsFor]->(c:Club {name: 'Borussia Dortmund'}) WITH DISTINCT p RETURN p.name, p.place_of_birth",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of the clubs that Ciro Capuano has played for, sorted by their year of establishment from the earliest to the latest?",
+    "before": "MATCH (p:Player {name: 'Ciro Capuano'})-[:playsFor]->(c:Club) RETURN c.name ORDER BY c.inception_year ASC",
+    "after": "MATCH (p:Player {name: 'Ciro Capuano'})-[:playsFor]->(c:Club) WITH DISTINCT c RETURN c.name ORDER BY c.inception_year ASC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and nicknames of players who have been part of a club that has used Griffin Park as their home venue?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'Griffin Park'}) RETURN p.name, p.nicknames",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'Griffin Park'}) WITH DISTINCT p RETURN p.name, p.nicknames",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and nicknames of players who have been part of a club that has used WakeMed Soccer Park as their home venue?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'WakeMed Soccer Park'}) RETURN p.name, p.nicknames",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'WakeMed Soccer Park'}) WITH DISTINCT p RETURN p.name, p.nicknames",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have played for a club in Liga 1 and weigh 85 kilograms or less?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 1828,
+  "EX_before": 65.75,
+  "EX_after": 74.73,
+  "changed": 616,
+  "changed_was_correct": 375.0,
+  "rescued": 172,
+  "broken": 8,
+  "examples": [
+   {
+    "question": "What are the names of players who have received an award and are taller than 170 cm?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(:Award) WHERE p.height_cm > 170 RETURN p.name",
+    "after": "MATCH (p:Player)-[:receivesAward]->(:Award) WHERE p.height_cm > 170 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and birthplaces of players who have received the Piłka nożna magazine plebiscite award and have played for Borussia Dortmund at some point?",
+    "before": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Piłka nożna magazine plebiscite'}), (p)-[:playsFor]->(c:Club {name: 'Borussia Dortmund'}) RETURN p.name, p.place_of_birth",
+    "after": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Piłka nożna magazine plebiscite'}), (p)-[:playsFor]->(c:Club {name: 'Borussia Dortmund'}) WITH DISTINCT p RETURN p.name, p.place_of_birth",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of the clubs that Ciro Capuano has played for, sorted by their year of establishment from the earliest to the latest?",
+    "before": "MATCH (p:Player {name: 'Ciro Capuano'})-[:playsFor]->(c:Club) RETURN c.name ORDER BY c.inception_year ASC",
+    "after": "MATCH (p:Player {name: 'Ciro Capuano'})-[:playsFor]->(c:Club) WITH DISTINCT c RETURN c.name ORDER BY c.inception_year ASC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and nicknames of players who have been part of a club that has used Griffin Park as their home venue?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'Griffin Park'}) RETURN p.name, p.nicknames",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'Griffin Park'}) WITH DISTINCT p RETURN p.name, p.nicknames",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and nicknames of players who have been part of a club that has used WakeMed Soccer Park as their home venue?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'WakeMed Soccer Park'}) RETURN p.name, p.nicknames",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:hasHomeVenue]->(v:Venue {name: 'WakeMed Soccer Park'}) WITH DISTINCT p RETURN p.name, p.nicknames",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of players who have played for a club in Liga 1 and weigh 85 kilograms or less?",
+    "before": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 RETURN p.name",
+    "after": "MATCH (p:Player)-[:playsFor]->(c:Club)-[:partOfLeague]->(l:League {name: 'Liga 1'}) WHERE p.mass_kg <= 85 WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}

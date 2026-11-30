@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 2971,
+  "EX_before": 61.66,
+  "EX_after": 67.45,
+  "changed": 395,
+  "changed_was_correct": 154.0,
+  "rescued": 172,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "Who are the artists who created sculptures displayed at Museum Boijmans Van Beuningen, and when did they pass away?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) RETURN p.name, p.date_of_death",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) WITH DISTINCT p RETURN p.name, p.date_of_death",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of genres associated with either the sculpture Les Fusillés lillois or the sculpture Fontaine de Neptune de Ghisoni?",
+    "before": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE s.name IN ['Les Fusillés lillois', 'Fontaine de Neptune de Ghisoni'] RETURN g.name",
+    "after": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE s.name IN ['Les Fusillés lillois', 'Fontaine de Neptune de Ghisoni'] WITH DISTINCT g RETURN g.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Who are the individuals who created sculptures in the monumental sculpture genre, and what are their birth dates?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:hasGenre]->(g:Genre {name: 'monumental sculpture'}) RETURN p.name, p.date_of_birth",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:hasGenre]->(g:Genre {name: 'monumental sculpture'}) WITH DISTINCT p RETURN p.name, p.date_of_birth",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of museums where either Aglaida and Boniface or The Annunciation is displayed?",
+    "before": "MATCH (p:Painting)-[:displayedAt]->(m:Museum) WHERE p.name IN ['Aglaida and Boniface', 'The Annunciation'] RETURN m.name",
+    "after": "MATCH (p:Painting)-[:displayedAt]->(m:Museum) WHERE p.name IN ['Aglaida and Boniface', 'The Annunciation'] WITH DISTINCT m RETURN m.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Who are the artists who created sculptures displayed at Museum Boijmans Van Beuningen, and what are their genders?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) RETURN p.name, p.gender",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) WITH DISTINCT p RETURN p.name, p.gender",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of sculptures linked to the same art movement as the painting Christ Washing the Disciples' Feet, listed from the most recently created to the oldest?",
+    "before": "MATCH (p:Painting {name: \"Christ Washing the Disciples' Feet\"})-[:associatedWith]->(am:ArtMovement)<-[:associatedWith]-(s:Sculpture) RETURN s.name ORDER BY s.creation_year DESC",
+    "after": "MATCH (p:Painting {name: \"Christ Washing the Disciples' Feet\"})-[:associatedWith]->(am:ArtMovement)<-[:associatedWith]-(s:Sculpture) WITH DISTINCT s RETURN s.name ORDER BY s.creation_year DESC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 2971,
+  "EX_before": 61.66,
+  "EX_after": 67.45,
+  "changed": 395,
+  "changed_was_correct": 154.0,
+  "rescued": 172,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "Who are the artists who created sculptures displayed at Museum Boijmans Van Beuningen, and when did they pass away?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) RETURN p.name, p.date_of_death",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) WITH DISTINCT p RETURN p.name, p.date_of_death",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of genres associated with either the sculpture Les Fusillés lillois or the sculpture Fontaine de Neptune de Ghisoni?",
+    "before": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE s.name IN ['Les Fusillés lillois', 'Fontaine de Neptune de Ghisoni'] RETURN g.name",
+    "after": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE s.name IN ['Les Fusillés lillois', 'Fontaine de Neptune de Ghisoni'] WITH DISTINCT g RETURN g.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Who are the individuals who created sculptures in the monumental sculpture genre, and what are their birth dates?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:hasGenre]->(g:Genre {name: 'monumental sculpture'}) RETURN p.name, p.date_of_birth",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:hasGenre]->(g:Genre {name: 'monumental sculpture'}) WITH DISTINCT p RETURN p.name, p.date_of_birth",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of museums where either Aglaida and Boniface or The Annunciation is displayed?",
+    "before": "MATCH (p:Painting)-[:displayedAt]->(m:Museum) WHERE p.name IN ['Aglaida and Boniface', 'The Annunciation'] RETURN m.name",
+    "after": "MATCH (p:Painting)-[:displayedAt]->(m:Museum) WHERE p.name IN ['Aglaida and Boniface', 'The Annunciation'] WITH DISTINCT m RETURN m.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Who are the artists who created sculptures displayed at Museum Boijmans Van Beuningen, and what are their genders?",
+    "before": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) RETURN p.name, p.gender",
+    "after": "MATCH (p:Person)<-[:createdBy]-(s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum Boijmans Van Beuningen'}) WITH DISTINCT p RETURN p.name, p.gender",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of sculptures linked to the same art movement as the painting Christ Washing the Disciples' Feet, listed from the most recently created to the oldest?",
+    "before": "MATCH (p:Painting {name: \"Christ Washing the Disciples' Feet\"})-[:associatedWith]->(am:ArtMovement)<-[:associatedWith]-(s:Sculpture) RETURN s.name ORDER BY s.creation_year DESC",
+    "after": "MATCH (p:Painting {name: \"Christ Washing the Disciples' Feet\"})-[:associatedWith]->(am:ArtMovement)<-[:associatedWith]-(s:Sculpture) WITH DISTINCT s RETURN s.name ORDER BY s.creation_year DESC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}

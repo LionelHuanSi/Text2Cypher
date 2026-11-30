@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 1442,
+  "EX_before": 29.4,
+  "EX_after": 32.45,
+  "changed": 216,
+  "changed_was_correct": 18.0,
+  "rescued": 44,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names and dates of terrorist attacks that targeted both Leopold Cafe and Nariman House?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Leopold Cafe', 'Nariman House'] RETURN attack.name, attack.date",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Leopold Cafe', 'Nariman House'] WITH DISTINCT attack RETURN attack.name, attack.date",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks that used either a shoulder-fired missile or a rocket-propelled grenade?",
+    "before": "MATCH (attack:TerroristAttack)-[:employs]->(weapon:Weapon) WHERE weapon.name IN ['shoulder-fired missile', 'rocket-propelled grenade'] RETURN attack.name",
+    "after": "MATCH (attack:TerroristAttack)-[:employs]->(weapon:Weapon) WHERE weapon.name IN ['shoulder-fired missile', 'rocket-propelled grenade'] WITH DISTINCT attack RETURN attack.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and locations of terrorist attacks that targeted both The Tropical Inn Hotel and The Kingsbury?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['The Tropical Inn Hotel', 'The Kingsbury'] RETURN attack.name, attack.locations",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['The Tropical Inn Hotel', 'The Kingsbury'] WITH DISTINCT attack RETURN attack.name, attack.locations",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks carried out by either Muhammadsobir Fayzov or Dalerjon Mirzoev?",
+    "before": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Muhammadsobir Fayzov', 'Dalerjon Mirzoev'] RETURN ta.name",
+    "after": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Muhammadsobir Fayzov', 'Dalerjon Mirzoev'] WITH DISTINCT ta RETURN ta.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks that targeted both the Oberoi Trident and the Chhatrapati Shivaji Maharaj Terminus?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Oberoi Trident', 'Chhatrapati Shivaji Maharaj Terminus'] RETURN attack.name",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Oberoi Trident', 'Chhatrapati Shivaji Maharaj Terminus'] WITH DISTINCT attack RETURN attack.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and locations of terrorist attacks carried out by both Holger Gerlach and Uwe Böhnhardt?",
+    "before": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Holger Gerlach', 'Uwe Böhnhardt'] RETURN ta.name, ta.locations",
+    "after": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Holger Gerlach', 'Uwe Böhnhardt'] WITH DISTINCT ta RETURN ta.name, ta.locations",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 1442,
+  "EX_before": 29.4,
+  "EX_after": 35.37,
+  "changed": 278,
+  "changed_was_correct": 18.0,
+  "rescued": 86,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names and dates of terrorist attacks that targeted both Leopold Cafe and Nariman House?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Leopold Cafe', 'Nariman House'] RETURN attack.name, attack.date",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Leopold Cafe', 'Nariman House'] WITH DISTINCT attack RETURN attack.name, attack.date",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks that used either a shoulder-fired missile or a rocket-propelled grenade?",
+    "before": "MATCH (attack:TerroristAttack)-[:employs]->(weapon:Weapon) WHERE weapon.name IN ['shoulder-fired missile', 'rocket-propelled grenade'] RETURN attack.name",
+    "after": "MATCH (attack:TerroristAttack)-[:employs]->(weapon:Weapon) WHERE weapon.name IN ['shoulder-fired missile', 'rocket-propelled grenade'] WITH DISTINCT attack RETURN attack.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and locations of terrorist attacks that targeted both The Tropical Inn Hotel and The Kingsbury?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['The Tropical Inn Hotel', 'The Kingsbury'] RETURN attack.name, attack.locations",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['The Tropical Inn Hotel', 'The Kingsbury'] WITH DISTINCT attack RETURN attack.name, attack.locations",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks carried out by either Muhammadsobir Fayzov or Dalerjon Mirzoev?",
+    "before": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Muhammadsobir Fayzov', 'Dalerjon Mirzoev'] RETURN ta.name",
+    "after": "MATCH (ta:TerroristAttack)-[:perpetratedBy]->(t:Terrorist) WHERE t.name IN ['Muhammadsobir Fayzov', 'Dalerjon Mirzoev'] WITH DISTINCT ta RETURN ta.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and locations of terrorist attacks carried out by Khairi Alqam in Israel?",
+    "before": "MATCH (t:Terrorist {name: 'Khairi Alqam'})-[:perpetratedBy]->(aa:TerroristAttack)-[:occursIn]->(c:Country {name: 'Israel'}) RETURN aa.name, aa.locations",
+    "after": "MATCH (t:Terrorist {name: 'Khairi Alqam'})<-[:perpetratedBy]-(aa:TerroristAttack)-[:occursIn]->(c:Country {name: 'Israel'}) RETURN aa.name, aa.locations",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of terrorist attacks that targeted both the Oberoi Trident and the Chhatrapati Shivaji Maharaj Terminus?",
+    "before": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Oberoi Trident', 'Chhatrapati Shivaji Maharaj Terminus'] RETURN attack.name",
+    "after": "MATCH (attack:TerroristAttack)-[:targets]->(target:Target) WHERE target.name IN ['Oberoi Trident', 'Chhatrapati Shivaji Maharaj Terminus'] WITH DISTINCT attack RETURN attack.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}

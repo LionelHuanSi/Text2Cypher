@@ -1,0 +1,132 @@
+{
+ "c5": {
+  "n": 2971,
+  "EX_before": 24.23,
+  "EX_after": 25.48,
+  "changed": 499,
+  "changed_was_correct": 42.0,
+  "rescued": 37,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "Who are the artists of sculptures exhibited at the Museum of Fine Arts, Budapest?",
+    "before": "MATCH (s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum of Fine Arts, Budapest'})-[:displayedAt]-(s2:Sculpture), (s2)-[:createdBy]->(p:Person) RETURN p.name",
+    "after": "MATCH (s:Sculpture)-[:displayedAt]->(m:Museum {name: 'Museum of Fine Arts, Budapest'})-[:displayedAt]-(s2:Sculpture), (s2)-[:createdBy]->(p:Person) WITH DISTINCT p RETURN p.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of sculptures linked to either conceptual art or avant-garde movements?",
+    "before": "MATCH (s:Sculpture)-[:associatedWith]->(am:ArtMovement) WHERE am.name IN ['conceptual art', 'avant-garde'] RETURN s.name",
+    "after": "MATCH (s:Sculpture)-[:associatedWith]->(am:ArtMovement) WHERE am.name IN ['conceptual art', 'avant-garde'] WITH DISTINCT s RETURN s.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the genres of paintings that are exhibited at Museum Dom João VI?",
+    "before": "MATCH (p:Painting)-[:hasGenre]->(g:Genre), (p)-[:displayedAt]->(m:Museum) WHERE m.name = 'Museum Dom João VI' RETURN g.name",
+    "after": "MATCH (p:Painting)-[:hasGenre]->(g:Genre), (p)-[:displayedAt]->(m:Museum) WHERE m.name = 'Museum Dom João VI' WITH DISTINCT g RETURN g.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of sculptures that belong to either the Italian design or conceptual art genres?",
+    "before": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE g.name IN ['Italian design', 'conceptual art'] RETURN s.name",
+    "after": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre) WHERE g.name IN ['Italian design', 'conceptual art'] WITH DISTINCT s RETURN s.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and end years of art movements associated with sculptures?",
+    "before": "MATCH (s:Sculpture)-[:associatedWith]->(am:ArtMovement) RETURN am.name, am.end_year",
+    "after": "MATCH (s:Sculpture)-[:associatedWith]->(am:ArtMovement) WITH DISTINCT am RETURN am.name, am.end_year",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the genres of paintings created by Georges Braque?",
+    "before": "MATCH (p:Painting)-[:hasGenre]->(g:Genre), (p)-[:createdBy]->(person:Person {name: 'Georges Braque'}) RETURN g.name",
+    "after": "MATCH (p:Painting)-[:hasGenre]->(g:Genre), (p)-[:createdBy]->(person:Person {name: 'Georges Braque'}) WITH DISTINCT g RETURN g.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "all": {
+  "n": 2971,
+  "EX_before": 24.23,
+  "EX_after": 28.88,
+  "changed": 703,
+  "changed_was_correct": 43.0,
+  "rescued": 138,
+  "broken": 0,
+  "examples": [
+   {
+    "question": "What are the names of sculptures that share a genre with the painting St. Francis Venerating the Crucifix, listed from the earliest to the latest creation year?",
+    "before": "MATCH (p:Painting {name: 'St. Francis Venerating the Crucifix'})-[:hasGenre]->(g:Genre)-[:hasGenre]->(s:Sculpture) RETURN s.name ORDER BY s.creation_year ASC",
+    "after": "MATCH (p:Painting {name: 'St. Francis Venerating the Crucifix'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(s:Sculpture) WITH DISTINCT s RETURN s.name ORDER BY s.creation_year ASC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of paintings exhibited at the same museum as Portrait of an Officer in Armour?",
+    "before": "MATCH (p:Painting {name: 'Portrait of an Officer in Armour'})-[:displayedAt]->(m:Museum)-[:displayedAt]->(otherP:Painting) RETURN otherP.name",
+    "after": "MATCH (p:Painting {name: 'Portrait of an Officer in Armour'})-[:displayedAt]->(m:Museum)<-[:displayedAt]-(otherP:Painting) RETURN otherP.name",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of sculptures that share a genre with the Statue of The Risen Christ, listed from the most recently created to the oldest?",
+    "before": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre)-[:hasGenre]->(s2:Sculpture) WHERE s.name = 'Statue of The Risen Christ' RETURN s2.name ORDER BY s2.creation_year DESC",
+    "after": "MATCH (s:Sculpture)-[:hasGenre]->(g:Genre)<-[:hasGenre]-(s2:Sculpture) WHERE s.name = 'Statue of The Risen Christ' WITH DISTINCT s2 RETURN s2.name ORDER BY s2.creation_year DESC",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What is the name of the most recently created sculpture displayed at the same museum as the painting Candlestick and Playing Cards on a Table?",
+    "before": "MATCH (p:Painting {name: 'Candlestick and Playing Cards on a Table'})-[:displayedAt]->(m:Museum)-[:displayedAt]->(s:Sculpture) RETURN s.name ORDER BY s.creation_year DESC LIMIT 1",
+    "after": "MATCH (p:Painting {name: 'Candlestick and Playing Cards on a Table'})-[:displayedAt]->(m:Museum)<-[:displayedAt]-(s:Sculpture) RETURN s.name ORDER BY s.creation_year DESC LIMIT 1",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names and countries of origin of sculptures displayed at the same museum as the painting Candlestick and Playing Cards on a Table?",
+    "before": "MATCH (p:Painting {name: 'Candlestick and Playing Cards on a Table'})-[:displayedAt]->(m:Museum)-[:displayedAt]->(s:Sculpture) RETURN s.name, s.country_of_origin",
+    "after": "MATCH (p:Painting {name: 'Candlestick and Playing Cards on a Table'})-[:displayedAt]->(m:Museum)<-[:displayedAt]-(s:Sculpture) RETURN s.name, s.country_of_origin",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Which countries are the origin of sculptures that are displayed in the same museum as the sculpture named Eve?",
+    "before": "MATCH (s1:Sculpture {name: 'Eve'})-[:displayedAt]->(m:Museum)-[:displayedAt]->(s2:Sculpture) RETURN DISTINCT s2.country_of_origin",
+    "after": "MATCH (s1:Sculpture {name: 'Eve'})-[:displayedAt]->(m:Museum)<-[:displayedAt]-(s2:Sculpture) RETURN DISTINCT s2.country_of_origin",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ }
+}
