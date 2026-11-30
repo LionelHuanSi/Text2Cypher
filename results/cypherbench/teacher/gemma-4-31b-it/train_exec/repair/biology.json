@@ -67,16 +67,34 @@
  "all": {
   "n": 2288,
   "EX_before": 66.78,
-  "EX_after": 68.97,
-  "changed": 384,
-  "changed_was_correct": 225.0,
-  "rescued": 51,
+  "EX_after": 69.49,
+  "changed": 399,
+  "changed_was_correct": 226.0,
+  "rescued": 63,
   "broken": 1,
   "examples": [
+   {
+    "question": "What are the names of all taxa that have Allactaga as a parent, and how many different habitats does each of them inhabit?",
+    "before": "MATCH (t:Taxon)-[:hasParent]->(p:Taxon {name: 'Allactaga'}), (t)-[:inhabits]->(h:Habitat) RETURN t.name, count(DISTINCT h)",
+    "after": "MATCH (t:Taxon)-[:hasParent]->(p:Taxon {name: 'Allactaga'}) OPTIONAL MATCH (t)-[:inhabits]->(h:Habitat) RETURN t.name, count(DISTINCT h)",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
    {
     "question": "What are the names and longest lifespans of taxa that are preyed upon by species with a conservation status of Near Threatened?",
     "before": "MATCH (t1:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus {name: 'Near Threatened'}), (t1)-[:feedsOn]->(t2:Taxon) RETURN t2.name, t2.longest_lifespan_years",
     "after": "MATCH (t1:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus {name: 'Near Threatened'}), (t1)-[:feedsOn]->(t2:Taxon) WITH DISTINCT t2 RETURN t2.name, t2.longest_lifespan_years",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "What are the names of all taxa that feed on Odonata, and how many different habitats does each of them inhabit?",
+    "before": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon {name: 'Odonata'}), (t1)-[:inhabits]->(h:Habitat) RETURN t1.name, count(DISTINCT h)",
+    "after": "MATCH (t1:Taxon)-[:feedsOn]->(t2:Taxon {name: 'Odonata'}) OPTIONAL MATCH (t1)-[:inhabits]->(h:Habitat) RETURN t1.name, count(DISTINCT h)",
     "ex": [
      0.0,
      1.0
@@ -104,24 +122,6 @@
     "question": "What are the names of taxa that are preyed upon by taxa with a parent named Nisaetus?",
     "before": "MATCH (p:Taxon)-[:hasParent]->(parent:Taxon {name: 'Nisaetus'}), (p)-[:feedsOn]->(prey:Taxon) RETURN prey.name",
     "after": "MATCH (p:Taxon)-[:hasParent]->(parent:Taxon {name: 'Nisaetus'}), (p)-[:feedsOn]->(prey:Taxon) WITH DISTINCT prey RETURN prey.name",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names and longest lifespans of parents of taxa with a conservation status of Vulnerable?",
-    "before": "MATCH (t:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus {name: 'Vulnerable'}), (t)-[:hasParent]->(p:Taxon) RETURN p.name, p.longest_lifespan_years",
-    "after": "MATCH (t:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus {name: 'Vulnerable'}), (t)-[:hasParent]->(p:Taxon) WITH DISTINCT p RETURN p.name, p.longest_lifespan_years",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names of conservation statuses assigned to either Fimbristylis dichotoma or Corallus hortulanus?",
-    "before": "MATCH (t:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus) WHERE t.name IN ['Fimbristylis dichotoma', 'Corallus hortulanus'] RETURN cs.name",
-    "after": "MATCH (t:Taxon)-[:hasConservationStatus]->(cs:ConservationStatus) WHERE t.name IN ['Fimbristylis dichotoma', 'Corallus hortulanus'] WITH DISTINCT cs RETURN cs.name",
     "ex": [
      0.0,
      1.0

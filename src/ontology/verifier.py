@@ -15,7 +15,7 @@ Mỗi vấn đề (Issue) hoặc SỬA TỰ ĐỘNG được (fix), hoặc sinh 
   O_TIME_EQ        ontology  quan hệ có khoảng thời gian bị so BẰNG trên start/end           viết lại thành lọc khoảng
   O_TIME_OPEN      ontology  lọc end >= Y mà quên "end rỗng = còn hiệu lực"                  thêm OR end IS NULL
   O_TIME_MISSING   ontology  câu hỏi có năm, dùng quan hệ có khoảng thời gian, không lọc     thêm lọc khoảng (khi rõ ràng)
-  O_OPTIONAL       ontology  đếm/gom qua quan hệ KHÔNG bắt buộc trong MATCH bắt buộc         thông báo
+  O_OPTIONAL       ontology  đếm/gom qua quan hệ KHÔNG bắt buộc trong MATCH bắt buộc         chuyển sang OPTIONAL MATCH
   O_SEMANTIC_DIR   ontology  quan hệ nối cùng kiểu (A)-[R]->(A): hướng theo nghĩa Wikidata   thông báo
   O_CARDINALITY    ontology  (C5) RETURN không DISTINCT/gộp, mẫu đi qua quan hệ "nhiều" tới    thêm DISTINCT
                              nút không trả về, không cố định -> kết quả lặp dòng
@@ -293,6 +293,58 @@ def schema_issues(q, onto):
     return out
 
 
+def _optionalize(q, rel_span, x_var, rel_var):
+    """Sửa C4: chuyển mẫu một bước (g)-[:R]->(x) từ MATCH bắt buộc sang OPTIONAL MATCH, để thực thể g không có
+    quan hệ R vẫn được giữ (đếm = 0). Chỉ sửa khi an toàn:
+      - mẫu là một phần tử riêng (cách nhau bằng dấu phẩy) của MATCH, chỉ gồm đúng một quan hệ;
+      - x và biến quan hệ không được dùng ở phần tử khác của MATCH đó hay ở WHERE ngay sau nó;
+      - nếu MATCH chỉ có mẫu này: không phải MATCH đầu tiên và không có WHERE theo sau.
+    Không an toàn thì trả nguyên câu."""
+    m_q = mask_strings(q)
+    marks = [(m.start(), m.end(), re.sub(r"\s+", " ", m.group(1).upper())) for m in CLAUSE.finditer(m_q)]
+    idx = next((i for i, (s0, e0, nm) in enumerate(marks) if e0 <= rel_span[0] and
+                (i + 1 == len(marks) or marks[i + 1][0] > rel_span[0])), None)
+    if idx is None or marks[idx][2] != "MATCH":
+        return q
+    s0, e0, _ = marks[idx]
+    b_end = marks[idx + 1][0] if idx + 1 < len(marks) else len(q)
+    where = None
+    if idx + 1 < len(marks) and marks[idx + 1][2] == "WHERE":
+        where = (marks[idx + 1][1], marks[idx + 2][0] if idx + 2 < len(marks) else len(q))
+    pieces, depth, st = [], 0, e0
+    for i in range(e0, b_end):
+        ch = m_q[i]
+        depth += ch in "([{"
+        depth -= ch in ")]}"
+        if ch == "," and depth == 0:
+            pieces.append((st, i))
+            st = i + 1
+    pieces.append((st, b_end))
+    k = next((j for j, (a, b) in enumerate(pieces) if a <= rel_span[0] < b), None)
+    if k is None:
+        return q
+    a, b = pieces[k]
+    if m_q[a:b].count("[") != 1:
+        return q
+    names = [v for v in (x_var, rel_var) if v]
+    others = "".join(m_q[pa:pb] for j, (pa, pb) in enumerate(pieces) if j != k) + (m_q[where[0]:where[1]] if where else "")
+    if not x_var or any(re.search(rf"\b{re.escape(v)}\b", others) for v in names):
+        return q
+    if any(re.search(rf"\b{re.escape(v)}\b", m_q[:s0]) for v in names):
+        return q
+    piece = q[a:b].strip()
+    if len(pieces) == 1:
+        if where or not any(nm == "MATCH" for _, _, nm in marks[:idx]):
+            return q
+        return q[:s0] + "OPTIONAL " + q[s0:]
+    ins = where[1] if where else b_end
+    cut_a, cut_b = (pieces[k - 1][1], b) if k > 0 else (a, pieces[k + 1][0])
+    new = q[:ins].rstrip() + " OPTIONAL MATCH " + piece + " " + q[ins:].lstrip()
+    # bỏ mẫu (và dấu phẩy) khỏi MATCH; vị trí cắt nằm trước ins nên không bị lệch
+    new = new[:cut_a] + " " + new[cut_b:]
+    return re.sub(r"\s{2,}", " ", new).strip()
+
+
 def ontology_issues(q, question, onto):
     hops, var_label, m_q = parse(q)
     out = []
@@ -414,6 +466,7 @@ def ontology_issues(q, question, onto):
                     g_label = r.subj if g_is_subj else r.obj
                     out.append(Issue(
                         "O_OPTIONAL", "ontology", f"{t} optional for {g_label} ({100 * part:.1f}%)",
+                        fix=lambda qq, h=h, x_var=x_var: _optionalize(qq, h.rel_span, x_var, h.rel_var),
                         message=(f"Relationship (:{r.subj})-[:{t}]->(:{r.obj}) is optional for :{g_label}: only "
                                  f"{100 * part:.1f}% of {g_label} nodes have it. The query counts/aggregates over it "
                                  f"inside a required MATCH, so every {g_label} without it is dropped. If the question "

@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from ontology.verifier import AGG, Ontology, _final_return, parse, time_intent  # noqa: E402
+from ontology.verifier import AGG, NODE, STR, YEAR, Ontology, _final_return, mask_strings, parse, time_intent  # noqa: E402
 
 
 def _pct(x):
@@ -87,6 +87,35 @@ def _resolve(h, t, onto):
     return both, ("undirected" if both else "not in ontology")
 
 
+def entities_line(cypher, var_label):
+    """Nhãn nút và giá trị cố định dùng trong câu (chép nguyên văn), để Student neo đúng nhãn và tên thực thể."""
+    m_q = mask_strings(cypher)
+    out, seen = [], set()
+    for m in NODE.finditer(m_q):
+        v, lab, props = m.group("nv"), m.group("nl") or var_label.get(m.group("nv")), m.group("nm")
+        if not lab:
+            continue
+        txt = lab + (" " + cypher[m.start("nm"):m.end("nm")] if props else "")
+        if txt not in seen:
+            seen.add(txt)
+            out.append(txt)
+    for m in re.finditer(r"\b([A-Za-z_]\w*)\.(\w+)\s*(=|IN)\s*('(?:[^']*)'|\[[^\]]*\])", m_q):
+        v, prop, op = m.group(1), m.group(2), m.group(3)
+        lab = var_label.get(v)
+        if lab:
+            val = cypher[m.start(4):m.end(4)]
+            out.append(f"{lab}.{prop} {op} {val}")
+    labels_only = [x for x in out if " " not in x and "." not in x]
+    anchored = [x for x in out if x not in labels_only]
+    return "; ".join(anchored + [x for x in labels_only if not any(a.startswith(x + " ") or a.startswith(x + ".") for a in anchored)])
+
+
+def _question_years(question, cypher):
+    """Năm trong câu hỏi mà KHÔNG nằm trong tên riêng (chuỗi hằng của câu truy vấn)."""
+    lits = " ".join(STR.findall(cypher))
+    return [y for y in YEAR.findall(question) if y not in lits]
+
+
 def make_plan(cypher, question, onto, mode="onto"):
     """Kế hoạch nhiều dòng cho câu `cypher`. `onto` là Ontology thật (onto, plain) hoặc Ontology(placebo=True)."""
     hops, var_label, m_q = parse(cypher)
@@ -109,10 +138,30 @@ def make_plan(cypher, question, onto, mode="onto"):
                     lines.append(f"- (:{r.subj})-[:{t}]->(:{r.obj}){opt}")
                 else:
                     lines.append(f"- (:{r.subj})-[:{t}]->(:{r.obj}), written {how}: {rel_facts(r)}{opt}")
-    plan = ["Plan:", "Relations:"] + (lines or ["- none (single entity type)"])
+    plan = ["Plan:", "Entities: " + (entities_line(cypher, var_label) or "none"), "Relations:"] + (
+        lines or ["- none (single entity type)"])
+    # C4: quyết định OPTIONAL MATCH, nêu rõ (kế hoạch v2, 30/11/2026)
+    opts = []
+    for h in hops:
+        if h.clause != "OPTIONAL MATCH":
+            continue
+        for t in h.rel_types:
+            rs, _ = _resolve(h, t, onto)
+            for r in rs:
+                g = r.subj if (h.a_lab == r.subj and h.a_var) else r.obj
+                part = r.subj_part if g == r.subj else r.obj_part
+                item = f"(:{r.subj})-[:{t}]->(:{r.obj})" + ("" if mode == "plain" else
+                                                            f", keep every {g} (only {_pct(part)} of {g} have it)")
+                if item not in opts:
+                    opts.append(item)
+    plan.append("Optional: " + ("OPTIONAL MATCH " + "; ".join(opts) if opts else "none"))
     # 2. Thời gian (C3): ý định của câu hỏi và điều kiện lọc mà câu truy vấn dùng (giữ nguyên AND/OR của WHERE)
+    ti = time_intent(question)
+    if ti == "year" and not _question_years(question, cypher):
+        q_wo = YEAR.sub("", question)
+        ti = time_intent(q_wo)
     intent = {"year": "a specific year", "current": "current state", "any": "any time (no filter)"}.get(
-        time_intent(question), "no time condition")
+        ti, "no time condition")
     TIME = r"\b[A-Za-z_]\w*\.(?:start_\w+|end_\w+|\w*year\w*|\w*date\w*)\b"
     wheres = []
     for m in re.finditer(r"\bWHERE\b(.*?)(?=\b(?:OPTIONAL\s+MATCH|MATCH|WITH|RETURN|UNION|ORDER\s+BY)\b|$)", m_q, re.I | re.S):

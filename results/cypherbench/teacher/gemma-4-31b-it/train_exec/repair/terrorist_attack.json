@@ -67,12 +67,30 @@
  "all": {
   "n": 1442,
   "EX_before": 87.45,
-  "EX_after": 88.9,
-  "changed": 119,
+  "EX_after": 91.33,
+  "changed": 157,
   "changed_was_correct": 96.0,
-  "rescued": 21,
+  "rescued": 56,
   "broken": 0,
   "examples": [
+   {
+    "question": "What are the names of all terrorist attacks that took place in Germany, and how many terrorists were involved in each?",
+    "before": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country {name: 'Germany'}), (a)-[:perpetratedBy]->(t:Terrorist) RETURN a.name, count(t)",
+    "after": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country {name: 'Germany'}) OPTIONAL MATCH (a)-[:perpetratedBy]->(t:Terrorist) RETURN a.name, count(t)",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Provide the names of all terrorist attacks that used an improvised explosive device, along with the number of targets for each attack.",
+    "before": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon {name: 'improvised explosive device'}) MATCH (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "after": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon {name: 'improvised explosive device'}) OPTIONAL MATCH (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
    {
     "question": "What are the names of terrorist attacks that targeted the same target as United Airlines Flight 93?",
     "before": "MATCH (a1:TerroristAttack {name: 'United Airlines Flight 93'})-[:targets]->(t:Target)<-[:targets]-(a2:TerroristAttack) RETURN a2.name",
@@ -83,45 +101,27 @@
     ]
    },
    {
+    "question": "Provide the names of all terrorist attacks that took place in Turkey, along with the number of targets for each attack.",
+    "before": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country {name: 'Turkey'}) MATCH (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "after": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country {name: 'Turkey'}) OPTIONAL MATCH (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "question": "Provide the names of all terrorist attacks that used a pipe bomb, along with the number of targets for each attack.",
+    "before": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon {name: 'pipe bomb'}), (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "after": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon {name: 'pipe bomb'}) OPTIONAL MATCH (a)-[:targets]->(t:Target) RETURN a.name, count(t)",
+    "ex": [
+     0.0,
+     1.0
+    ]
+   },
+   {
     "question": "Who are the terrorists involved in attacks using car bombs, and where were they born?",
     "before": "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerroristAttack)-[:employs]->(w:Weapon {name: 'car bomb'}) RETURN t.name, t.place_of_birth",
     "after": "MATCH (t:Terrorist)<-[:perpetratedBy]-(a:TerroristAttack)-[:employs]->(w:Weapon {name: 'car bomb'}) WITH DISTINCT t RETURN t.name, t.place_of_birth",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names of weapons used in either the 2022 Mersin attack or the 2022 Istanbul bombing?",
-    "before": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon) WHERE a.name IN ['2022 Mersin attack', '2022 Istanbul bombing'] RETURN w.name",
-    "after": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon) WHERE a.name IN ['2022 Mersin attack', '2022 Istanbul bombing'] WITH DISTINCT w RETURN w.name",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names of weapons used in either the Goldenberg restaurant attack or the Lod Airport massacre?",
-    "before": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon) WHERE a.name IN ['Goldenberg restaurant attack', 'Lod Airport massacre'] RETURN w.name",
-    "after": "MATCH (a:TerroristAttack)-[:employs]->(w:Weapon) WHERE a.name IN ['Goldenberg restaurant attack', 'Lod Airport massacre'] WITH DISTINCT w RETURN w.name",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names of the targets of either the 2011 Alexandria bombing or the 2017 Palm Sunday church bombings?",
-    "before": "MATCH (t:Target)<-[:targets]-(a:TerroristAttack) WHERE a.name IN ['2011 Alexandria bombing', '2017 Palm Sunday church bombings'] RETURN t.name",
-    "after": "MATCH (t:Target)<-[:targets]-(a:TerroristAttack) WHERE a.name IN ['2011 Alexandria bombing', '2017 Palm Sunday church bombings'] WITH DISTINCT t RETURN t.name",
-    "ex": [
-     0.0,
-     1.0
-    ]
-   },
-   {
-    "question": "What are the names of countries where either the Patt Junction bus bombing or the Savoy Hotel Attack took place?",
-    "before": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country) WHERE a.name IN ['Patt Junction bus bombing', 'Savoy Hotel Attack'] RETURN c.name",
-    "after": "MATCH (a:TerroristAttack)-[:occursIn]->(c:Country) WHERE a.name IN ['Patt Junction bus bombing', 'Savoy Hotel Attack'] WITH DISTINCT c RETURN c.name",
     "ex": [
      0.0,
      1.0

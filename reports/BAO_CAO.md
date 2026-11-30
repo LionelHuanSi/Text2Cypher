@@ -1226,6 +1226,105 @@ Tiêu chí đọc kết quả (đặt trước khi chạy):
 - S-onto-plan hơn S-exec trên dev, có ý nghĩa thống kê (McNemar, bootstrap ghép cặp): làm đủ 4 nhánh;
 - không hơn: xem lại thiết kế kế hoạch trước khi tốn thêm GPU.
 
+### 3.14 Kết quả chạy thử, nhánh S-exec (30/11/2026)
+
+**Cấu hình:**
+- GPU A40 48 GB trên RunPod;
+- train 240 bước (2 epoch), 6.810 giây, khoảng 1.150 token/giây;
+- loss cuối 0,0065.
+
+**Kết quả trên dev terrorist_attack** (1.442 câu, đồ thị không có trong dữ liệu train; mọi câu trả lời có dòng Cypher):
+
+| Mô hình | EX dev |
+|---|---:|
+| Student chưa train (Qwen3-4B) | 29,40 |
+| **S-exec** (SFT trên 5.805 câu Teacher đã lọc và sửa bằng ontology) | **79,82** |
+| S-exec, sau đó sửa bằng ontology lúc chạy (chỉ C5) | 80,72 |
+| **S-exec, sau đó sửa bằng ontology lúc chạy (C1–C5)** | **87,79** |
+| Teacher Gemma 4 31B | 87,45 |
+
+Khi sửa bằng ontology lúc chạy (C1–C5):
+- sửa 182 câu: 115 câu sai thành đúng, 0 câu đúng thành sai;
+- luật chiều quan hệ (C1) áp lên 123 câu, luật bản số (C5) áp lên 68 câu.
+
+Diễn giải:
+- Sau SFT, Student vẫn hay viết ngược chiều quan hệ trên đồ thị chưa thấy. Đây đúng là chỗ kế hoạch theo ontology nhắm tới.
+- Student 4B cộng ontology lúc chạy ngang Teacher 31B trên dev.
+
+Lỗi còn lại của S-exec (291 câu sai), theo loại:
+
+| Loại lỗi | Số câu |
+|---|---:|
+| Kết quả rỗng | 191 |
+| Lỗi chạy | 27 |
+| Khác | 27 |
+| Đúng tập nhưng lặp dòng | 20 |
+| Sai số cột | 17 |
+| Tập con | 5 |
+| Tập cha | 4 |
+
+Chưa kết luận về kế hoạch theo ontology; chờ nhánh S-onto-plan.
+
+### 3.15 Kết quả chạy thử, nhánh S-onto-plan, và các sửa đổi (30/11/2026)
+
+**Cấu hình:**
+- train 385 bước, 11.105 giây trên A40; loss cuối 0,012;
+- 1.442/1.442 câu trả lời đúng khuôn "Plan … Cypher";
+- adapter của cả hai nhánh lưu ở HuggingFace, repo riêng tư `t2c-pilot-adapters`.
+
+**So ghép cặp trên dev** (`src/pilot_compare.py`; sửa lúc chạy dùng bộ kiểm có luật C4 sửa được, xem dưới):
+
+| | S-exec | S-onto-plan | Khác biệt (CI 95%) | Thắng / thua | McNemar p |
+|---|---:|---:|---|---|---:|
+| EX, không sửa | 79,82 | 80,65 | +0,83 [−1,18; 2,91] | 119 / 107 | 0,46 |
+| EX, sửa bằng ontology lúc chạy | 88,07 | 86,75 | −1,32 [−2,98; 0,35] | 64 / 83 | 0,14 |
+
+Kết quả: chưa có khác biệt có ý nghĩa thống kê.
+
+**Kế hoạch theo ontology làm đúng phần nó nhắm tới.** Số câu vi phạm ontology giảm từ 209 xuống 111:
+
+| Loại | S-exec | S-onto-plan |
+|---|---:|---:|
+| Sai chiều quan hệ (C1) | 123 | 32 |
+| Lỗi chạy | 27 | 8 |
+
+**Nhưng kế hoạch v1 gây ra hai lỗi mới.** Phân tích 107 câu mà S-onto-plan thua:
+1. **Bỏ mất OPTIONAL MATCH** ở câu "liệt kê X và đếm Y của mỗi X": 38 câu (loại lỗi tập con tăng từ 5 lên 46). Kế hoạch v1 chỉ đánh dấu OPTIONAL khi câu dùng nó, không nêu thành một quyết định.
+2. **Chép sai tên thực thể hoặc nhãn**: ví dụ "Nice attack 2016" thay cho "2016 Nice attack", lọc theo ngày thay cho tên, `:Person` thay cho `:Terrorist`. Câu rỗng tăng ở các câu này. Kế hoạch v1 không ghi lại giá trị cố định.
+
+**Sửa đổi đã làm** (miễn phí, trên máy):
+
+a) Luật C4 (O_OPTIONAL) nay **sửa tự động**: chuyển mẫu một bước sang OPTIONAL MATCH, chỉ khi an toàn.
+- Gold: 0/10.882 câu bị báo.
+- Trên Teacher (8.529 câu): sửa thêm câu đúng, không làm hỏng câu đúng nào mới.
+
+Bảng 3.12 cập nhật với bộ kiểm mới (`all`):
+
+| Nguồn | EX trước | EX sau | Câu đúng thành sai |
+|---|---:|---:|---:|
+| Teacher, soccer | 65,75 | 74,95 | 8 |
+| Teacher, art | 61,66 | 67,59 | 0 |
+| Teacher, biology | 66,78 | 69,49 | 1 |
+| Teacher, terrorist_attack (dev) | 87,45 | **91,33** | 0 |
+| Teacher, tổng (8.529 câu) | 68,27 | **73,69** | 9 |
+
+b) **Kế hoạch v2** (`src/onto_plan.py`) thêm hai dòng:
+- `Entities`: nhãn và giá trị cố định chép nguyên văn từ câu;
+- `Optional`: quyết định OPTIONAL MATCH; bản `onto` kèm tỷ lệ tham gia.
+
+Năm nằm trong tên riêng (ví dụ "1993 World Trade Center bombing") không còn bị hiểu là câu hỏi theo năm.
+
+Dữ liệu dựng lại: 5.805 câu, ontology sửa 1.245 câu. Độ dài đích:
+
+| Nhánh | Token |
+|---|---:|
+| exec | 46 |
+| plain_plan | 100 |
+| onto_plan | 160 |
+| placebo_plan | 160 |
+
+**Việc tiếp theo (đề xuất):** train lại S-onto-plan với kế hoạch v2, khoảng 3,2 giờ trên A40, khoảng 1,9 USD. So với S-exec hiện có; dữ liệu exec chỉ khác 38 câu nhờ luật C4. Bản chạy đủ sẽ train lại mọi nhánh trên cùng một bộ dữ liệu cuối.
+
 ---
 
 ## 4. Nhật ký quyết định

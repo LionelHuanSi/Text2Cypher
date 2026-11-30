@@ -67,10 +67,10 @@
  "all": {
   "n": 2971,
   "EX_before": 61.66,
-  "EX_after": 67.45,
-  "changed": 395,
-  "changed_was_correct": 154.0,
-  "rescued": 172,
+  "EX_after": 67.59,
+  "changed": 409,
+  "changed_was_correct": 157.0,
+  "rescued": 176,
   "broken": 0,
   "examples": [
    {
