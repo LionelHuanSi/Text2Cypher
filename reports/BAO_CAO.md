@@ -1325,6 +1325,97 @@ Dữ liệu dựng lại: 5.805 câu, ontology sửa 1.245 câu. Độ dài đí
 
 **Việc tiếp theo (đề xuất):** train lại S-onto-plan với kế hoạch v2, khoảng 3,2 giờ trên A40, khoảng 1,9 USD. So với S-exec hiện có; dữ liệu exec chỉ khác 38 câu nhờ luật C4. Bản chạy đủ sẽ train lại mọi nhánh trên cùng một bộ dữ liệu cuối.
 
+### 3.16 Kế hoạch v2: không tốt hơn; đánh giá lại hướng "kế hoạch theo ontology" (01/12/2026)
+
+**Cấu hình S-onto-plan v2:**
+- 394 bước, 10.178 giây trên A40, loss cuối 0,004;
+- `--micro_tokens 4096` vì kế hoạch dài hơn làm thiếu bộ nhớ ở 8192; số token mỗi bước cập nhật không đổi.
+
+**Kết quả trên dev** (so ghép cặp với S-exec):
+
+| Nhánh | EX, không sửa | EX, sửa bằng ontology lúc chạy | Khác S-exec (sửa) | McNemar p |
+|---|---:|---:|---|---:|
+| S-exec | 79,82 | **88,07** | | |
+| S-onto-plan v1 | 80,65 | 86,75 | −1,32 [−2,98; 0,35] | 0,14 |
+| S-onto-plan v2 | 79,13 | 83,22 | −4,85 [−6,80; −2,91] | 9,5e-7 |
+
+**Nguyên nhân chính: câu Cypher không khớp với kế hoạch của chính Student.**
+- 73 câu dùng nhãn không có trong kế hoạch; 64 câu trong số đó sai.
+- 111 câu thêm một bước thừa `(:Target)<-[:targets]-` mà kế hoạch không có:
+
+| Nhánh | Câu có bước này | Trong đó sai |
+|---|---:|---:|
+| S-exec | 72 | 10 |
+| S-onto-plan v1 | 68 | 22 |
+| S-onto-plan v2 | 111 | 42 |
+
+- Dòng `Entities` của v2 đôi khi gán sai nhãn, ví dụ `Target {name: 'Collierville Kroger shooting'}` hay `Event {...}`, rồi câu Cypher làm theo nhãn sai đó.
+
+**Đánh giá:**
+- Hai lần thử (v1, v2) đều không hơn S-exec, đúng với cảnh báo đã nêu: Giai đoạn 1 (ontology trong prompt: 0 tác dụng) và Li và cộng sự 2025.
+- Kế hoạch giúp giảm lỗi chiều quan hệ ở v1, nhưng sinh lỗi mới vì Student nhỏ không giữ được độ khớp giữa kế hoạch dài và câu truy vấn.
+- Ngược lại, hai chặng ontology còn lại cho kết quả rõ và ổn định:
+  - **chặng dữ liệu:** dữ liệu Teacher từ 68,27 lên 73,69, không cần gold;
+  - **chặng chạy:** S-exec từ 79,82 lên 88,07, không câu đúng nào bị hỏng; Student 4B ngang Teacher 31B (87,45).
+
+**Đề xuất (đang thảo luận, chưa chốt):** dừng hướng kế hoạch theo ontology làm đóng góp chính. Khung còn 3 chặng:
+1. sửa dữ liệu bằng ontology;
+2. DPO với câu xấu vi phạm ontology (thay cho kế hoạch, nhắm vào 123 câu sai chiều còn lại của S-exec);
+3. sửa bằng ontology lúc chạy.
+
+Bằng chứng cần thêm:
+- S-exec train trên dữ liệu chưa sửa (tách tác dụng chặng 1);
+- ontology placebo cho chặng 3 (tách tầng schema C1–C2 với tầng ngữ nghĩa C3–C5);
+- ablation từng luật;
+- DPO.
+
+Kết quả kế hoạch v1 và v2 vẫn giữ trong bài như một kết quả âm có phân tích nguyên nhân.
+
+### 3.17 Ablation bước sửa bằng ontology và ontology placebo (01/12/2026)
+
+`src/repair_ablation.py`. Mỗi cấu hình chỉ cho các luật sửa của một số ràng buộc hoạt động.
+- Ánh xạ ràng buộc sang luật:
+  - C1: S_DIRECTION;
+  - C2: S_REL_TYPE;
+  - C3: các luật O_TIME;
+  - C4: O_OPTIONAL;
+  - C5: O_CARDINALITY.
+- Placebo: dữ kiện ontology bị xáo giữa các quan hệ, schema giữ nguyên.
+- Ký hiệu trong ngoặc: (sai thành đúng / đúng thành sai).
+
+| Cấu hình | S-exec, dev | Teacher, dev | Teacher, soccer | Teacher, art | Teacher, biology | Teacher, tổng 8.529 câu |
+|---|---|---|---|---|---|---|
+| Không sửa | 79,82 | 87,45 | 65,75 | 61,66 | 66,78 | 68,27 |
+| Chỉ C1 | **86,89** (102/0) | 87,45 | 65,75 | 61,66 | 66,78 | 68,27 |
+| Chỉ C2 | 79,82 | 87,45 | 65,75 | 61,66 | 66,78 | 68,27 |
+| Chỉ C3 | 79,82 | 87,45 | 66,74 (26/8) | 61,66 | 66,78 | 68,48 (26/8) |
+| Chỉ C4 | 80,10 (4/0) | 89,88 (35/0) | 65,97 (4/0) | 61,80 (4/0) | 67,31 (12/0) | 68,92 (55/0) |
+| Chỉ C5 | 80,72 (13/0) | 88,90 (21/0) | 74,07 (152/0) | 67,45 (172/0) | 68,97 (51/1) | **72,90** (396/1) |
+| Tất cả trừ C1 | 81,00 | 91,33 | 74,95 | 67,59 | 69,49 | 73,69 |
+| Tất cả trừ C3 | 88,07 | 91,33 | 74,29 | 67,59 | 69,49 | 73,55 |
+| Tất cả trừ C4 | 87,79 | 88,90 | 74,73 | 67,45 | 68,97 | 73,04 |
+| Tất cả trừ C5 | 87,17 | 89,88 | 66,96 | 61,80 | 67,31 | 69,13 |
+| **Tất cả** | **88,07** (119/0) | **91,33** (56/0) | 74,95 (176/8) | 67,59 (176/0) | 69,49 (63/1) | **73,69** (471/9) |
+| Placebo, tất cả | 87,73 (114/0) | 89,53 (30/0) | 69,91 (87/11) | 67,35 (169/0) | 69,45 (62/1) | 72,21 (348/12) |
+| Placebo, chỉ C3 | 79,82 | 87,45 | 65,15 (0/11) | 61,66 | 66,78 | 68,14 (0/11) |
+| Placebo, chỉ C4 | 79,82 | 88,77 (19/0) | 65,97 | 61,80 | 67,31 | 68,73 (39/0) |
+| Placebo, chỉ C5 | 80,65 (12/0) | 88,21 (11/0) | 70,30 (83/0) | 67,22 (165/0) | 68,92 (50/1) | 71,88 (309/1) |
+
+**Diễn giải:**
+1. **Hai nguồn có lỗi khác nhau, nên cần các ràng buộc khác nhau.**
+   - Student: phần tăng gần hết từ C1 (chiều quan hệ, tầng schema): +7,07 trên +8,25.
+   - Teacher: C1 không đóng góp (Teacher không sai chiều). Phần tăng chủ yếu từ C5 (bản số, tầng ontology): +4,63 trên +5,42. Ngoài ra C4 (+2,43 trên dev) và C3 (+0,99 trên soccer, có 8 câu bị hỏng).
+2. **Placebo làm giảm phần tăng ở tầng ontology, nhưng không làm mất hết.**
+   - Teacher tổng: +5,42 với ontology thật, +3,94 với placebo. Số câu được cứu giảm từ 471 xuống 348; số câu bị hỏng tăng từ 9 lên 12.
+   - C3 phụ thuộc hoàn toàn vào dữ kiện đúng: với placebo, không cứu được câu nào và làm hỏng 11 câu.
+   - C4 với placebo còn cứu 39 trên 55 câu.
+   - C5 với placebo vẫn còn phần lớn tác dụng: 309 trên 396 câu. Lý do: phần lớn quan hệ có bản số "nhiều", nên xáo vẫn giữ "nhiều" ở đa số quan hệ. Placebo này yếu với C5. Cần thêm một placebo đảo ngược bản số (một thành nhiều) để kiểm chặt hơn.
+   - Với Student, placebo gần như không đổi kết quả (88,07 so với 87,73), vì phần tăng nằm ở C1, mà C1 thuộc schema nên không bị xáo.
+3. **Hệ quả cho cách viết bài:** phải nói rõ hai tầng.
+   - Với Student, ràng buộc tầng schema (C1) đóng góp chính lúc chạy.
+   - Với dữ liệu Teacher, ràng buộc tầng ontology (C5, C4, C3) đóng góp chính.
+   - Không được trình bày toàn bộ +8,25 của Student là nhờ tri thức ontology ngữ nghĩa.
+
 ---
 
 ## 4. Nhật ký quyết định

@@ -60,6 +60,36 @@
     "same_set_dup": 3,
     "subset": 1
    }
+  },
+  "onto_plan_v2": {
+   "EX_raw": 79.13,
+   "EX_fix": 83.22,
+   "with_issue": 177,
+   "issue_codes": {
+    "O_CARDINALITY": 67,
+    "S_DIRECTION": 52,
+    "S_ENDPOINT": 23,
+    "S_UNKNOWN": 22,
+    "O_OPTIONAL": 16
+   },
+   "wrong_cat_raw": {
+    "pred_empty": 203,
+    "other": 44,
+    "subset": 17,
+    "col_count": 17,
+    "error": 10,
+    "same_set_dup": 7,
+    "superset": 3
+   },
+   "wrong_cat_fix": {
+    "pred_empty": 162,
+    "other": 43,
+    "col_count": 17,
+    "error": 10,
+    "same_set_dup": 6,
+    "superset": 3,
+    "subset": 1
+   }
   }
  },
  "onto_plan-exec_ex_raw": {
@@ -81,5 +111,25 @@
   "win": 64,
   "lose": 83,
   "mcnemar_p": 0.13737776624912407
+ },
+ "onto_plan_v2-exec_ex_raw": {
+  "diff": -0.69,
+  "ci95": [
+   -2.77,
+   1.39
+  ],
+  "win": 111,
+  "lose": 121,
+  "mcnemar_p": 0.5546949971025643
+ },
+ "onto_plan_v2-exec_ex_fix": {
+  "diff": -4.85,
+  "ci95": [
+   -6.8,
+   -2.91
+  ],
+  "win": 66,
+  "lose": 136,
+  "mcnemar_p": 9.48404078901558e-07
  }
 }

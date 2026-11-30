@@ -1,0 +1,99 @@
+{
+ "n": 2288,
+ "none": {
+  "EX": 66.78,
+  "changed": 0,
+  "rescued": 0,
+  "broken": 0
+ },
+ "only_C1": {
+  "EX": 66.78,
+  "changed": 0,
+  "rescued": 0,
+  "broken": 0
+ },
+ "only_C2": {
+  "EX": 66.78,
+  "changed": 0,
+  "rescued": 0,
+  "broken": 0
+ },
+ "only_C3": {
+  "EX": 66.78,
+  "changed": 0,
+  "rescued": 0,
+  "broken": 0
+ },
+ "only_C4": {
+  "EX": 67.31,
+  "changed": 15,
+  "rescued": 12,
+  "broken": 0
+ },
+ "only_C5": {
+  "EX": 68.97,
+  "changed": 384,
+  "rescued": 51,
+  "broken": 1
+ },
+ "all_minus_C1": {
+  "EX": 69.49,
+  "changed": 399,
+  "rescued": 63,
+  "broken": 1
+ },
+ "all_minus_C2": {
+  "EX": 69.49,
+  "changed": 399,
+  "rescued": 63,
+  "broken": 1
+ },
+ "all_minus_C3": {
+  "EX": 69.49,
+  "changed": 399,
+  "rescued": 63,
+  "broken": 1
+ },
+ "all_minus_C4": {
+  "EX": 68.97,
+  "changed": 384,
+  "rescued": 51,
+  "broken": 1
+ },
+ "all_minus_C5": {
+  "EX": 67.31,
+  "changed": 15,
+  "rescued": 12,
+  "broken": 0
+ },
+ "all": {
+  "EX": 69.49,
+  "changed": 399,
+  "rescued": 63,
+  "broken": 1
+ },
+ "placebo_all": {
+  "EX": 69.45,
+  "changed": 352,
+  "rescued": 62,
+  "broken": 1
+ },
+ "placebo_only_C3": {
+  "EX": 66.78,
+  "changed": 0,
+  "rescued": 0,
+  "broken": 0
+ },
+ "placebo_only_C4": {
+  "EX": 67.31,
+  "changed": 15,
+  "rescued": 12,
+  "broken": 0
+ },
+ "placebo_only_C5": {
+  "EX": 68.92,
+  "changed": 337,
+  "rescued": 50,
+  "broken": 1
+ }
+}
