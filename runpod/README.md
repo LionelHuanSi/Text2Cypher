@@ -110,3 +110,51 @@ Dùng lại `gen_teacher.py` và `teacher_prompts.jsonl`, chỉ đổi `--model`
 - Chạy thử: `python gen_teacher.py --prompts teacher_prompts.jsonl --model Qwen/Qwen3-4B-Instruct-2507 --out out_student_smoke --tasks C B --n_samples 0 --smoke 5`
 - Chạy đủ: `python gen_teacher.py --prompts teacher_prompts.jsonl --model Qwen/Qwen3-4B-Instruct-2507 --out out_student --tasks C B --n_samples 0 > student.log 2>&1`
 - Kiểm: `wc -l out_student/*.jsonl` phải là C_greedy 1442, B_greedy 7087. Tải về rồi Terminate.
+
+---
+
+# Chạy thử chưng cất: S-exec và S-onto-plan (30/11/2026)
+
+Mục đích: xem kế hoạch theo ontology có giúp Student hơn SFT thường không, trước khi chạy đủ các nhánh.
+Train Qwen3-4B-Instruct-2507 bằng LoRA (rank 64, alpha 128, lr 1e-4, 2 epoch; theo Struct-SQL) trên 5.805 câu train
+đã lọc theo đa số và sửa bằng ontology (src/build_sft_data.py), rồi sinh câu trên dev terrorist_attack (1.442 câu).
+
+## Chuẩn bị trên máy cá nhân (đã làm)
+
+```bash
+.venv-cb/bin/python src/build_sft_data.py
+B=$(mktemp -d) && mkdir -p $B/data_sft/exec $B/data_sft/onto_plan
+cp runpod/{train_student.py,gen_teacher.py,pilot.sh,student_prompts_exec.jsonl,student_prompts_onto_plan.jsonl} $B/
+cp data/sft/exec/train.jsonl $B/data_sft/exec/ && cp data/sft/onto_plan/train.jsonl $B/data_sft/onto_plan/
+tar czf runpod/pilot_bundle.tgz -C $B .
+```
+Chạy thử script train trên máy (Mac, mô hình 1,5B, 24 câu): loss 1,40 xuống 0,30; lưu adapter và mô hình gộp được.
+
+## Trên RunPod
+
+- GPU: 1 GPU từ 24 GB, nên chọn 48 GB (L40S, A6000) hoặc H100 nếu giá hợp lý. Volume 60 GB. Bỏ tích Auto-Deploy.
+- Tải `pilot_bundle.tgz` vào `/workspace`, mở Terminal:
+```bash
+cd /workspace && tar xzf pilot_bundle.tgz
+mkdir -p /workspace/tmp && export TMPDIR=/workspace/tmp
+pip install --no-cache-dir --ignore-installed PyJWT
+pip install --no-cache-dir -U vllm peft
+export HF_HOME=/workspace/hf
+python -c "from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen3-4B-Instruct-2507'))"
+SMOKE=1 bash pilot.sh 2>&1 | tee smoke.log          # vài phút: kiểm train, gộp, sinh câu
+nohup bash pilot.sh > pilot.log 2>&1 &               # chạy đủ
+tail -f pilot.log
+```
+- Nếu báo hết bộ nhớ khi train: thêm `--micro_tokens 4096` vào lệnh train trong `pilot.sh`.
+- Kiểm: `wc -l out_pilot/*/C_greedy.jsonl` phải là 1442 mỗi nhánh. Tải `pilot_out.tgz` về, giải nén vào `runpod/`, rồi **Terminate**.
+
+## Chấm trên máy cá nhân
+
+```bash
+for arm in exec onto_plan; do
+  .venv-cb/bin/python src/student_extract.py --src runpod/out_pilot/$arm --dst runpod/out_pilot/${arm}_x
+  .venv-cb/bin/python src/teacher_exec_train.py --graph terrorist_attack --src runpod/out_pilot/${arm}_x \
+    --dst results/cypherbench/student/pilot/$arm
+  .venv-cb/bin/python src/repair_eval.py --graph terrorist_attack --src results/cypherbench/student/pilot/$arm
+done
+```

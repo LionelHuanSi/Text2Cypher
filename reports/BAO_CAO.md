@@ -1188,6 +1188,44 @@ Kết quả gốc:
 - `results/cypherbench/teacher/gemma-4-31b-it/train_exec/repair/`
 - `results/cypherbench/student/qwen3-4b-instruct-2507/zero_shot_exec/repair/`
 
+### 3.13 Chuẩn bị chạy thử chưng cất (30/11/2026)
+
+**Dữ liệu SFT** (`src/build_sft_data.py`). Chỉ dùng 3 đồ thị train; dev terrorist_attack chỉ dùng để chấm.
+
+Cách chọn câu, không dùng gold:
+- giữ câu hỏi nếu ít nhất 3 trong 5 ứng viên của Teacher cho cùng kết quả (chạy được, không rỗng);
+- lấy ứng viên đầu tiên có kết quả đó;
+- sửa bằng bộ kiểm ontology.
+
+| Đồ thị | Câu train | Giữ lại | Tỷ lệ đúng trong số giữ (trước khi sửa, đo bằng gold) | Câu được ontology sửa |
+|---|---:|---:|---:|---:|
+| art | 2.971 | 2.416 | 75,62 | 340 |
+| biology | 2.288 | 1.800 | 85,00 | 302 |
+| soccer | 1.828 | 1.589 | 75,58 | 565 |
+| Tổng | 7.087 | 5.805 | 78,52 | 1.207 |
+
+Bốn nhánh dùng cùng 5.805 câu và cùng câu Cypher đích; chỉ khác prompt và phần kế hoạch:
+
+| Nhánh | Prompt | Đích |
+|---|---|---|
+| exec | Prompt gốc CypherBench | Cypher |
+| plain_plan | Yêu cầu kế hoạch | Kế hoạch không ontology, rồi Cypher |
+| onto_plan | Yêu cầu kế hoạch, thẻ ontology | Kế hoạch ontology, rồi Cypher |
+| placebo_plan | Yêu cầu kế hoạch, thẻ ontology xáo | Kế hoạch ontology xáo, rồi Cypher |
+
+**Train** (`runpod/train_student.py`):
+- LoRA bf16, rank 64, alpha 128, lr 1e-4, 2 epoch (cấu hình của Struct-SQL);
+- loss chỉ tính trên phần đích;
+- token của prompt lúc train khớp với prompt mà vLLM dựng lúc chấm.
+
+Đã chạy thử trên máy (mô hình 1,5B, 24 câu): loss 1,40 xuống 0,30; lưu adapter và mô hình gộp được.
+
+**Chạy thử trên GPU** (`runpod/pilot.sh`, hướng dẫn trong `runpod/README.md`): train S-exec và S-onto-plan, sinh câu trên dev, chấm trên máy. Chấm cả trước và sau bước sửa bằng ontology lúc chạy.
+
+Tiêu chí đọc kết quả (đặt trước khi chạy):
+- S-onto-plan hơn S-exec trên dev, có ý nghĩa thống kê (McNemar, bootstrap ghép cặp): làm đủ 4 nhánh;
+- không hơn: xem lại thiết kế kế hoạch trước khi tốn thêm GPU.
+
 ---
 
 ## 4. Nhật ký quyết định

@@ -24,3 +24,8 @@ references/kg_course_openhpi2023/
 # Teacher trên GPU thuê: prompt dựng lại được (src/teacher_build_prompts.py), kết quả tải về để trong results/
 runpod/teacher_prompts.jsonl
 runpod/out*/
+
+# Dữ liệu SFT và prompt của Student: dựng lại được bằng src/build_sft_data.py
+data/sft/
+runpod/student_prompts_*.jsonl
+runpod/*.tgz
