@@ -1498,6 +1498,47 @@ Nhận xét:
 
 ---
 
+### 3.19 Bước (b): Student sinh nhiều câu, chọn bằng ontology (01/12/2026)
+
+**Mục tiêu và tiêu chí đạt (đặt trước khi chạy):**
+1. Có greedy và 8 mẫu cho đủ 1.442 câu dev.
+2. Đo EX của các cách chọn với k = 5 và k = 9.
+3. So ghép cặp với "greedy và sửa"; có ích nếu tăng có ý nghĩa thống kê (p < 0,05).
+
+**Cấu hình:**
+- S-exec (adapter của lần chạy thử) gộp vào mô hình gốc;
+- vLLM, greedy và 8 mẫu (nhiệt độ 0,7, top-p 0,95);
+- A40, khoảng 15 phút.
+
+Câu greedy lần này đạt 80,31, khác 79,82 của lần trước (cùng mô hình). Lý do là vLLM sinh theo lô không tất định tuyệt đối. Các so sánh dưới đây đều trong cùng lần chạy.
+
+| Cách chọn (không dùng gold) | k = 5 | k = 9 |
+|---|---:|---:|
+| Greedy | 80,31 | 80,31 |
+| Greedy, sửa bằng ontology | 88,28 | 88,28 |
+| Đa số, không sửa | 85,51 | 87,10 |
+| **Sửa từng ứng viên rồi bỏ phiếu đa số** | **91,82** | **92,65** |
+| Sửa, lọc ứng viên còn vi phạm, rồi bỏ phiếu | 91,89 | 92,65 |
+| Trần (ít nhất 1 ứng viên đúng sau sửa) | 92,86 | 93,69 |
+
+So ghép cặp với "greedy, sửa":
+
+| Cách chọn | k | Khác biệt | CI 95% | Thắng / thua | p (McNemar) |
+|---|---|---:|---|---|---:|
+| Đa số, không sửa | 9 | −1,18 | [−2,77; 0,42] | 58 / 75 | 0,17 |
+| **Sửa rồi bỏ phiếu** | 5 | **+3,54** | [2,57; 4,51] | 53 / 2 | 9e-14 |
+| **Sửa rồi bỏ phiếu** | 9 | **+4,37** | [3,33; 5,41] | 64 / 1 | 4e-18 |
+
+**Đối chiếu tiêu chí:** cả 3 tiêu chí đạt.
+
+Diễn giải:
+1. Student 4B, sửa bằng ontology rồi bỏ phiếu trên 9 câu, đạt **92,65 trên dev**. Mức này hơn Teacher 31B (87,45) và hơn cả Teacher có sửa (91,33).
+2. **Thứ tự quan trọng.** Bỏ phiếu mà không sửa còn kém greedy có sửa (87,10 so với 88,28). Sửa từng ứng viên bằng ontology rồi mới bỏ phiếu thì vượt cả hai. Nhiều ứng viên của Student sai cùng một lỗi chiều quan hệ; nếu không sửa trước, đa số vẫn sai.
+3. Lọc thêm ứng viên còn vi phạm không thêm gì, vì sau khi sửa gần như không còn vi phạm.
+4. Chi phí: sinh 9 câu thay vì 1. Với k = 5 đã được +3,54.
+
+Kết quả gốc: `results/cypherbench/student/sample/exec/`.
+
 ## 4. Nhật ký quyết định
 
 | Ngày | Quyết định | Lý do |

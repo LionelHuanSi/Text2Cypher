@@ -12,7 +12,8 @@ Báo cho k = 5 (greedy + 4 mẫu) và k = tất cả.
 
 Chạy (Neo4j của đồ thị đang bật):
   .venv-cb/bin/python src/select_candidates.py --graph terrorist_attack --src results/cypherbench/student/sample/exec
-Ghi: <src>/select_<graph>.json
+Ghi: <src>/select_<graph>.json (kèm so ghép cặp với greedy_fix: McNemar, bootstrap 95%)
+     và <src>/select_<graph>_per_question.jsonl
 """
 import argparse
 import json
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT / "references/cypherbench"))
 from cb_common import connector  # noqa: E402
 from cypherbench.metrics.execution_accuracy import result_eq  # noqa: E402
 from ontology.verifier import Ontology, detect, verify  # noqa: E402
+from ablation_stats import boot, mcnemar  # noqa: E402
 from teacher_exec_train import rows_of, signature  # noqa: E402
 
 
@@ -61,9 +63,10 @@ def main():
         return cache[q]
 
     recs = [json.loads(l) for l in open(Path(a.src) / f"{a.graph}.jsonl")]
-    res = {}
+    res, per = {}, {}
+    methods = ["greedy_raw", "greedy_fix", "maj_raw", "maj_fix", "onto_maj_fix", "oracle_fix"]
     for k in (5, None):
-        st = Counter()
+        kk = f"k={k or 'all'}"
         for r in recs:
             x = gold[r["qid"]]
             cands = []
@@ -76,18 +79,25 @@ def main():
                 exf, sigf, nf = (c["ex"], c["sig"], c["n_rows"]) if qf == q else run(qf, x)
                 left = {i.code for i in detect(qf, r["question"], onto)}
                 cands.append({**c, "ex_f": exf, "sig_f": sigf, "n_f": nf, "clean": not left})
-            st["n"] += 1
-            st["greedy_raw"] += cands[0]["ex"]
-            st["greedy_fix"] += cands[0]["ex_f"]
-            st["maj_raw"] += pick(cands, "sig", "n_rows")["ex"]
-            st["maj_fix"] += pick(cands, "sig_f", "n_f")["ex_f"]
             clean = [c for c in cands if c["clean"]]
-            st["onto_maj_fix"] += (pick(clean, "sig_f", "n_f") if clean else pick(cands, "sig_f", "n_f"))["ex_f"]
-            st["oracle_fix"] += any(c["ex_f"] for c in cands)
-        n = st.pop("n")
-        res[f"k={k or 'all'}"] = {m: round(100 * v / n, 2) for m, v in st.items()} | {"n": n}
-        print(a.graph, f"k={k or 'all'}", res[f"k={k or 'all'}"], flush=True)
+            per.setdefault(r["qid"], {})[kk] = {
+                "greedy_raw": cands[0]["ex"], "greedy_fix": cands[0]["ex_f"],
+                "maj_raw": pick(cands, "sig", "n_rows")["ex"], "maj_fix": pick(cands, "sig_f", "n_f")["ex_f"],
+                "onto_maj_fix": (pick(clean, "sig_f", "n_f") if clean else pick(cands, "sig_f", "n_f"))["ex_f"],
+                "oracle_fix": float(any(c["ex_f"] for c in cands))}
+        v = [per[r["qid"]][kk] for r in recs]
+        res[kk] = {m: round(100 * sum(x[m] for x in v) / len(v), 2) for m in methods} | {"n": len(v)}
+        # so ghép cặp mỗi cách chọn với greedy_fix (McNemar chính xác, bootstrap 95%)
+        for m in ("maj_raw", "maj_fix", "onto_maj_fix"):
+            d = [x[m] - x["greedy_fix"] for x in v]
+            win, lose = sum(t > 0 for t in d), sum(t < 0 for t in d)
+            res[kk][f"{m}-greedy_fix"] = {"diff": round(100 * sum(d) / len(d), 2), "ci95": boot(d),
+                                          "win": win, "lose": lose, "mcnemar_p": float(f"{mcnemar(win, lose):.3g}")}
+        print(a.graph, kk, json.dumps(res[kk], ensure_ascii=False), flush=True)
     (Path(a.src) / f"select_{a.graph}.json").write_text(json.dumps(res, indent=1))
+    with open(Path(a.src) / f"select_{a.graph}_per_question.jsonl", "w") as f:
+        for r in recs:
+            f.write(json.dumps({"qid": r["qid"], **per[r["qid"]]}) + "\n")
 
 
 if __name__ == "__main__":
