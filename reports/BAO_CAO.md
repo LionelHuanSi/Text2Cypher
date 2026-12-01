@@ -1572,6 +1572,94 @@ Ba nhánh train trên cùng bộ kiểm ontology hiện tại (đã sửa C3, c�
 - Chạy: `runpod/run2.sh`, khoảng 6 giờ trên A40, khoảng 3,7 USD.
 - DPO phụ thuộc S-exec-v2 nên chạy sau; S-exec-raw chạy cuối.
 
+### 3.21 Kết quả lần thuê 2 (01/12/2026)
+
+**S-exec-v2:**
+- train 240 bước, 5.832 giây trên A40, loss cuối 0,0135;
+- sinh greedy và 8 mẫu trên dev; kết quả gốc ở `results/cypherbench/student/run2/exec2/`.
+
+| Cách chọn (dev, 1.442 câu) | S-exec (chạy thử) | S-exec-v2 |
+|---|---:|---:|
+| Greedy | 79,82 (lần sinh khác: 80,31) | 79,33 |
+| Greedy, sửa bằng ontology | 88,07 / 88,28 | 86,69 |
+| Sửa rồi bỏ phiếu, k = 5 | 91,82 | 91,19 |
+| **Sửa rồi bỏ phiếu, k = 9** | 92,65 | **92,51** |
+| Trần, k = 9 | 93,69 | 94,17 |
+| Số câu greedy có vi phạm ontology | 209 | 205 |
+
+So ghép cặp, S-exec-v2, sửa rồi bỏ phiếu (k = 9) so với greedy có sửa: +5,83 [4,58; 7,14], thắng/thua 90/6, p = 2,5e-20.
+
+Tiêu chí của S-exec-v2 (EX greedy không thấp hơn 79,82 quá 1 điểm): **đạt** (79,33). Kết quả cuối (sửa rồi bỏ phiếu) ổn định giữa hai lần train: 92,65 so với 92,51.
+
+**S-DPO** (từ S-exec-v2, 4.000 cặp theo ontology):
+- 125 bước; trên dữ liệu train, độ chính xác phần thưởng 1,0, khoảng cách khoảng 6,4, NLL 0,005;
+- kết quả gốc ở `results/cypherbench/student/run2/dpo/`.
+
+So ghép cặp với S-exec-v2 trên dev:
+
+| Đo | S-exec-v2 | S-DPO | Khác biệt | CI 95% | Tốt hơn / kém hơn | p |
+|---|---:|---:|---:|---|---|---:|
+| Câu greedy có vi phạm ontology | 205 | **73** | −132 | | 139 / 7 | 6e-33 |
+| Trong đó sai chiều (S_DIRECTION) | 106 | 55 | | | | |
+| Trong đó lặp dòng (O_CARDINALITY) | 78 | 14 | | | | |
+| EX greedy | 79,33 | **85,09** | +5,76 | [4,09; 7,42] | 118 / 35 | 1e-11 |
+| EX greedy, sửa bằng ontology | 86,69 | 88,56 | +1,87 | [0,49; 3,26] | 65 / 38 | 0,01 |
+| EX sửa rồi bỏ phiếu, k = 5 | 91,19 | 90,08 | −1,11 | [−2,15; −0,07] | 22 / 38 | 0,05 |
+| EX sửa rồi bỏ phiếu, k = 9 | **92,51** | 90,64 | −1,87 | [−2,91; −0,90] | 14 / 41 | 4e-4 |
+| Trần (k = 9) | 94,17 | 92,23 | | | | |
+
+Đối chiếu tiêu chí của S-DPO:
+1. Vi phạm ontology giảm có ý nghĩa: **đạt** (giảm 64%, p = 6e-33).
+2. EX chưa sửa tăng có ý nghĩa: **đạt** (+5,76, p = 1e-11).
+3. EX sau sửa và bỏ phiếu không thấp hơn S-exec-v2: **không đạt** (−1,87 với k = 9, p = 4e-4).
+
+**Diễn giải:**
+- DPO theo ontology dạy Student tự tránh vi phạm: lỗi chiều giảm một nửa, lỗi lặp dòng giảm 82%. Câu greedy tăng gần 6 điểm, không cần bộ sửa.
+- Nhưng DPO làm các mẫu ít đa dạng hơn: trần k = 9 giảm từ 94,17 xuống 92,23. Vì vậy bỏ phiếu được lợi ít hơn.
+- Kết quả là một **đánh đổi chi phí và độ chính xác**:
+  - S-DPO một lần sinh, có sửa: 88,56;
+  - S-exec-v2 cần 9 lần sinh để đạt 92,51.
+- Chưa thử tăng nhiệt độ lấy mẫu cho S-DPO để lấy lại độ đa dạng.
+
+**S-exec-raw (dữ liệu không sửa) và lấy mẫu nhiệt độ 1,0** (dev, 1.442 câu; kết quả gốc ở `results/cypherbench/student/run2/`):
+
+| Nhánh | Câu greedy có vi phạm | EX greedy | EX greedy, sửa | EX sửa rồi bỏ phiếu, k = 9 | Trần, k = 9 |
+|---|---:|---:|---:|---:|---:|
+| S-exec-raw (dữ liệu không sửa) | 304 | 77,32 | 87,52 | 92,86 | 95,15 |
+| S-exec-v2 (dữ liệu sửa bằng ontology), nhiệt độ 0,7 | 205 | 79,33 | 86,69 | 92,51 | 94,17 |
+| S-exec-v2, nhiệt độ 1,0 | 206 | 79,47 | 86,82 | **93,07** | 95,15 |
+| S-DPO, nhiệt độ 0,7 | **73** | **85,09** | **88,56** | 90,64 | 92,23 |
+| S-DPO, nhiệt độ 1,0 | 73 | 85,09 | 88,56 | 91,12 | 93,13 |
+
+So ghép cặp (McNemar, bootstrap 95%):
+
+| So sánh | Khác biệt | CI 95% | Thắng / thua | p |
+|---|---:|---|---|---:|
+| S-exec-v2 − S-exec-raw, EX greedy | +2,01 | [0,35; 3,61] | 86 / 57 | 0,019 |
+| S-exec-v2 − S-exec-raw, EX greedy có sửa | −0,83 | [−2,15; 0,49] | 42 / 54 | 0,26 |
+| S-exec-v2 − S-exec-raw, sửa rồi bỏ phiếu | −0,35 | [−1,25; 0,49] | 18 / 23 | 0,53 |
+| S-DPO (1,0) − S-exec-v2 (0,7), sửa rồi bỏ phiếu | −1,39 | [−2,36; −0,42] | 16 / 36 | 0,008 |
+| S-DPO (1,0) − S-exec-v2 (1,0), sửa rồi bỏ phiếu | −1,94 | [−2,84; −1,04] | 10 / 38 | 6e-5 |
+| S-DPO (1,0) − S-DPO (0,7), sửa rồi bỏ phiếu | +0,49 | [0,14; 0,90] | 7 / 0 | 0,016 |
+| S-exec-v2 (1,0) − S-exec-v2 (0,7), sửa rồi bỏ phiếu | +0,55 | [0,00; 1,11] | 12 / 4 | 0,08 |
+
+**Đối chiếu tiêu chí:**
+- S-exec-raw (có so ghép cặp và p-value): **đạt**.
+- S-DPO, tiêu chí 3: **vẫn không đạt** khi tăng nhiệt độ lên 1,0 (−1,39 so với S-exec-v2, p = 0,008).
+
+**Diễn giải:**
+1. **Ontology khi train làm Student tự tuân thủ ontology hơn**, có ý nghĩa thống kê:
+
+   | Nhánh | Câu greedy vi phạm | EX greedy |
+   |---|---:|---:|
+   | Dữ liệu không sửa | 304 | 77,32 |
+   | Dữ liệu sửa bằng ontology | 205 | 79,33 |
+   | Thêm DPO theo ontology | 73 | 85,09 |
+
+2. **Khi đã sửa bằng ontology lúc chạy, phần lợi từ chặng dữ liệu không còn khác biệt có ý nghĩa** (−0,35, p = 0,53). Hai chặng chồng lấn: bộ sửa lúc chạy gỡ chính các lỗi mà dữ liệu sạch giúp tránh. Phải viết đúng như vậy, không cộng dồn tác dụng.
+3. **DPO tốt nhất khi chỉ sinh một câu** (88,56 có sửa). Nhưng nó giảm độ đa dạng, nên kém khi sinh nhiều câu rồi bỏ phiếu. Tăng nhiệt độ lấy lại được một phần (+0,49) nhưng chưa đủ.
+4. **Cấu hình tốt nhất trên dev:** S-exec-v2, nhiệt độ 1,0, sửa từng câu bằng ontology rồi bỏ phiếu trên 9 câu: **93,07**. Teacher 31B: 87,45; Teacher có sửa: 91,33.
+
 ## 4. Nhật ký quyết định
 
 | Ngày | Quyết định | Lý do |
