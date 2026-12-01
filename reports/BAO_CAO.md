@@ -1437,6 +1437,44 @@ Kết luận:
 - **Dữ kiện ontology đúng là nguyên nhân của phần lớn phần tăng ở chặng dữ liệu.**
 - Với Student, kết quả gần như không đổi (86,89), vì phần tăng của Student nằm ở C1 (schema).
 
+**Kiểm định thống kê và sửa luật C3** (01/12/2026; `src/ablation_stats.py`, kết quả `results/cypherbench/ablation/stats.json`).
+- Ghép cặp trên cùng câu hỏi.
+- Khoảng tin cậy 95% bằng bootstrap: hiệu từng câu chỉ nhận −1, 0, 1, nên lấy mẫu đa thức (tương đương bootstrap thường).
+- McNemar chính xác hai phía.
+
+*Sửa luật C3 (O_TIME_MISSING).* Luật cũ làm hỏng 8 câu Teacher đúng ở soccer. Cả 8 do năm trong câu hỏi không phải điều kiện thời gian của quan hệ:
+- 7 câu: năm nằm trong tên câu lạc bộ, như "Bologna F.C. 1909", "A.S.D. Civitavecchia 1920";
+- 1 câu: năm thuộc ngày mất, đã dùng trong `date('2014-05-12')`.
+
+Sửa: bỏ qua năm đã có trong câu truy vấn gốc, kể cả trong chuỗi hằng. Sau khi sửa:
+- gold: 0/10.882 câu bị luật ontology sửa;
+- soccer: C3 vẫn cứu 26 câu, không còn câu nào bị hỏng.
+
+**Kiểm định** (số liệu sau khi sửa C3):
+
+| Nguồn | So sánh | Khác biệt EX | CI 95% | Thắng / thua | p (McNemar) |
+|---|---|---:|---|---|---:|
+| S-exec, dev (1.442) | Sửa so với không sửa | +8,25 | [6,87; 9,71] | 119 / 0 | 3e-36 |
+| | Chỉ C1 so với không sửa | +7,07 | [5,83; 8,46] | 102 / 0 | 4e-31 |
+| | Thật so với xáo | +0,35 | [0,07; 0,69] | 5 / 0 | 0,06 |
+| | Thật so với đảo ngược | +1,18 | [0,62; 1,73] | 17 / 0 | 2e-5 |
+| Teacher, tổng (8.529) | Sửa so với không sửa | **+5,59** | [5,11; 6,09] | 478 / 1 | 6e-142 |
+| | Thật so với xáo | +1,52 | [1,23; 1,83] | 152 / 22 | 4e-25 |
+| | **Thật so với đảo ngược** | **+3,45** | [3,06; 3,83] | 297 / 3 | 4e-84 |
+| | C4: thật so với đảo ngược | +0,64 | [0,48; 0,82] | 55 / 0 | 6e-17 |
+| | C5: thật so với đảo ngược | +2,80 | [2,46; 3,15] | 242 / 3 | 9e-68 |
+| | C3 so với không sửa | +0,30 | [0,20; 0,42] | 26 / 0 | 3e-8 |
+
+Sau khi sửa C3, dữ liệu Teacher (tất cả luật) đạt 73,86, tăng +5,59, chỉ 1 câu bị hỏng. Soccer đạt 75,77.
+
+**Đối chiếu tiêu chí của bước (a):**
+1. Biết mỗi ràng buộc góp bao nhiêu: **đạt**. Student nhờ C1. Teacher nhờ C5, C4, C3. C2 không lần nào được áp dụng.
+2. Phần tăng là nhờ dữ kiện ontology đúng, có kiểm định: **đạt với dữ liệu Teacher**. Ontology thật hơn đảo ngược +3,45, p < 1e-80; thật hơn xáo +1,52, p < 1e-20. Với Student, phần tăng nằm ở C1 (tầng schema), nên placebo không áp dụng; đã ghi là giới hạn.
+3. Không làm hỏng câu đúng: **đạt**. Sau khi sửa C3, còn 1/8.529 câu Teacher bị hỏng (C5, biology) và 0 câu Student.
+4. Đo tác dụng C3 trên Student: **không đo được trên dev**. Đồ thị dev terrorist_attack không có quan hệ có khoảng thời gian; chỉ đo được trên test ở cuối. Ghi là giới hạn.
+
+Ghi chú: dữ liệu SFT của lần chạy thử được dựng bằng bộ kiểm trước khi sửa C3. Bản chạy đủ sẽ dựng lại bằng bộ kiểm hiện tại.
+
 ### 3.18 Chọn câu bằng ontology trong nhiều ứng viên, thử trên dữ liệu Teacher (01/12/2026)
 
 `src/select_candidates.py`.

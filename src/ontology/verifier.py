@@ -411,7 +411,10 @@ def ontology_issues(q, question, onto):
                         return qq[:mm.start()] + f"({qq[mm.start():mm.end()]} OR {var}.{end} IS NULL)" + qq[mm.end():]
                     out.append(Issue("O_TIME_OPEN", "ontology", f"{t}: open interval end", fix=fx))
             # --- O_TIME_MISSING: câu hỏi có đúng một năm, quan hệ có khoảng, không lọc start/end, năm chưa xuất hiện
-            if start and end and len(years) == 1 and years[0] not in m_q:
+            # (so với câu GỐC, không che chuỗi: năm nằm trong tên riêng như 'Bologna F.C. 1909' hoặc đã dùng cho
+            #  thuộc tính khác như date('2014-05-12') thì không phải điều kiện thời gian của quan hệ; sửa 01/12/2026,
+            #  8 câu Teacher đúng bị sửa hỏng ở soccer, xem results/cypherbench/ablation/)
+            if start and end and len(years) == 1 and years[0] not in q:
                 used = h.rel_var and re.search(rf"\b{h.rel_var}\.({start}|{end})\b", m_q)
                 n_interval_hops = sum(1 for hh in hops for tt in hh.rel_types
                                       if any(rr.label == tt and rr.interval for rr in onto.rels.values()))

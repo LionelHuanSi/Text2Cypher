@@ -81,24 +81,31 @@ def main():
                 cache[q] = 0.0
         return cache[q]
 
-    out = {}
+    out, per = {}, {r["qid"]: {} for r in recs}
     for name, onto, allowed in configs:
         tot = changed = rescued = broken = 0
         for r in recs:
             x, c0 = gold[r["qid"]], r["candidates"][0]
             q0, before = c0["cypher"], c0["ex"]
-            q, _ = verify_only(q0, r["question"], onto, allowed) if allowed else (q0, [])
+            q, codes = verify_only(q0, r["question"], onto, allowed) if allowed else (q0, [])
             after = ex(q, x) if q != q0 else before
             tot += after
+            per[r["qid"]][name] = after
             if q != q0:
                 changed += 1
                 rescued += before == 0 and after == 1
                 broken += before == 1 and after == 0
+                if before == 1 and after == 0:
+                    per[r["qid"]].setdefault("broken_by", {})[name] = {"codes": codes, "before": q0, "after": q}
         out[name] = {"EX": round(100 * tot / len(recs), 2), "changed": changed, "rescued": rescued, "broken": broken}
         print(a.graph, a.name, name, out[name], flush=True)
     d = ROOT / "results/cypherbench/ablation"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{a.name}_{a.graph}.json").write_text(json.dumps({"n": len(recs), **out}, indent=1))
+    with open(d / f"{a.name}_{a.graph}_per_question.jsonl", "w") as f:
+        for r in recs:
+            f.write(json.dumps({"qid": r["qid"], "question": r["question"], "gold": gold[r["qid"]]["gold_cypher"],
+                                **per[r["qid"]]}, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

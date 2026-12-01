@@ -1,0 +1,620 @@
+{
+ "S-exec dev": {
+  "n": 1442,
+  "all - none": {
+   "diff": 8.25,
+   "ci95": [
+    6.87,
+    9.71
+   ],
+   "win": 119,
+   "lose": 0,
+   "mcnemar_p": 3.01e-36
+  },
+  "all - placebo_all": {
+   "diff": 0.35,
+   "ci95": [
+    0.07,
+    0.69
+   ],
+   "win": 5,
+   "lose": 0,
+   "mcnemar_p": 0.0625
+  },
+  "all - invert_all": {
+   "diff": 1.18,
+   "ci95": [
+    0.62,
+    1.73
+   ],
+   "win": 17,
+   "lose": 0,
+   "mcnemar_p": 1.53e-05
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 0.28,
+   "ci95": [
+    0.07,
+    0.55
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 0.9,
+   "ci95": [
+    0.42,
+    1.39
+   ],
+   "win": 13,
+   "lose": 0,
+   "mcnemar_p": 0.000244
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 0.07,
+   "ci95": [
+    0.0,
+    0.21
+   ],
+   "win": 1,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C1 - none": {
+   "diff": 7.07,
+   "ci95": [
+    5.83,
+    8.46
+   ],
+   "win": 102,
+   "lose": 0,
+   "mcnemar_p": 3.94e-31
+  },
+  "only_C3 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C4 - none": {
+   "diff": 0.28,
+   "ci95": [
+    0.07,
+    0.55
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - none": {
+   "diff": 0.9,
+   "ci95": [
+    0.42,
+    1.39
+   ],
+   "win": 13,
+   "lose": 0,
+   "mcnemar_p": 0.000244
+  }
+ },
+ "Teacher dev": {
+  "n": 1442,
+  "all - none": {
+   "diff": 3.88,
+   "ci95": [
+    2.91,
+    4.92
+   ],
+   "win": 56,
+   "lose": 0,
+   "mcnemar_p": 2.78e-17
+  },
+  "all - placebo_all": {
+   "diff": 1.8,
+   "ci95": [
+    1.18,
+    2.5
+   ],
+   "win": 26,
+   "lose": 0,
+   "mcnemar_p": 2.98e-08
+  },
+  "all - invert_all": {
+   "diff": 3.74,
+   "ci95": [
+    2.77,
+    4.79
+   ],
+   "win": 54,
+   "lose": 0,
+   "mcnemar_p": 1.11e-16
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 2.43,
+   "ci95": [
+    1.66,
+    3.26
+   ],
+   "win": 35,
+   "lose": 0,
+   "mcnemar_p": 5.82e-11
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 1.32,
+   "ci95": [
+    0.76,
+    1.94
+   ],
+   "win": 19,
+   "lose": 0,
+   "mcnemar_p": 3.81e-06
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 0.69,
+   "ci95": [
+    0.28,
+    1.18
+   ],
+   "win": 10,
+   "lose": 0,
+   "mcnemar_p": 0.00195
+  },
+  "only_C1 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C3 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C4 - none": {
+   "diff": 2.43,
+   "ci95": [
+    1.66,
+    3.26
+   ],
+   "win": 35,
+   "lose": 0,
+   "mcnemar_p": 5.82e-11
+  },
+  "only_C5 - none": {
+   "diff": 1.46,
+   "ci95": [
+    0.9,
+    2.08
+   ],
+   "win": 21,
+   "lose": 0,
+   "mcnemar_p": 9.54e-07
+  }
+ },
+ "Teacher soccer": {
+  "n": 1828,
+  "all - none": {
+   "diff": 10.01,
+   "ci95": [
+    8.7,
+    11.38
+   ],
+   "win": 183,
+   "lose": 0,
+   "mcnemar_p": 1.63e-55
+  },
+  "all - placebo_all": {
+   "diff": 5.25,
+   "ci95": [
+    3.99,
+    6.51
+   ],
+   "win": 118,
+   "lose": 22,
+   "mcnemar_p": 4.49e-17
+  },
+  "all - invert_all": {
+   "diff": 1.2,
+   "ci95": [
+    0.71,
+    1.75
+   ],
+   "win": 22,
+   "lose": 0,
+   "mcnemar_p": 4.77e-07
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 0.22,
+   "ci95": [
+    0.05,
+    0.44
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 0.98,
+   "ci95": [
+    0.55,
+    1.48
+   ],
+   "win": 18,
+   "lose": 0,
+   "mcnemar_p": 7.63e-06
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 3.77,
+   "ci95": [
+    2.68,
+    4.87
+   ],
+   "win": 91,
+   "lose": 22,
+   "mcnemar_p": 3.7e-11
+  },
+  "only_C1 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C3 - none": {
+   "diff": 1.42,
+   "ci95": [
+    0.93,
+    1.97
+   ],
+   "win": 26,
+   "lose": 0,
+   "mcnemar_p": 2.98e-08
+  },
+  "only_C4 - none": {
+   "diff": 0.22,
+   "ci95": [
+    0.05,
+    0.44
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - none": {
+   "diff": 8.32,
+   "ci95": [
+    7.06,
+    9.57
+   ],
+   "win": 152,
+   "lose": 0,
+   "mcnemar_p": 3.5e-46
+  }
+ },
+ "Teacher art": {
+  "n": 2971,
+  "all - none": {
+   "diff": 5.92,
+   "ci95": [
+    5.08,
+    6.8
+   ],
+   "win": 176,
+   "lose": 0,
+   "mcnemar_p": 2.09e-53
+  },
+  "all - placebo_all": {
+   "diff": 0.24,
+   "ci95": [
+    0.07,
+    0.44
+   ],
+   "win": 7,
+   "lose": 0,
+   "mcnemar_p": 0.0156
+  },
+  "all - invert_all": {
+   "diff": 5.45,
+   "ci95": [
+    4.64,
+    6.29
+   ],
+   "win": 165,
+   "lose": 3,
+   "mcnemar_p": 4.23e-45
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 0.13,
+   "ci95": [
+    0.03,
+    0.27
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 5.32,
+   "ci95": [
+    4.51,
+    6.16
+   ],
+   "win": 161,
+   "lose": 3,
+   "mcnemar_p": 6.29e-44
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 0.24,
+   "ci95": [
+    0.07,
+    0.44
+   ],
+   "win": 7,
+   "lose": 0,
+   "mcnemar_p": 0.0156
+  },
+  "only_C1 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C3 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C4 - none": {
+   "diff": 0.13,
+   "ci95": [
+    0.03,
+    0.27
+   ],
+   "win": 4,
+   "lose": 0,
+   "mcnemar_p": 0.125
+  },
+  "only_C5 - none": {
+   "diff": 5.79,
+   "ci95": [
+    4.95,
+    6.63
+   ],
+   "win": 172,
+   "lose": 0,
+   "mcnemar_p": 3.34e-52
+  }
+ },
+ "Teacher biology": {
+  "n": 2288,
+  "all - none": {
+   "diff": 2.71,
+   "ci95": [
+    2.05,
+    3.41
+   ],
+   "win": 63,
+   "lose": 1,
+   "mcnemar_p": 7.05e-18
+  },
+  "all - placebo_all": {
+   "diff": 0.04,
+   "ci95": [
+    0.0,
+    0.13
+   ],
+   "win": 1,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "all - invert_all": {
+   "diff": 2.45,
+   "ci95": [
+    1.84,
+    3.1
+   ],
+   "win": 56,
+   "lose": 0,
+   "mcnemar_p": 2.78e-17
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 0.52,
+   "ci95": [
+    0.26,
+    0.83
+   ],
+   "win": 12,
+   "lose": 0,
+   "mcnemar_p": 0.000488
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 1.92,
+   "ci95": [
+    1.35,
+    2.49
+   ],
+   "win": 44,
+   "lose": 0,
+   "mcnemar_p": 1.14e-13
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 0.04,
+   "ci95": [
+    0.0,
+    0.13
+   ],
+   "win": 1,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C1 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C3 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C4 - none": {
+   "diff": 0.52,
+   "ci95": [
+    0.26,
+    0.83
+   ],
+   "win": 12,
+   "lose": 0,
+   "mcnemar_p": 0.000488
+  },
+  "only_C5 - none": {
+   "diff": 2.19,
+   "ci95": [
+    1.62,
+    2.8
+   ],
+   "win": 51,
+   "lose": 1,
+   "mcnemar_p": 2.35e-14
+  }
+ },
+ "Teacher tổng": {
+  "n": 8529,
+  "all - none": {
+   "diff": 5.59,
+   "ci95": [
+    5.11,
+    6.09
+   ],
+   "win": 478,
+   "lose": 1,
+   "mcnemar_p": 6.15e-142
+  },
+  "all - placebo_all": {
+   "diff": 1.52,
+   "ci95": [
+    1.23,
+    1.83
+   ],
+   "win": 152,
+   "lose": 22,
+   "mcnemar_p": 4.25e-25
+  },
+  "all - invert_all": {
+   "diff": 3.45,
+   "ci95": [
+    3.06,
+    3.83
+   ],
+   "win": 297,
+   "lose": 3,
+   "mcnemar_p": 4.42e-84
+  },
+  "only_C4 - invert_only_C4": {
+   "diff": 0.64,
+   "ci95": [
+    0.48,
+    0.82
+   ],
+   "win": 55,
+   "lose": 0,
+   "mcnemar_p": 5.55e-17
+  },
+  "only_C5 - invert_only_C5": {
+   "diff": 2.8,
+   "ci95": [
+    2.46,
+    3.15
+   ],
+   "win": 242,
+   "lose": 3,
+   "mcnemar_p": 8.67e-68
+  },
+  "only_C5 - placebo_only_C5": {
+   "diff": 1.02,
+   "ci95": [
+    0.76,
+    1.28
+   ],
+   "win": 109,
+   "lose": 22,
+   "mcnemar_p": 4.78e-15
+  },
+  "only_C1 - none": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "win": 0,
+   "lose": 0,
+   "mcnemar_p": 1.0
+  },
+  "only_C3 - none": {
+   "diff": 0.3,
+   "ci95": [
+    0.2,
+    0.42
+   ],
+   "win": 26,
+   "lose": 0,
+   "mcnemar_p": 2.98e-08
+  },
+  "only_C4 - none": {
+   "diff": 0.64,
+   "ci95": [
+    0.48,
+    0.82
+   ],
+   "win": 55,
+   "lose": 0,
+   "mcnemar_p": 5.55e-17
+  },
+  "only_C5 - none": {
+   "diff": 4.63,
+   "ci95": [
+    4.2,
+    5.08
+   ],
+   "win": 396,
+   "lose": 1,
+   "mcnemar_p": 2.47e-117
+  }
+ }
+}
