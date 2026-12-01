@@ -1539,6 +1539,39 @@ Diễn giải:
 
 Kết quả gốc: `results/cypherbench/student/sample/exec/`.
 
+### 3.20 Chuẩn bị lần thuê 2: chặng dữ liệu (ablation) và chặng train (DPO theo ontology) (01/12/2026)
+
+Ba nhánh train trên cùng bộ kiểm ontology hiện tại (đã sửa C3, có C4 sửa tự động), cùng 5.805 câu hỏi train, cùng prompt:
+
+| Nhánh | Dữ liệu | Tiêu chí đạt (đặt trước khi chạy) |
+|---|---|---|
+| S-exec-v2 | Câu Teacher chọn theo đa số, **sửa bằng ontology** (1.240 câu được sửa) | Là nhánh chính, thay bản chạy thử; EX dev chưa sửa không thấp hơn bản chạy thử (79,82) quá 1 điểm |
+| S-exec-raw | Cùng câu, **không sửa** | So ghép cặp với S-exec-v2 (McNemar, bootstrap); kết quả nào cũng ghi |
+| S-DPO | DPO từ S-exec-v2 với 4.000 cặp theo ontology | (1) vi phạm ontology ở câu greedy giảm có ý nghĩa; (2) EX chưa sửa tăng có ý nghĩa; (3) EX sau sửa và bỏ phiếu không thấp hơn S-exec-v2 |
+
+**Cặp DPO** (`src/build_dpo_data.py`, không cần gold).
+- Câu tốt: câu đích của S-exec-v2.
+- Câu xấu: câu tốt sửa tối thiểu để vi phạm đúng một ràng buộc (*Smaller Models, Better Rejects*; Yang và cộng sự dùng câu đảo chiều). Bộ kiểm phải báo đúng mã ở câu xấu và không báo ở câu tốt.
+- Mỗi câu hỏi tối đa 1 cặp, ưu tiên ràng buộc hiếm. Số cặp: 4.000.
+
+| Ràng buộc | Cách tạo câu xấu | Số cặp |
+|---|---|---:|
+| C1 | Đảo chiều | 2.275 |
+| C5 | Bỏ DISTINCT | 1.509 |
+| C4 | Bỏ OPTIONAL | 176 |
+| C3 | Bỏ "OR end IS NULL" | 40 |
+
+**Train DPO** (`runpod/train_dpo.py`):
+- loss DPO (beta 0,1) cộng NLL trên câu tốt (alpha 1, theo RPO/DPOP);
+- LoRA mới trên mô hình SFT đã gộp; reference là mô hình SFT;
+- lr 1e-5, 1 epoch, 32 cặp mỗi bước.
+
+Đã chạy thử trên máy (mô hình 1,5B, 16 cặp): độ chính xác phần thưởng 0,5 lên 0,875 sau 2 bước.
+
+**Mỗi nhánh sinh greedy và 8 mẫu trên dev**, chấm bằng `src/select_candidates.py`.
+- Chạy: `runpod/run2.sh`, khoảng 6 giờ trên A40, khoảng 3,7 USD.
+- DPO phụ thuộc S-exec-v2 nên chạy sau; S-exec-raw chạy cuối.
+
 ## 4. Nhật ký quyết định
 
 | Ngày | Quyết định | Lý do |

@@ -29,3 +29,4 @@ runpod/out*/
 data/sft/
 runpod/student_prompts_*.jsonl
 runpod/*.tgz
+data/dpo/

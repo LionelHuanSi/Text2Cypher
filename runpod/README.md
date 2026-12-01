@@ -158,3 +158,19 @@ for arm in exec onto_plan; do
   .venv-cb/bin/python src/repair_eval.py --graph terrorist_attack --src results/cypherbench/student/pilot/$arm
 done
 ```
+
+---
+
+# Lần thuê 2: S-exec-v2, S-DPO, S-exec-raw (01/12/2026)
+
+Gói: `runpod/run2_bundle.tgz` (dựng bằng `src/build_sft_data.py`, `src/build_dpo_data.py`). GPU A40, volume 60 GB.
+```bash
+cd /workspace && tar xzf run2_bundle.tgz
+mkdir -p /workspace/tmp && export TMPDIR=/workspace/tmp
+pip install --no-cache-dir --ignore-installed PyJWT && pip install --no-cache-dir -U vllm peft
+export HF_HOME=/workspace/hf
+python -c "from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen3-4B-Instruct-2507'))"
+SMOKE=1 bash run2.sh 2>&1 | tail -20      # khoảng 10 phút
+nohup bash run2.sh > run2.log 2>&1 &       # khoảng 6 giờ
+```
+Kiểm: `wc -l out2/*/C_*.jsonl` (mỗi file 1442). Tải `run2_out.tgz` về, rồi Terminate.

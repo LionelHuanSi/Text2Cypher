@@ -6,7 +6,8 @@ Chặng 1, dữ liệu (không dùng gold để chọn hay sửa; gold chỉ dù
     (self-consistency, Wang và cộng sự, ICLR 2023); chọn ứng viên đầu tiên có kết quả đa số (ưu tiên greedy);
   - sửa câu đã chọn bằng bộ kiểm ontology (verifier.verify: C1-C5), đo được trên greedy: 68,27 -> 73,04 (mục 3.12).
 Chặng 2, đầu ra Student theo nhánh:
-  exec        : prompt gốc của CypherBench; đích = câu Cypher                         (S-exec, Kim & Rush 2016)
+  exec        : prompt gốc của CypherBench; đích = câu Cypher đã sửa bằng ontology     (S-exec, Kim & Rush 2016)
+  exec_raw    : như exec nhưng KHÔNG sửa bằng ontology (tách tác dụng của chặng dữ liệu)
   plain_plan  : prompt + yêu cầu viết kế hoạch; đích = kế hoạch không có ontology + Cypher  (S-plan, kiểu Struct-SQL)
   onto_plan   : prompt + thẻ ontology + yêu cầu kế hoạch; đích = kế hoạch ontology + Cypher  (S-onto-plan, đề xuất)
   placebo_plan: như onto_plan nhưng thẻ và kế hoạch dùng ontology bị xáo                (S-placebo-plan, đối chứng)
@@ -28,7 +29,7 @@ from onto_plan import make_plan, ontology_card  # noqa: E402
 from ontology.verifier import Ontology, verify  # noqa: E402
 from teacher_train_summary import majority  # noqa: E402
 
-ARMS = ["exec", "plain_plan", "onto_plan", "placebo_plan"]
+ARMS = ["exec", "exec_raw", "plain_plan", "onto_plan", "placebo_plan"]
 OLD_FMT = ("- Output the Cypher query in a single line, without any additional output or explanation. "
            "Do not wrap the query with any formatting like ```.\n")
 PLAN_FMT = ("- First write a short plan, then the Cypher query, in exactly this format:\nPlan:\n<plan lines>\n"
@@ -40,7 +41,7 @@ ONTO_HINT = ("- Use the ontology facts after the schema: relation direction (dom
 
 def make_prompt(user, arm, card):
     """Chuyển prompt gốc của CypherBench sang prompt của nhánh."""
-    if arm == "exec":
+    if arm in ("exec", "exec_raw"):
         return user
     assert OLD_FMT in user and user.endswith("\nCypher: "), "prompt gốc đã đổi"
     u = user.replace(OLD_FMT, PLAN_FMT + (ONTO_HINT if arm != "plain_plan" else ""))
@@ -52,7 +53,7 @@ def make_prompt(user, arm, card):
 
 
 def make_target(cypher, question, arm, onto, plac):
-    if arm == "exec":
+    if arm in ("exec", "exec_raw"):
         return cypher
     mode = {"plain_plan": "plain", "onto_plan": "onto", "placebo_plan": "placebo"}[arm]
     return make_plan(cypher, question, plac if arm == "placebo_plan" else onto, mode) + "\nCypher: " + cypher
@@ -85,7 +86,8 @@ def main():
             for arm in ARMS:
                 card = cards["placebo" if arm == "placebo_plan" else "onto"]
                 out[arm].append({"qid": r["qid"], "graph": g, "user": make_prompt(user, arm, card),
-                                 "assistant": make_target(q_fixed, r["question"], arm, onto, plac)})
+                                 "assistant": make_target(chosen["cypher"] if arm == "exec_raw" else q_fixed,
+                                                          r["question"], arm, onto, plac)})
         stats[g] = {"n": st["n"], "kept": st["kept"], "kept_pct": round(100 * st["kept"] / st["n"], 2),
                     "precision_before_fix": round(100 * st["kept_correct_before_fix"] / st["kept"], 2),
                     "fixed_by_ontology": st["fixed"]}
